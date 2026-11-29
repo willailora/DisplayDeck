@@ -1,7 +1,7 @@
 # DisplayDeck MOD 仕様書 / DisplayDeck MOD Specification
 
-MOD を作る人向けの仕様です。DisplayDeck 1.6.0 のコードで確かめた内容です（当てはまる版は最後の節）。
-This is the specification for people who make MODs. It was checked against the DisplayDeck 1.6.0 code (see the last section for versions).
+MOD を作る人向けの仕様です。DisplayDeck 1.6.0 のコード（1.7 で入る項目は 1.7 の作業中のコード）で確かめた内容です（当てはまる版は最後の節）。
+This is the specification for people who make MODs. It was checked against the DisplayDeck 1.6.0 code (and, for items added in 1.7, the 1.7 code in progress; see the last section for versions).
 
 - [日本語](#日本語)
 - [English](#english)
@@ -18,7 +18,7 @@ MOD は、DisplayDeck とは別に配る小さなプログラムです。利用�
 
 | 種類（`kind`） | 使われる所 | いつ動くか |
 |---|---|---|
-| `tile` | タイル。設定画面でタイルの種類を「MOD（追加の機能）」にして選ぶ。結果をタイルに出す（長押しの動作にしたときは、画面の下の知らせに出す） | タイルを押したとき |
+| `tile` | タイル。設定画面でタイルの種類を「MOD（追加の機能）」にして選ぶ。結果をタイルに出す（長押しの動作にしたときは、画面の下の知らせに出す） | タイルを押したとき（1.7 から、`intervalSeconds` を書くと決めた間隔ごとにも。5 節） |
 | `weather` | 天気の取り先。「その他の設定…」→「時計・予定・OBS」→「天気」の「取り先」で選ぶ。時計のカードの天気の行・天気のタイル・天気の部品に出る | 決めた間隔ごと |
 
 天気の MOD を取り先にしている間は、気象庁の警報・注意報は出ません。
@@ -51,6 +51,26 @@ mods\
 
 一覧に出ても、「確かめて使う」にはさらに次が要ります（8 節）: フォルダーの中が全部で 200 ファイル・20MB まで、サブフォルダーは 8 段まで、どこにもリンクが無い。
 
+**MOD 集（いくつもの MOD をまとめて配る）**（1.7 から。1.7 の公開時期は未定）
+
+利用者は、タイルの設定の「MOD 集から選ぶ…」で MOD 集を開き、選んだ MOD を利用者の mods に写して、まとめて確かめられます。MOD 集は、MOD のフォルダーを並べたフォルダーか、その ZIP です。
+
+```
+my-collection\     ← または my-collection.zip
+  dice\
+    mod.json
+    dice.ps1
+  counter\
+    mod.json
+    counter.ps1
+```
+
+- MOD 集の直下のフォルダーを 1 つずつ MOD として読みます。ZIP の中身が 1 つのフォルダーに包まれていて、その中に mod.json のあるフォルダーがあれば、その中を読みます。
+- ZIP は 64MB まで、広げた中身は全部で 256MB までです。ZIP のいちばん上に置いたファイル（MOD 集の説明書など）は写しません。ZIP の中に使えない名前（Windows のファイル名に使えない文字を含む・「.」か空白で終わる）があると、ZIP ごと開けません。
+- 一覧には直下のフォルダーがすべて出ます。上の「一覧に出る条件」に合わないものは灰色になり、理由が出ます（取り込めません）。写すときは 8 節の上限（200 ファイル・20MB・8 段・リンクなし）も見ます。
+- 写す先は、利用者の mods の中の、MOD 集と同じ名前のフォルダーです（その名前を別の MOD が使っていれば `-2` などを付けます）。同じ id の MOD が利用者の mods にあれば、置き換えるか聞いてから、そのフォルダーと入れ替えます。
+- まとめて確かめられるのは、その画面で取り込んだ MOD だけです。確かめる画面には、選んだ MOD の 8 節の内容をまとめて出します。既定のボタンは「いいえ」です。
+
 ### 3. mod.json
 
 - 文字コードは UTF-8（BOM はあってもなくてもよい）。
@@ -66,10 +86,11 @@ mods\
 | `version` | 文字 | | 空 | 名前の隣に出す版。20 文字で切る |
 | `command` | 文字 | 必須 | — | 動かすファイルの名前。MOD のフォルダーの直下のファイルだけ（`\`・`/`・`:` を含めない。`.`・`..` も不可）。拡張子は `.ps1` か `.exe`（`.bat`・`.cmd` は不可） |
 | `icon` | 文字 | | DisplayDeck の MOD のアイコン | タイルのアイコン。直下の `.png` か `.jpg`、2MB まで（4 節）。合わないときは既定のアイコン |
-| `iconTint` | 真偽 | | `false` | `true` のときだけ、アイコンをテーマの色に付け替える（`.png` のアイコンだけ。4 節。1.6.1 から。1.6.1 の公開時期は未定） |
+| `iconTint` | 真偽 | | `false` | `true` のときだけ、アイコンをテーマの色に付け替える（`.png` のアイコンだけ。4 節。1.7 から。1.7 の公開時期は未定） |
 | `hosts` | 文字の配列 | | なし | 通信先。確かめる画面と設定画面に出す。1 つ 100 文字で切り、10 個まで（それより多いと「…」）。出すだけで、DisplayDeck は通信を確かめたり止めたりしない |
 | `settings` | 配列 | | なし | 設定の欄（下の表） |
 | `intervalMinutes` | 整数 | | `30` | 天気だけ。動かす間隔（分）。15〜360 に収める。`30.0` や `"30"` と書くと読まずに 30 |
+| `intervalSeconds` | 整数 | | なし | タイルだけ。書くと、タイルが見えている間、この間隔（秒）ごとにも自動で動く（5 節）。30〜3600 に収める（0 や負の数も 30 になるので、自動で動かさないときは書かない）。`30.0` や `"30"` と書くと読まず、自動では動かない（1.7 から。1.7 の公開時期は未定） |
 | `credit` | 文字 | | なし | 天気だけ。出典。200 文字で切る。設定画面と「このアプリについて」に出す。`creditShort` が無ければ天気の隣にも出す |
 | `credit_ja` | 文字 | | `credit` | 画面が日本語のときの出典 |
 | `creditUrl` | 文字 | | なし | 天気だけ。出典のページ。`https://` で始まるものだけ使う（ほかは無視）。天気の行・天気のタイルを押すと開く |
@@ -99,14 +120,14 @@ mods\
 - `icon` には MOD のフォルダーの直下のファイルの名前を書きます。`.png` か `.jpg`（`.jpeg` は不可）、2MB まで、リンクは不可です。書かないとき・合わないときは、DisplayDeck の MOD のアイコンを出します。
 - 正方形の絵として描きます（正方形でない絵は正方形に引き伸ばされます）。同梱のアイコンと同じ、384×384・透明の地の PNG がおすすめです。
 - 大きさはタイルの大きさと「アイコンの大きさ」の設定で決まります。名前はふつうアイコンの下です（設定で重ねる・出さないもできます）。
-- 一度押すと、アイコンの所に結果を出します（7 節）。
+- 一度押すと、アイコンの所に結果を出します（7 節）。1.7 から（1.7 の公開時期は未定）、出力の `icon` で、結果と並べて別のアイコンを出せます（7 節）。
 - 利用者はタイルごとにアイコンを別の画像に替えられます。MOD のタイルでは「アイコンの出し方」の「タイルいっぱい」は使えません。
-- テーマの色（「背景・テーマ…」の「アイコンの色」と、タイルごとの「アイコンの色」）に付け替わるのは、mod.json に `"iconTint": true` と書いた MOD の `.png` のアイコンだけです（1.6.1 から。1.6.1 の公開時期は未定で、今の版では元の色のまま。下の「テーマの色に付け替わるアイコンの作り方」）。書かないとき・`.jpg` のときは、元の色のまま出ます。
+- テーマの色（「背景・テーマ…」の「アイコンの色」と、タイルごとの「アイコンの色」）に付け替わるのは、mod.json に `"iconTint": true` と書いた MOD の `.png` のアイコンだけです（1.7 から。1.7 の公開時期は未定で、今の版では元の色のまま。下の「テーマの色に付け替わるアイコンの作り方」）。書かないとき・`.jpg` のときは、元の色のまま出ます。
   - `icon` を書かない MOD が出す既定のアイコンは DisplayDeck の同梱のアイコンなので、こちらはいつも付け替わります。
 
 #### テーマの色に付け替わるアイコンの作り方
 
-mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のアイコンと同じように付け替えます（DisplayDeck 1.6.1 から。1.6.1 の公開時期は未定です。今の版はこの項目を読み飛ばすので、先に書いておいても害はありません）。付け替えるのは、`icon` が `.png` で、利用者が「この MOD を確かめて使う」を押した MOD だけです。下は、その付け替えの決まり（コードにあるもの）です。見本は同梱のダイス MOD（1.1.0 から `iconTint` を使っています）。
+mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のアイコンと同じように付け替えます（DisplayDeck 1.7 から。1.7 の公開時期は未定です。今の版はこの項目を読み飛ばすので、先に書いておいても害はありません）。付け替えるのは、`icon` が `.png` で、利用者が「この MOD を確かめて使う」を押した MOD だけです。下は、その付け替えの決まり（コードにあるもの）です。見本は同梱のダイス MOD（1.1.0 から `iconTint` を使っています）。
 
 **付け替えのしくみ**
 
@@ -156,9 +177,15 @@ mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のア
 
 **いつ動くか**
 
-- タイル: 押したとき（長押しの動作にしたときは長押しで）と、設定画面の「今すぐ試す」。
-  - 動いている間に同じタイルを押しても受け付けません。
+- タイル: 押したとき（長押しの動作にしたときは長押しで）と、設定画面の「今すぐ試す」。1.7 から、mod.json に `intervalSeconds` を書いた MOD は自動でも動きます（下）。
+  - 動いている間に同じタイルを押しても受け付けません（自動で動いている間も同じ）。
   - 同じ MOD のタイルを 2 枚置いたときや「今すぐ試す」とは、同時に動くことがあります。
+- タイルが自動で動くとき（`intervalSeconds`。1.7 から。1.7 の公開時期は未定）:
+  - タッチ画面にタイルが見えている間だけ動きます（今のページのタイルと、共通のボタン）。画面を暗くしている間・隠れている間・PC のロック中・詳細やミキサーなどの画面で覆われている間・ほかのページを出している間は動きません。長押しの動作にした MOD は、自動では動きません。
+  - タイルが見えるようになったとき、まだ動いていないか、前の回が終わってから `intervalSeconds` が過ぎていれば、すぐ動きます。そのあとは、前の回（押して動かした回も含む）が終わってから `intervalSeconds` ごとです。
+  - タイルごとに数えます（同じ MOD のタイルを 2 枚置けば、それぞれ動きます）。設定を変えると、結果を消して最初から数えます。
+  - 自動で動いている間は前の結果をそのまま出し、「実行しています…」は出しません。失敗したときは、押したときと同じく失敗の文を出します。
+  - まだ確かめていない MOD は、何も出さずに動きません（10 秒ごとに見直します）。
 - 天気: 「天気を時計の下に出す」・天気のタイル・天気の部品のどれかを使っていて、取り先にこの MOD を選んでいるときだけ動きます。
   - DisplayDeck を起動したときと、取り先・天気の MOD の設定を変えたときにすぐ動きます。うまくいったら、そのあとは `intervalMinutes` ごとです。
   - 失敗したら 5 分後にもう一度。MOD が見つからない・まだ確かめていないときは、30 秒ごとに見直します。
@@ -193,10 +220,16 @@ mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のア
 | `text` | 文字 | `text` か `sub` のどちらかは要る | タイルに大きく出す結果。24 文字で切る。短いほど大きく出る（4 文字まで・8 文字まで・それより長い、の 3 段） |
 | `sub` | 文字 | 〃 | 下に小さく出す補足。80 文字で切る。タイルの名前と同じなら出さない |
 | `error` | 文字か null | 省ける | うまくいかなかったときの短い説明。空でない文字なら、ほかの項目は見ずにこれを出す。120 文字で切る |
+| `icon` | 文字 | 省ける | 結果と並べて出すアイコン（1.7 から）。MOD のフォルダーの直下の `.png` か `.jpg` のファイル名。2MB まで、リンクは不可。合わないときは出さない（失敗にはしない）。mod.json の `iconTint` が `true` で `.png` なら、テーマの色に付け替わる（4 節） |
+| `state` | 文字 | 省ける | 結果の状態（1.7 から）。`ok`（ふつうの枠）・`warn`（黄色の枠。失敗のときと同じ色）・`alert`（赤の枠）のどれか（小文字）。ほかの値・無いときは `ok` と同じ |
 
 - `text`・`sub` は文字で書きます（数の `57` は読みません。`"57"` と書きます）。
 - 出し方: 上に名前を小さく、真ん中に `text`、下に `sub`。動いている間は前の結果を薄く出します（まだ結果が無ければ「実行しています…」）。高さの低いタイルでは `text` だけです。長押しの動作にしたときは、画面の下の知らせに `text` と `sub` を並べて出します。
-- 結果は DisplayDeck が覚えておくだけで、保存しません。DisplayDeck を起動し直したときや設定を変えたときは、アイコンと名前の表示に戻ります。
+- 結果は DisplayDeck が覚えておくだけで、保存しません。DisplayDeck を起動し直したときや設定を変えたときは、アイコンと名前の表示に戻ります（`icon`・`state` も消えます）。
+- `icon` があれば、結果の文字の左に正方形で出します（高さの低いタイルでも出します）。大きさは、結果の欄の幅の 3 分の 1 と高さの小さいほうに、「アイコンの大きさ」の設定を掛けたものです。
+- `icon` に使う絵は、MOD のフォルダーに先に入れておき、その中から名前を選んで返します。動いたときに MOD のフォルダーへ絵を書き込むと、確かめ直しになって動かなくなります（8 節）。`DISPLAYDECK_MOD_DATA` の中の絵は使えません。
+- `error` を書いたとき・`text` と `sub` がどちらも無いときは、`icon`・`state` も使いません。
+- 見本: ダイス MOD 1.2.0 から、1D6 を振ったときに出た目の絵（`dice-1.png`〜`dice-6.png`）を `icon` で返します。
 
 **天気**
 
@@ -256,7 +289,7 @@ mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のア
 - 通信するときは `DISPLAYDECK_USER_AGENT` を使ってください。
 - 出力は UTF-8 の JSON を 1 つ。失敗したときも、`error` を入れた JSON を書いてください。
 - 打ち切り（タイル 15 秒・天気 20 秒）より十分早く終わるようにしてください。通信には自分で短い時間切れを付けてください（見本の MOD は 10 秒）。
-- 同じ問い合わせを何度も繰り返さないでください（結果を `DISPLAYDECK_MOD_DATA` にためるなど）。天気の `intervalMinutes` は、使うサービスの制限に合わせてください。
+- 同じ問い合わせを何度も繰り返さないでください（結果を `DISPLAYDECK_MOD_DATA` にためるなど）。天気の `intervalMinutes` とタイルの `intervalSeconds` は、使うサービスの制限に合わせてください。
 - 同じ MOD が同時に動くことがあるので、`DISPLAYDECK_MOD_DATA` のファイルが壊れない書き方にしてください。
 - パスワードや API キーのような秘密を、設定の欄で受け取らないでください（暗号化されずに保存・書き出しされます）。
 - `error` などの文は、`DISPLAYDECK_LANG` を見て利用者の言語で出してください（無理なら英語で）。
@@ -368,10 +401,10 @@ Out-Json @{
 ### 11. この仕様が当てはまる版
 
 - MOD は DisplayDeck 1.0.0（2026 年 11 月）で入りました。ダイス MOD を配布用 zip に入れ、プログラムの場所の mods も読むのも 1.0.0 からです。
-- この仕様書は 1.6.0 のコード（と 1.6.1 の `iconTint`）で確かめました。1.0.0 から 1.6.0 まで、mod.json・環境変数・出力の決まりは変わっていません。
+- この仕様書は 1.6.0 のコードで確かめました。1.7 で入る項目（`iconTint`・`intervalSeconds`・出力の `icon` と `state`・MOD 集）は、1.7 の作業中のコードで確かめました。1.0.0 から 1.6.0 まで、mod.json・環境変数・出力の決まりは変わっていません。
 - 1.2.0: 確かめる画面の既定のボタンを「いいえ」にしました。
 - 1.5.0: アイコンの色の付け替えが入りましたが、MOD のアイコンは対象外です（4 節）。
-- 1.6.1（公開時期は未定）: mod.json に `iconTint` が入ります（4 節）。古い版の DisplayDeck は、この項目を読み飛ばします（アイコンは元の色のまま）。
+- 1.7（公開時期は未定）: mod.json に `iconTint`（4 節）と `intervalSeconds`（3・5 節）、タイルの出力に `icon` と `state`（7 節）が入ります。MOD 集からまとめて取り込む画面も入ります（2 節）。古い版の DisplayDeck は、これらの項目を読み飛ばします（アイコンは元の色のまま、タイルは押したときだけ動き、結果は文字だけ）。
 
 ---
 
@@ -385,7 +418,7 @@ There are two kinds.
 
 | Kind (`kind`) | Where it is used | When it runs |
 |---|---|---|
-| `tile` | A tile. In the settings, set a tile's type to "MOD (add-on)" and choose it. The result is shown on the tile (when set as the long-press action, it is shown in the notice at the bottom of the screen) | When the tile is pressed |
+| `tile` | A tile. In the settings, set a tile's type to "MOD (add-on)" and choose it. The result is shown on the tile (when set as the long-press action, it is shown in the notice at the bottom of the screen) | When the tile is pressed (from 1.7, also at a fixed interval if `intervalSeconds` is set; section 5) |
 | `weather` | A weather source. Choose it under "Other settings…" → "Clock, Calendar, OBS" → "Weather" → "Source". It appears in the weather line of the clock card, the weather tile and the weather part | At a fixed interval |
 
 While a weather MOD is the source, the Japan Meteorological Agency's warnings and advisories are not shown.
@@ -418,6 +451,26 @@ mods\
 
 Even when listed, approving it also requires (section 8): at most 200 files and 20 MB in total, subfolders at most 8 levels deep, and no links anywhere.
 
+**MOD collections (distributing several MODs together)** (since 1.7; its release date is not decided yet)
+
+With "Browse MOD collection…" in the tile settings, the user opens a MOD collection, copies the chosen MODs into the user's mods and approves them together. A MOD collection is a folder of MOD folders, or a ZIP of one.
+
+```
+my-collection\     <- or my-collection.zip
+  dice\
+    mod.json
+    dice.ps1
+  counter\
+    mod.json
+    counter.ps1
+```
+
+- Each folder directly inside the collection is read as one MOD. If the ZIP's contents are wrapped in a single folder that contains folders with mod.json, those inner folders are read.
+- The ZIP can be up to 64 MB, and up to 256 MB in total when expanded. Files at the top level of the ZIP (such as a readme for the collection) are not copied. If the ZIP contains a name that cannot be used (characters not allowed in Windows file names, or ending in "." or a space), the whole ZIP cannot be opened.
+- Every folder directly inside appears in the list. Folders that do not meet the "Conditions for appearing in the list" above are grayed out with the reason (they cannot be imported). Copying also checks the limits in section 8 (200 files, 20 MB, 8 levels, no links).
+- Each MOD is copied into a folder in the user's mods with the same name as in the collection (if another MOD already uses that name, `-2` or similar is added). If a MOD with the same id is in the user's mods, DisplayDeck asks before replacing that folder.
+- Only MODs imported in that window can be approved together. The approval screen shows the section 8 details of all chosen MODs together. The default button is "No".
+
 ### 3. mod.json
 
 - Encoding: UTF-8 (with or without BOM).
@@ -433,10 +486,11 @@ Even when listed, approving it also requires (section 8): at most 200 files and 
 | `version` | text | | empty | Version shown next to the name. Cut at 20 characters |
 | `command` | text | yes | — | Name of the file to run. Only a file directly inside the MOD folder (no `\`, `/` or `:`; not `.` or `..`). Extension `.ps1` or `.exe` (`.bat` and `.cmd` are not allowed) |
 | `icon` | text | | DisplayDeck's MOD icon | Tile icon. A `.png` or `.jpg` directly inside the folder, up to 2 MB (section 4). Otherwise the default icon |
-| `iconTint` | boolean | | `false` | Only when `true`, the icon is recolored to the theme (`.png` icons only. Section 4. Since 1.6.1; its release date is not decided yet) |
+| `iconTint` | boolean | | `false` | Only when `true`, the icon is recolored to the theme (`.png` icons only. Section 4. Since 1.7; its release date is not decided yet) |
 | `hosts` | array of text | | none | Hosts it talks to. Shown on the approval screen and in the settings. Each is cut at 100 characters; up to 10 (more are shown as "…"). Display only: DisplayDeck does not check or block network access |
 | `settings` | array | | none | Setting fields (table below) |
 | `intervalMinutes` | integer | | `30` | Weather only. Interval in minutes, kept within 15–360. Written as `30.0` or `"30"`, it is ignored and 30 is used |
+| `intervalSeconds` | integer | | none | Tile only. When set, the MOD also runs on its own every this many seconds while the tile is visible (section 5). Kept within 30–3600 (0 and negative numbers also become 30, so leave it out if the MOD should not run on its own). Written as `30.0` or `"30"`, it is ignored and the MOD does not run on its own (since 1.7; its release date is not decided yet) |
 | `credit` | text | | none | Weather only. Attribution. Cut at 200 characters. Shown in the settings and in "About DisplayDeck…". Also shown next to the weather when `creditShort` is missing |
 | `credit_ja` | text | | `credit` | Attribution used when the screen is in Japanese |
 | `creditUrl` | text | | none | Weather only. Attribution page. Used only if it starts with `https://` (otherwise ignored). Opened when the weather line or the weather tile is tapped |
@@ -466,14 +520,14 @@ Even when listed, approving it also requires (section 8): at most 200 files and 
 - In `icon`, write the name of a file directly inside the MOD folder: `.png` or `.jpg` (`.jpeg` is not accepted), up to 2 MB, not a link. If missing or not valid, DisplayDeck's MOD icon is shown.
 - It is drawn as a square (a non-square image is stretched to a square). A 384×384 PNG with a transparent background, like the bundled icons, is recommended.
 - The size depends on the tile size and the "Icon size" setting. The name is usually below the icon (the settings can also overlay it or hide it).
-- After the first press, the result is shown where the icon was (section 7).
+- After the first press, the result is shown where the icon was (section 7). From 1.7 (its release date is not decided yet), the output's `icon` can show a different icon next to the result (section 7).
 - Users can replace the icon per tile. MOD tiles cannot use "Fill the tile" under "Icon display".
-- An icon follows the theme ("Icon color" in "Background and theme…" and the per-tile "Icon color") only when mod.json says `"iconTint": true` and the icon is a `.png` (since 1.6.1, whose release date is not decided yet; current versions keep the icon's own colors; see "Making an icon that follows the theme color" below). Otherwise, and for `.jpg` icons, the icon keeps its own colors.
+- An icon follows the theme ("Icon color" in "Background and theme…" and the per-tile "Icon color") only when mod.json says `"iconTint": true` and the icon is a `.png` (since 1.7, whose release date is not decided yet; current versions keep the icon's own colors; see "Making an icon that follows the theme color" below). Otherwise, and for `.jpg` icons, the icon keeps its own colors.
   - The default icon shown for a MOD without `icon` is one of DisplayDeck's bundled icons, so that one is always recolored.
 
 #### Making an icon that follows the theme color
 
-Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the same way as the bundled icons (since DisplayDeck 1.6.1; its release date is not decided yet. Current versions skip this field, so it is safe to add it now). Only a `.png` icon of a MOD that the user has approved ("Verify and use this MOD") is recolored. The rules below are the recoloring rules in the code. The bundled Dice MOD uses `iconTint` since its version 1.1.0, as a sample.
+Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the same way as the bundled icons (since DisplayDeck 1.7; its release date is not decided yet. Current versions skip this field, so it is safe to add it now). Only a `.png` icon of a MOD that the user has approved ("Verify and use this MOD") is recolored. The rules below are the recoloring rules in the code. The bundled Dice MOD uses `iconTint` since its version 1.1.0, as a sample.
 
 **How recoloring works**
 
@@ -523,9 +577,15 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the sa
 
 **When it runs**
 
-- Tile: when pressed (or long-pressed, when set as the long-press action), and with "Try it now" in the settings.
-  - Pressing the same tile while it is running is ignored.
+- Tile: when pressed (or long-pressed, when set as the long-press action), and with "Try it now" in the settings. From 1.7, a MOD whose mod.json has `intervalSeconds` also runs on its own (below).
+  - Pressing the same tile while it is running is ignored (also while it is running on its own).
   - With two tiles of the same MOD, or with "Try it now", it can run at the same time.
+- When a tile runs on its own (`intervalSeconds`; since 1.7, whose release date is not decided yet):
+  - It runs only while the tile is visible on the touch screen (tiles on the current page and shared buttons). It does not run while the screen is dimmed, while DisplayDeck is hidden, while the PC is locked, while a screen such as details or the mixer covers it, or while another page is shown. A MOD set as a long-press action does not run on its own.
+  - When the tile becomes visible, it runs right away if it has not run yet or if `intervalSeconds` have passed since the previous run finished. After that, it runs every `intervalSeconds` counted from the end of the previous run (runs started by pressing count too).
+  - Each tile keeps its own count (two tiles of the same MOD each run). Changing the settings clears the results and starts counting again.
+  - While it runs on its own, the previous result stays as it is and "Running..." is not shown. If it fails, the failure text is shown, the same as when pressed.
+  - A MOD that has not been approved yet does not run and shows nothing (it is checked again every 10 seconds).
 - Weather: only while "Show the weather under the clock", a weather tile or the weather part is in use and this MOD is chosen as the source.
   - It runs right away when DisplayDeck starts and when the source or the weather MOD's settings change. After a success, it runs every `intervalMinutes`.
   - After a failure it tries again 5 minutes later. If the MOD is not found or not approved yet, it checks again every 30 seconds.
@@ -560,10 +620,16 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the sa
 | `text` | text | at least one of `text` and `sub` is needed | The result, shown large on the tile. Cut at 24 characters. The shorter, the larger (three steps: up to 4 characters, up to 8, longer) |
 | `sub` | text | 〃 | A note shown small below. Cut at 80 characters. Not shown if it equals the tile's name |
 | `error` | text or null | yes | A short message when something went wrong. If it is a non-empty string, it is shown and the other fields are ignored. Cut at 120 characters |
+| `icon` | text | yes | An icon shown next to the result (since 1.7). The name of a `.png` or `.jpg` file directly inside the MOD folder, up to 2 MB, not a link. If it does not fit these rules, no icon is shown (it is not treated as a failure). If mod.json has `"iconTint": true` and the file is a `.png`, it is recolored to the theme (section 4) |
+| `state` | text | yes | The result's state (since 1.7). One of `ok` (normal border), `warn` (yellow border, the same color as a failure) and `alert` (red border), in lowercase. Any other value, or none, is the same as `ok` |
 
 - Write `text` and `sub` as strings (the number `57` is not read; write `"57"`).
 - Layout: the name small at the top, `text` in the middle, `sub` at the bottom. While running, the previous result is shown faded ("Running..." if there is no result yet). On low tiles only `text` is shown. When used as the long-press action, `text` and `sub` are shown side by side in the notice at the bottom of the screen.
-- DisplayDeck only keeps the result in memory and does not save it. After DisplayDeck restarts or the settings change, the tile goes back to showing the icon and name.
+- DisplayDeck only keeps the result in memory and does not save it. After DisplayDeck restarts or the settings change, the tile goes back to showing the icon and name (`icon` and `state` are cleared too).
+- If there is an `icon`, it is drawn as a square to the left of the result text (also on low tiles). Its size is the smaller of one third of the result area's width and its height, multiplied by the "Icon size" setting.
+- Put the images for `icon` in the MOD folder in advance, and return the name of one of them. If the MOD writes an image into its own folder when it runs, the MOD needs approval again and stops running (section 8). Images in `DISPLAYDECK_MOD_DATA` cannot be used.
+- When `error` is written, or when neither `text` nor `sub` is present, `icon` and `state` are not used either.
+- Sample: from Dice MOD 1.2.0, rolling 1D6 returns the image of the face that came up (`dice-1.png` to `dice-6.png`) as `icon`.
 
 **Weather**
 
@@ -623,7 +689,7 @@ These are requests, not rules.
 - Use `DISPLAYDECK_USER_AGENT` for network requests.
 - Output one UTF-8 JSON object. Even on failure, write JSON with `error`.
 - Finish well within the time limit (15 seconds for tiles, 20 for weather). Give network requests your own short timeout (the sample MODs use 10 seconds).
-- Do not repeat the same request over and over (keep results in `DISPLAYDECK_MOD_DATA`, for example). Set a weather MOD's `intervalMinutes` to fit the service's limits.
+- Do not repeat the same request over and over (keep results in `DISPLAYDECK_MOD_DATA`, for example). Set a weather MOD's `intervalMinutes` and a tile MOD's `intervalSeconds` to fit the service's limits.
 - The same MOD can run more than once at the same time, so write files in `DISPLAYDECK_MOD_DATA` in a way that does not corrupt them.
 - Do not ask for secrets such as passwords or API keys in the setting fields (they are stored and exported unencrypted).
 - Show `error` and other text in the user's language by looking at `DISPLAYDECK_LANG` (English if that is not possible).
@@ -735,7 +801,7 @@ Out-Json @{
 ### 11. Versions this specification applies to
 
 - MODs were added in DisplayDeck 1.0.0 (November 2026). Bundling the Dice MOD in the release zip, and also reading the program's mods folder, started in 1.0.0.
-- This specification was checked against the 1.6.0 code (and `iconTint` in 1.6.1). From 1.0.0 to 1.6.0, the rules for mod.json, environment variables and output have not changed.
+- This specification was checked against the 1.6.0 code. The items added in 1.7 (`iconTint`, `intervalSeconds`, the output's `icon` and `state`, and MOD collections) were checked against the 1.7 code in progress. From 1.0.0 to 1.6.0, the rules for mod.json, environment variables and output have not changed.
 - 1.2.0: the default button on the approval screen became "No".
 - 1.5.0: icon recoloring was added, but MOD icons are not included (section 4).
-- 1.6.1 (release date not decided yet): `iconTint` is added to mod.json (section 4). Older versions of DisplayDeck skip this field (the icon keeps its own colors).
+- 1.7 (release date not decided yet): `iconTint` (section 4) and `intervalSeconds` (sections 3 and 5) are added to mod.json, and `icon` and `state` to the tile output (section 7). A window for importing MODs from a MOD collection is added too (section 2). Older versions of DisplayDeck skip these fields (the icon keeps its own colors, the tile runs only when pressed, and the result is text only).
