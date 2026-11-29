@@ -231,6 +231,7 @@ mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のア
 - `text`・`sub` は文字で書きます（数の `57` は読みません。`"57"` と書きます）。
 - 出し方: 上に名前を小さく、真ん中に `text`、下に `sub`。動いている間は前の結果を薄く出します（まだ結果が無ければ「実行しています…」）。高さの低いタイルでは `text` だけです。長押しの動作にしたときは、画面の下の知らせに `text` と `sub` を並べて出します。
 - 結果は DisplayDeck が覚えておくだけで、保存しません。DisplayDeck を起動し直したときや設定を変えたときは、アイコンと名前の表示に戻ります（`icon`・`state` も消えます）。
+- 1.7 から（1.7 の公開時期は未定）、`state` が無し・`ok` から `warn`・`alert` に、または `warn` から `alert` に変わったとき、使う人がペットを置いて「MOD の知らせ」をオンにしていれば、ペットが「<タイルの名前>: <`text`>」と吹き出しで知らせ、知らせの履歴に残します（タイルに名前が無ければ MOD の `name`、`text` が無ければ `sub`。同じ `state` が続く間と `ok` に戻ったときは知らせません）。
 - `icon` があれば、結果の文字の左に正方形で出します（高さの低いタイルでも出します）。大きさは、結果の欄の幅の 3 分の 1 と高さの小さいほうに、「アイコンの大きさ」の設定を掛けたものです。
 - `icon` に使う絵は、MOD のフォルダーに先に入れておき、その中から名前を選んで返します。動いたときに MOD のフォルダーへ絵を書き込むと、確かめ直しになって動かなくなります（8 節）。`DISPLAYDECK_MOD_DATA` の中の絵は使えません。
 - `error` を書いたとき・`text` と `sub` がどちらも無いときは、`icon`・`state`・`progress` も使いません。起動し直したときや設定を変えたときは `progress` も消えます。
@@ -636,6 +637,7 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the sa
 - Write `text` and `sub` as strings (the number `57` is not read; write `"57"`).
 - Layout: the name small at the top, `text` in the middle, `sub` at the bottom. While running, the previous result is shown faded ("Running..." if there is no result yet). On low tiles only `text` is shown. When used as the long-press action, `text` and `sub` are shown side by side in the notice at the bottom of the screen.
 - DisplayDeck only keeps the result in memory and does not save it. After DisplayDeck restarts or the settings change, the tile goes back to showing the icon and name (`icon` and `state` are cleared too).
+- From 1.7 (its release date is not decided yet), when `state` changes from none or `ok` to `warn` or `alert`, or from `warn` to `alert`, and the user has placed a pet with "MOD notifications" turned on, the pet shows "<tile name>: <`text`>" in a speech bubble and keeps it in its notification history (the MOD's `name` if the tile has no name, and `sub` if there is no `text`; nothing is shown while the same `state` continues or when it goes back to `ok`).
 - If there is an `icon`, it is drawn as a square to the left of the result text (also on low tiles). Its size is the smaller of one third of the result area's width and its height, multiplied by the "Icon size" setting.
 - Put the images for `icon` in the MOD folder in advance, and return the name of one of them. If the MOD writes an image into its own folder when it runs, the MOD needs approval again and stops running (section 8). Images in `DISPLAYDECK_MOD_DATA` cannot be used.
 - When `error` is written, or when neither `text` nor `sub` is present, `icon`, `state` and `progress` are not used either. `progress` is also cleared after DisplayDeck restarts or the settings change.
