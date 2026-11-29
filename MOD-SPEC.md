@@ -104,7 +104,9 @@ my-collection\     ← または my-collection.zip
 | `label` | 文字 | | key | 欄の名前。60 文字で切る |
 | `label_ja` | 文字 | | `label` | 画面が日本語のときの欄の名前 |
 | `default` | 文字 | | なし | 欄が空のときに渡す値。200 文字で切る |
+| `choices` | 文字の配列 | | なし | 選ぶ形にする（1.7 から。1.7 の公開時期は未定）。1〜50 個、1 つ 100 文字まで。合わない（数が多い・長い・文字でないものがある）ときは無いのと同じ（自由に打てる欄のまま）。`default` は選択肢の中の値にする |
 
+- `choices` があると、設定画面でその欄は一覧から選ぶ形になり、選んだ値をそのまま渡します（大文字・小文字もそのまま）。保存されている値が選択肢に無いときは `default`、それも無ければ最初の選択肢になります。古い版の DisplayDeck は `choices` を読み飛ばし、自由に打てる欄のままです。
 - 使う欄は 3 つまでです（4 つ目からは無視。key が決まりに合わない欄は数えずに飛ばします）。
 - 利用者が欄に入れられるのは 200 文字までです。タイルの設定では、空の欄に `default` を薄い字で出します。
 
@@ -186,6 +188,7 @@ mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のア
   - タイルごとに数えます（同じ MOD のタイルを 2 枚置けば、それぞれ動きます）。設定を変えると、結果を消して最初から数えます。
   - 自動で動いている間は前の結果をそのまま出し、「実行しています…」は出しません。失敗したときは、押したときと同じく失敗の文を出します。
   - まだ確かめていない MOD は、何も出さずに動きません（10 秒ごとに見直します）。
+  - 自動で動いた回は `DISPLAYDECK_TRIGGER` が `interval` になります（6 節）。押すと数や記録が変わる MOD（カウンターなど）に `intervalSeconds` を付けるときは、`interval` の回は何も変えずに今の値を出すだけにしてください。`DISPLAYDECK_TRIGGER` が空（古い版）のときは、押したときと同じに扱ってください。
 - 天気: 「天気を時計の下に出す」・天気のタイル・天気の部品のどれかを使っていて、取り先にこの MOD を選んでいるときだけ動きます。
   - DisplayDeck を起動したときと、取り先・天気の MOD の設定を変えたときにすぐ動きます。うまくいったら、そのあとは `intervalMinutes` ごとです。
   - 失敗したら 5 分後にもう一度。MOD が見つからない・まだ確かめていないときは、30 秒ごとに見直します。
@@ -197,6 +200,7 @@ mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のア
 | 名前 | 中身 | 例 |
 |---|---|---|
 | `DISPLAYDECK_SETTING_<KEY>` | 設定の欄の値。`<KEY>` は settings の key を大文字にしたもの。利用者の値が空なら `default`、それも無ければ空の文字。宣言した欄の分は必ず作る。制御文字は空白にし、200 文字まで。前後の空白は消さない | key が `place` なら `DISPLAYDECK_SETTING_PLACE` |
+| `DISPLAYDECK_TRIGGER` | 何で動いたか（1.7 から。1.7 の公開時期は未定）。`tap`（タイルを押した）・`hold`（長押しの動作にした MOD を長押しした）・`interval`（`intervalSeconds` で自動で動いた。天気の MOD は決まった間隔・起動したとき・設定を変えたとき）・`test`（設定画面の「今すぐ試す」「試しに読む」）。古い版では作られない（空） | `interval` |
 | `DISPLAYDECK_LANG` | DisplayDeck の画面の言語のコード。`ja`・`en`・同梱の言語（`zh-CN`・`zh-TW`・`ko`・`es`・`fr`・`de`・`it`・`pt-BR`・`ru`）か、利用者が足した言語ファイルのコード | `ja`、`pt-BR` |
 | `DISPLAYDECK_USER_AGENT` | 通信するときに使える User-Agent | `DisplayDeck/1.6.0 (+https://github.com/willailora/DisplayDeck)` |
 | `DISPLAYDECK_MOD_DATA` | MOD が書き込みに使ってよいフォルダー。`<設定のフォルダー>\data\mods\<id>`（ふつうは `%APPDATA%\DisplayDeck\data\mods\<id>`、持ち運び用の設定では `<DisplayDeck のフォルダー>\data\mods\<id>`）。動かす前に作る | `…\DisplayDeck\data\mods\counter` |
@@ -222,13 +226,14 @@ mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のア
 | `error` | 文字か null | 省ける | うまくいかなかったときの短い説明。空でない文字なら、ほかの項目は見ずにこれを出す。120 文字で切る |
 | `icon` | 文字 | 省ける | 結果と並べて出すアイコン（1.7 から）。MOD のフォルダーの直下の `.png` か `.jpg` のファイル名。2MB まで、リンクは不可。合わないときは出さない（失敗にはしない）。mod.json の `iconTint` が `true` で `.png` なら、テーマの色に付け替わる（4 節） |
 | `state` | 文字 | 省ける | 結果の状態（1.7 から）。`ok`（ふつうの枠）・`warn`（黄色の枠。失敗のときと同じ色）・`alert`（赤の枠）のどれか（小文字）。ほかの値・無いときは `ok` と同じ |
+| `progress` | 数 | 省ける | 進み具合（1.7 から）。0〜100 の数（小数も可）。外の値は近い端に寄せる。`"50"` のような文字は読まない。タイルの下の端の内側に細いバーで出す。色は `state` に合わせる（`ok`・無し＝アクセントの色、`warn`＝黄色、`alert`＝赤） |
 
 - `text`・`sub` は文字で書きます（数の `57` は読みません。`"57"` と書きます）。
 - 出し方: 上に名前を小さく、真ん中に `text`、下に `sub`。動いている間は前の結果を薄く出します（まだ結果が無ければ「実行しています…」）。高さの低いタイルでは `text` だけです。長押しの動作にしたときは、画面の下の知らせに `text` と `sub` を並べて出します。
 - 結果は DisplayDeck が覚えておくだけで、保存しません。DisplayDeck を起動し直したときや設定を変えたときは、アイコンと名前の表示に戻ります（`icon`・`state` も消えます）。
 - `icon` があれば、結果の文字の左に正方形で出します（高さの低いタイルでも出します）。大きさは、結果の欄の幅の 3 分の 1 と高さの小さいほうに、「アイコンの大きさ」の設定を掛けたものです。
 - `icon` に使う絵は、MOD のフォルダーに先に入れておき、その中から名前を選んで返します。動いたときに MOD のフォルダーへ絵を書き込むと、確かめ直しになって動かなくなります（8 節）。`DISPLAYDECK_MOD_DATA` の中の絵は使えません。
-- `error` を書いたとき・`text` と `sub` がどちらも無いときは、`icon`・`state` も使いません。
+- `error` を書いたとき・`text` と `sub` がどちらも無いときは、`icon`・`state`・`progress` も使いません。起動し直したときや設定を変えたときは `progress` も消えます。
 - 見本: ダイス MOD 1.2.0 から、1D6 を振ったときに出た目の絵（`dice-1.png`〜`dice-6.png`）を `icon` で返します。
 
 **天気**
@@ -401,10 +406,10 @@ Out-Json @{
 ### 11. この仕様が当てはまる版
 
 - MOD は DisplayDeck 1.0.0（2026 年 11 月）で入りました。ダイス MOD を配布用 zip に入れ、プログラムの場所の mods も読むのも 1.0.0 からです。
-- この仕様書は 1.6.0 のコードで確かめました。1.7 で入る項目（`iconTint`・`intervalSeconds`・出力の `icon` と `state`・MOD 集）は、1.7 の作業中のコードで確かめました。1.0.0 から 1.6.0 まで、mod.json・環境変数・出力の決まりは変わっていません。
+- この仕様書は 1.6.0 のコードで確かめました。1.7 で入る項目（`iconTint`・`intervalSeconds`・`choices`・`DISPLAYDECK_TRIGGER`・出力の `icon`・`state`・`progress`・MOD 集）は、1.7 の作業中のコードで確かめました。1.7 を出すまでに、まだ変わることがあります。1.0.0 から 1.6.0 まで、mod.json・環境変数・出力の決まりは変わっていません。
 - 1.2.0: 確かめる画面の既定のボタンを「いいえ」にしました。
 - 1.5.0: アイコンの色の付け替えが入りましたが、MOD のアイコンは対象外です（4 節）。
-- 1.7（公開時期は未定）: mod.json に `iconTint`（4 節）と `intervalSeconds`（3・5 節）、タイルの出力に `icon` と `state`（7 節）が入ります。MOD 集からまとめて取り込む画面も入ります（2 節）。古い版の DisplayDeck は、これらの項目を読み飛ばします（アイコンは元の色のまま、タイルは押したときだけ動き、結果は文字だけ）。
+- 1.7（公開時期は未定）: mod.json に `iconTint`（4 節）と `intervalSeconds`（3・5 節）、設定の欄に `choices`（3 節）、環境変数 `DISPLAYDECK_TRIGGER`（6 節）、タイルの出力に `icon`・`state`・`progress`（7 節）が入ります。MOD 集からまとめて取り込む画面も入ります（2 節）。古い版の DisplayDeck は、これらの項目を読み飛ばします（アイコンは元の色のまま、タイルは押したときだけ動き、設定は自由に打つ欄、`DISPLAYDECK_TRIGGER` は空、結果は文字だけ）。
 
 ---
 
@@ -504,7 +509,9 @@ my-collection\     <- or my-collection.zip
 | `label` | text | | key | Field name. Cut at 60 characters |
 | `label_ja` | text | | `label` | Field name used when the screen is in Japanese |
 | `default` | text | | none | Value passed when the field is empty. Cut at 200 characters |
+| `choices` | array of text | | none | Makes the field a list to choose from (since 1.7; its release date is not decided yet). 1 to 50 items, each up to 100 characters. If it does not fit these rules (too many, too long, or an item that is not text), it is the same as no `choices` (a free text field). Make `default` one of the choices |
 
+- With `choices`, the field in the settings becomes a drop-down list, and the chosen value is passed as it is (case included). If the saved value is not one of the choices, `default` is used, or the first choice if there is no `default`. Older versions of DisplayDeck skip `choices` and keep a free text field.
 - Up to 3 fields are used (from the 4th on they are ignored; entries with an invalid key are skipped and not counted).
 - Users can type up to 200 characters. In tile settings, an empty field shows `default` as faint placeholder text.
 
@@ -586,6 +593,7 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the sa
   - Each tile keeps its own count (two tiles of the same MOD each run). Changing the settings clears the results and starts counting again.
   - While it runs on its own, the previous result stays as it is and "Running..." is not shown. If it fails, the failure text is shown, the same as when pressed.
   - A MOD that has not been approved yet does not run and shows nothing (it is checked again every 10 seconds).
+  - When it runs on its own, `DISPLAYDECK_TRIGGER` is `interval` (section 6). If you add `intervalSeconds` to a MOD whose count or record changes when pressed (a counter, for example), make the `interval` runs change nothing and only show the current value. Treat an empty `DISPLAYDECK_TRIGGER` (older versions) the same as a press.
 - Weather: only while "Show the weather under the clock", a weather tile or the weather part is in use and this MOD is chosen as the source.
   - It runs right away when DisplayDeck starts and when the source or the weather MOD's settings change. After a success, it runs every `intervalMinutes`.
   - After a failure it tries again 5 minutes later. If the MOD is not found or not approved yet, it checks again every 30 seconds.
@@ -597,6 +605,7 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the sa
 | Name | Content | Example |
 |---|---|---|
 | `DISPLAYDECK_SETTING_<KEY>` | A setting field's value. `<KEY>` is the settings key in upper case. If the user's value is empty, `default`; if there is none, an empty string. Always created for every declared field. Control characters become spaces; up to 200 characters. Leading and trailing spaces are kept | For key `place`: `DISPLAYDECK_SETTING_PLACE` |
+| `DISPLAYDECK_TRIGGER` | What made the MOD run (since 1.7; its release date is not decided yet). `tap` (the tile was pressed), `hold` (a MOD set as a long-press action was long-pressed), `interval` (it ran on its own because of `intervalSeconds`; for weather MODs, at the fixed interval, at startup and after a settings change), `test` ("Try it now" or "Test read" in the settings). Not set (empty) in older versions | `interval` |
 | `DISPLAYDECK_LANG` | Language code of DisplayDeck's screen: `ja`, `en`, a bundled language (`zh-CN`, `zh-TW`, `ko`, `es`, `fr`, `de`, `it`, `pt-BR`, `ru`), or the code of a language file the user added | `ja`, `pt-BR` |
 | `DISPLAYDECK_USER_AGENT` | User-Agent to use for network requests | `DisplayDeck/1.6.0 (+https://github.com/willailora/DisplayDeck)` |
 | `DISPLAYDECK_MOD_DATA` | A folder the MOD may write to: `<settings folder>\data\mods\<id>` (usually `%APPDATA%\DisplayDeck\data\mods\<id>`; with portable settings `<DisplayDeck folder>\data\mods\<id>`). Created before each run | `…\DisplayDeck\data\mods\counter` |
@@ -622,13 +631,14 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the sa
 | `error` | text or null | yes | A short message when something went wrong. If it is a non-empty string, it is shown and the other fields are ignored. Cut at 120 characters |
 | `icon` | text | yes | An icon shown next to the result (since 1.7). The name of a `.png` or `.jpg` file directly inside the MOD folder, up to 2 MB, not a link. If it does not fit these rules, no icon is shown (it is not treated as a failure). If mod.json has `"iconTint": true` and the file is a `.png`, it is recolored to the theme (section 4) |
 | `state` | text | yes | The result's state (since 1.7). One of `ok` (normal border), `warn` (yellow border, the same color as a failure) and `alert` (red border), in lowercase. Any other value, or none, is the same as `ok` |
+| `progress` | number | yes | Progress (since 1.7). A number from 0 to 100 (decimals allowed). Values outside are moved to the nearest end. Text such as `"50"` is not read. Shown as a thin bar inside the bottom edge of the tile, in the color of `state` (`ok` or none = accent color, `warn` = yellow, `alert` = red) |
 
 - Write `text` and `sub` as strings (the number `57` is not read; write `"57"`).
 - Layout: the name small at the top, `text` in the middle, `sub` at the bottom. While running, the previous result is shown faded ("Running..." if there is no result yet). On low tiles only `text` is shown. When used as the long-press action, `text` and `sub` are shown side by side in the notice at the bottom of the screen.
 - DisplayDeck only keeps the result in memory and does not save it. After DisplayDeck restarts or the settings change, the tile goes back to showing the icon and name (`icon` and `state` are cleared too).
 - If there is an `icon`, it is drawn as a square to the left of the result text (also on low tiles). Its size is the smaller of one third of the result area's width and its height, multiplied by the "Icon size" setting.
 - Put the images for `icon` in the MOD folder in advance, and return the name of one of them. If the MOD writes an image into its own folder when it runs, the MOD needs approval again and stops running (section 8). Images in `DISPLAYDECK_MOD_DATA` cannot be used.
-- When `error` is written, or when neither `text` nor `sub` is present, `icon` and `state` are not used either.
+- When `error` is written, or when neither `text` nor `sub` is present, `icon`, `state` and `progress` are not used either. `progress` is also cleared after DisplayDeck restarts or the settings change.
 - Sample: from Dice MOD 1.2.0, rolling 1D6 returns the image of the face that came up (`dice-1.png` to `dice-6.png`) as `icon`.
 
 **Weather**
@@ -801,7 +811,7 @@ Out-Json @{
 ### 11. Versions this specification applies to
 
 - MODs were added in DisplayDeck 1.0.0 (November 2026). Bundling the Dice MOD in the release zip, and also reading the program's mods folder, started in 1.0.0.
-- This specification was checked against the 1.6.0 code. The items added in 1.7 (`iconTint`, `intervalSeconds`, the output's `icon` and `state`, and MOD collections) were checked against the 1.7 code in progress. From 1.0.0 to 1.6.0, the rules for mod.json, environment variables and output have not changed.
+- This specification was checked against the 1.6.0 code. The items added in 1.7 (`iconTint`, `intervalSeconds`, `choices`, `DISPLAYDECK_TRIGGER`, the output's `icon`, `state` and `progress`, and MOD collections) were checked against the 1.7 code in progress. They may still change before 1.7 is released. From 1.0.0 to 1.6.0, the rules for mod.json, environment variables and output have not changed.
 - 1.2.0: the default button on the approval screen became "No".
 - 1.5.0: icon recoloring was added, but MOD icons are not included (section 4).
-- 1.7 (release date not decided yet): `iconTint` (section 4) and `intervalSeconds` (sections 3 and 5) are added to mod.json, and `icon` and `state` to the tile output (section 7). A window for importing MODs from a MOD collection is added too (section 2). Older versions of DisplayDeck skip these fields (the icon keeps its own colors, the tile runs only when pressed, and the result is text only).
+- 1.7 (release date not decided yet): `iconTint` (section 4) and `intervalSeconds` (sections 3 and 5) are added to mod.json, `choices` to setting fields (section 3), the environment variable `DISPLAYDECK_TRIGGER` (section 6), and `icon`, `state` and `progress` to the tile output (section 7). A window for importing MODs from a MOD collection is added too (section 2). Older versions of DisplayDeck skip these (the icon keeps its own colors, the tile runs only when pressed, settings are free text fields, `DISPLAYDECK_TRIGGER` is empty, and the result is text only).
