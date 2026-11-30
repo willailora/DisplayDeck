@@ -136,7 +136,7 @@ my-collection\     ← または my-collection.zip
 
 - 合わない欄（key が決まりに合わない・`keys` も `choices` も使えない）は飛ばします。使える欄が 1 つも無ければ、`input` が無いのと同じです。
 - 入れられるのは、その欄の `keys` の文字（`choices` があればそのどれか）だけで、`maxLength` までです。`default` がこれに合わないときは、空として扱います。
-- 2 つの窓の欄は、どちらも毎回 `DISPLAYDECK_INPUT_<KEY>` で渡します（開かなかった窓の欄は、覚えている値か `default`）。2 つの窓で同じ key を使うと、同じ値として扱います。
+- 2 つの窓の欄は、どちらも毎回 `DISPLAYDECK_INPUT_<KEY>` で渡します（開かなかった窓の欄は、覚えている値か `default`）。2 つの窓で同じ key を使うと、同じ値として扱います（`default` が違うときは、押したときの窓のもの）。
 
 **日本語の項目（`_ja`）**: `name_ja`・`label_ja`・`credit_ja` は、DisplayDeck の画面の言語が日本語のときだけ使います（無ければ `_ja` の無いほう）。ほかの言語の項目（`name_de` など）はありません。`creditShort` に `_ja` はありません。
 
@@ -282,7 +282,7 @@ mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のア
 - `icon` があれば、結果の文字の左に正方形で出します（高さの低いタイルでも出します）。大きさは、結果の欄の幅の 3 分の 1 と高さの小さいほうに、「アイコンの大きさ」の設定を掛けたものです。
 - `icon` に使う絵は、MOD のフォルダーに先に入れておき、その中から名前を選んで返します。動いたときに MOD のフォルダーへ絵を書き込むと、確かめ直しになって動かなくなります（8 節）。`DISPLAYDECK_MOD_DATA` の中の絵は使えません。
 - `error` を書いたとき・`text` と `sub` がどちらも無いときは、`icon`・`state`・`progress`・`color`・`colors` も使いません。起動し直したときや設定を変えたときは、これらも消えます。`color`・`colors` の地の上に、`state` の枠と `progress` のバーを描きます。
-- `detail` の小窓（1.7 から。1.7 の公開時期は未定）: 押した・長押しした回の出力に `detail` があると、マス目の上に大きめの文字の小窓を出します。上にタイルの名前、その下に `detail` の文（長ければ折り返す）。小窓のどこかを押すか、30 秒たつと閉じます。自動で動いた回と「今すぐ試す」では出しません。`error` のときも出しません。
+- `detail` の小窓（1.7 から。1.7 の公開時期は未定）: 押した・長押しした回の出力に `detail` があると、マス目の上に大きめの文字の小窓を出します。上にタイルの名前、その下に結果の `text`（何についての説明か分かるように。`detail` が同じ文で始まるときは出さない）と `detail` の文（長ければ折り返す）。文字は入る中でいちばん大きくします（短い文は大きく）。小窓のどこかを押すか、30 秒たつと閉じます。自動で動いた回と「今すぐ試す」では出しません。`error` のときも出しません。
 - 見本: ダイス MOD 1.2.0 から、1D6 を振ったときに出た目の絵（`dice-1.png`〜`dice-6.png`）を `icon` で返します。
 
 **天気**
@@ -456,7 +456,7 @@ Out-Json @{
 ### 11. この仕様が当てはまる版
 
 - MOD は DisplayDeck 1.0.0（2026 年 11 月）で入りました。ダイス MOD を配布用 zip に入れ、プログラムの場所の mods も読むのも 1.0.0 からです。
-- この仕様書は 1.6.0 のコードで確かめました。1.7 で入る項目（`iconTint`・`intervalSeconds`・`choices`・`DISPLAYDECK_TRIGGER`・出力の `icon`・`state`・`progress`・MOD 集・`hold`・`cursor`・`input`・出力の `color`・`colors`）は、1.7 の作業中のコードで確かめました。1.7 を出すまでに、まだ変わることがあります。1.0.0 から 1.6.0 まで、mod.json・環境変数・出力の決まりは変わっていません。
+- この仕様書は 1.6.0 のコードで確かめました。1.7 で入る項目（`iconTint`・`intervalSeconds`・`choices`・`DISPLAYDECK_TRIGGER`・出力の `icon`・`state`・`progress`・MOD 集・`hold`・`cursor`・`input`（2 つの窓も）・出力の `color`・`colors`・`detail`）は、1.7 の作業中のコードで確かめました。1.7 を出すまでに、まだ変わることがあります。1.0.0 から 1.6.0 まで、mod.json・環境変数・出力の決まりは変わっていません。
 - 1.2.0: 確かめる画面の既定のボタンを「いいえ」にしました。
 - 1.5.0: アイコンの色の付け替えが入りましたが、MOD のアイコンは対象外です（4 節）。
 - 1.7（公開時期は未定）: mod.json に `iconTint`（4 節）と `intervalSeconds`（3・5 節）、設定の欄に `choices`（3 節）、`hold`・`cursor`・`input`（3・5 節）、環境変数 `DISPLAYDECK_TRIGGER`・`DISPLAYDECK_INPUT_<KEY>`・`DISPLAYDECK_CURSOR_*`（6 節）、タイルの出力に `icon`・`state`・`progress`・`color`・`colors`・`detail`（7 節）が入ります。`input` は 2 つの窓（押したとき・長押し）も書けます。MOD 集からまとめて取り込む画面も入ります（2 節）。古い版の DisplayDeck は、これらの項目を読み飛ばします（アイコンは元の色のまま、タイルは押したときだけ動き、設定は自由に打つ欄、`DISPLAYDECK_TRIGGER` は空、結果は文字だけ。長押し・入力の窓・カーソルの情報は無い）。
@@ -591,7 +591,7 @@ Lets the user enter values, such as numbers, on the touch screen before the MOD 
 
 - Fields that do not fit the rules (a key that breaks the rules, or neither `keys` nor `choices` usable) are skipped. If no field is usable, it is the same as no `input`.
 - Only the characters in the field's `keys` (or one of its `choices`) can be entered, up to `maxLength`. A `default` that does not fit this is treated as empty.
-- The fields of both windows are passed in `DISPLAYDECK_INPUT_<KEY>` on every run (fields of a window that was not opened get the remembered value or `default`). If both windows use the same key, they share one value.
+- The fields of both windows are passed in `DISPLAYDECK_INPUT_<KEY>` on every run (fields of a window that was not opened get the remembered value or `default`). If both windows use the same key, they share one value (if their `default` differs, the press window's is used).
 
 **Japanese fields (`_ja`)**: `name_ja`, `label_ja` and `credit_ja` are used only when DisplayDeck's screen language is Japanese (otherwise, or if missing, the field without `_ja`). There are no fields for other languages (such as `name_de`). `creditShort` has no `_ja`.
 
@@ -737,7 +737,7 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the sa
 - If there is an `icon`, it is drawn as a square to the left of the result text (also on low tiles). Its size is the smaller of one third of the result area's width and its height, multiplied by the "Icon size" setting.
 - Put the images for `icon` in the MOD folder in advance, and return the name of one of them. If the MOD writes an image into its own folder when it runs, the MOD needs approval again and stops running (section 8). Images in `DISPLAYDECK_MOD_DATA` cannot be used.
 - When `error` is written, or when neither `text` nor `sub` is present, `icon`, `state`, `progress`, `color` and `colors` are not used either. These are also cleared after DisplayDeck restarts or the settings change. The `state` border and the `progress` bar are drawn over the `color`/`colors` background.
-- The `detail` window (since 1.7, whose release date is not decided yet): when the output of a run from a press or long press has `detail`, a small window with large text appears over the grid. It shows the tile name at the top and the `detail` text below (wrapped if long). Pressing anywhere on it, or 30 seconds passing, closes it. It is not shown for runs on their own or "Try it now", nor with `error`.
+- The `detail` window (since 1.7, whose release date is not decided yet): when the output of a run from a press or long press has `detail`, a small window with large text appears over the grid. It shows the tile name at the top, and below it the result `text` (so it is clear what the text is about; omitted if `detail` already starts with it) and the `detail` text (wrapped if long). The text is as large as fits (short text is large). Pressing anywhere on it, or 30 seconds passing, closes it. It is not shown for runs on their own or "Try it now", nor with `error`.
 - Sample: from Dice MOD 1.2.0, rolling 1D6 returns the image of the face that came up (`dice-1.png` to `dice-6.png`) as `icon`.
 
 **Weather**
@@ -911,7 +911,7 @@ Out-Json @{
 ### 11. Versions this specification applies to
 
 - MODs were added in DisplayDeck 1.0.0 (November 2026). Bundling the Dice MOD in the release zip, and also reading the program's mods folder, started in 1.0.0.
-- This specification was checked against the 1.6.0 code. The items added in 1.7 (`iconTint`, `intervalSeconds`, `choices`, `DISPLAYDECK_TRIGGER`, the output's `icon`, `state` and `progress`, MOD collections, `hold`, `cursor`, `input`, and the output's `color` and `colors`) were checked against the 1.7 code in progress. They may still change before 1.7 is released. From 1.0.0 to 1.6.0, the rules for mod.json, environment variables and output have not changed.
+- This specification was checked against the 1.6.0 code. The items added in 1.7 (`iconTint`, `intervalSeconds`, `choices`, `DISPLAYDECK_TRIGGER`, the output's `icon`, `state` and `progress`, MOD collections, `hold`, `cursor`, `input` (including two windows), and the output's `color`, `colors` and `detail`) were checked against the 1.7 code in progress. They may still change before 1.7 is released. From 1.0.0 to 1.6.0, the rules for mod.json, environment variables and output have not changed.
 - 1.2.0: the default button on the approval screen became "No".
 - 1.5.0: icon recoloring was added, but MOD icons are not included (section 4).
 - 1.7 (release date not decided yet): `iconTint` (section 4) and `intervalSeconds` (sections 3 and 5) are added to mod.json, `choices` to setting fields (section 3), `hold`, `cursor` and `input` (sections 3 and 5), the environment variables `DISPLAYDECK_TRIGGER`, `DISPLAYDECK_INPUT_<KEY>` and `DISPLAYDECK_CURSOR_*` (section 6), and `icon`, `state`, `progress`, `color`, `colors` and `detail` to the tile output (section 7). `input` can also describe two windows (press and long press). A window for importing MODs from a MOD collection is added too (section 2). Older versions of DisplayDeck skip these (the icon keeps its own colors, the tile runs only when pressed, settings are free text fields, `DISPLAYDECK_TRIGGER` is empty, and the result is text only; there is no long press, input window or cursor information).
