@@ -273,7 +273,7 @@ mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のア
 | `progress` | 数 | 省ける | 進み具合（1.7 から）。0〜100 の数（小数も可）。外の値は近い端に寄せる。`"50"` のような文字は読まない。タイルの下の端の内側に細いバーで出す。色は `state` に合わせる（`ok`・無し＝アクセントの色、`warn`＝黄色、`alert`＝赤） |
 | `color` | 文字 | 省ける | 結果を出している間のタイルの地の色（1.7 から）。`#RRGGBB`。文字は見やすい白か黒になる。形が合わなければ使わない |
 | `colors` | 文字の配列 | 省ける | 2〜5 個の `#RRGGBB`（1.7 から）。タイルの地を同じ幅の縦の帯に塗り分ける（配色の見本など）。`color` より先。合わない色は飛ばし、2 個に満たなければ使わない |
-| `detail` | 文字 | 省ける | タイルに入りきらない長い文（説明・意味など。1.7 から）。400 文字まで（それより後は切る）。`\n` で行を分けられる。押した・長押しした回にあれば、タッチ画面に大きめの文字の小窓で出す（下） |
+| `detail` | 文字 | 省ける | タイルに入りきらない長い文（説明・意味など。1.7 から）。400 文字まで（それより後は切る）。`\n` で行を分けられる。押した・長押しした回にあれば、メインの画面に小さな窓で出す（下） |
 
 - `text`・`sub` は文字で書きます（数の `57` は読みません。`"57"` と書きます）。
 - 出し方: 上に名前を小さく、真ん中に `text`、下に `sub`。動いている間は前の結果を薄く出します（まだ結果が無ければ「実行しています…」）。高さの低いタイルでは `text` だけです。長押しの動作にしたときは、画面の下の知らせに `text` と `sub` を並べて出します。
@@ -282,7 +282,7 @@ mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のア
 - `icon` があれば、結果の文字の左に正方形で出します（高さの低いタイルでも出します）。大きさは、結果の欄の幅の 3 分の 1 と高さの小さいほうに、「アイコンの大きさ」の設定を掛けたものです。
 - `icon` に使う絵は、MOD のフォルダーに先に入れておき、その中から名前を選んで返します。動いたときに MOD のフォルダーへ絵を書き込むと、確かめ直しになって動かなくなります（8 節）。`DISPLAYDECK_MOD_DATA` の中の絵は使えません。
 - `error` を書いたとき・`text` と `sub` がどちらも無いときは、`icon`・`state`・`progress`・`color`・`colors` も使いません。起動し直したときや設定を変えたときは、これらも消えます。`color`・`colors` の地の上に、`state` の枠と `progress` のバーを描きます。
-- `detail` の小窓（1.7 から。1.7 の公開時期は未定）: 押した・長押しした回の出力に `detail` があると、そのタイルのすぐ上（入らなければ下）に、文の量に合わせた大きさの小窓を出します（ほかの所は覆わず、暗くもしません）。小窓には、タイルの名前・結果の `text`（`detail` が同じ文で始まるときは出さない）・`detail` の文を、入る中で大きめの文字で出します。タッチ画面のどこに触れても（マウスのクリックでも）閉じます。小窓の外に触れたときは、閉じると同時にその所の操作もそのまま効きます。何もしなくても 1 分で閉じます。ページの切り替え・暗くするときも閉じます。自動で動いた回と「今すぐ試す」・`error` のときは出しません。小窓は閉じると消えるので、大事な結果はタイルの `text`・`sub` にも出してください。
+- `detail` の窓（1.7 から。1.7 の公開時期は未定）: 押した・長押しした回の出力に `detail` があると、メインの画面のマウスカーソルの近くに、文の量に合わせた大きさの小さな窓を開きます（タッチ画面とは別の、本物の窓。カーソルがタッチ画面にあるときは、いちばん主な画面に開きます）。タッチ画面のボタンは何も隠しません。作業中の窓のフォーカスは奪いません。窓には、タイルの名前・結果の `text`（`detail` が同じ文で始まるときは出さない）・`detail` の文を出します。窓をクリックするか、タッチ画面に触れるか、1 分たつと閉じます。次の `detail` が来たら中身を入れ替えます。自動で動いた回と「今すぐ試す」・`error` のときは出しません。窓は閉じると消えるので、大事な結果はタイルの `text`・`sub` にも出してください。
 - 見本: ダイス MOD 1.2.0 から、1D6 を振ったときに出た目の絵（`dice-1.png`〜`dice-6.png`）を `icon` で返します。
 
 **天気**
@@ -728,7 +728,7 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the sa
 | `progress` | number | yes | Progress (since 1.7). A number from 0 to 100 (decimals allowed). Values outside are moved to the nearest end. Text such as `"50"` is not read. Shown as a thin bar inside the bottom edge of the tile, in the color of `state` (`ok` or none = accent color, `warn` = yellow, `alert` = red) |
 | `color` | text | yes | The tile's background color while the result is shown (since 1.7). `#RRGGBB`. The text becomes white or black, whichever is easier to read. Not used if it does not fit the format |
 | `colors` | array of text | yes | 2 to 5 `#RRGGBB` values (since 1.7). The tile's background is split into vertical bands of equal width (for a palette preview, for example). Takes priority over `color`. Values that do not fit are skipped; not used if fewer than 2 remain |
-| `detail` | text | yes | Long text that does not fit on the tile (an explanation, a meaning, and so on; since 1.7). Up to 400 characters (the rest is cut). Lines can be split with `\n`. On runs from a press or long press, it is shown in a small window with large text on the touch screen (below) |
+| `detail` | text | yes | Long text that does not fit on the tile (an explanation, a meaning, and so on; since 1.7). Up to 400 characters (the rest is cut). Lines can be split with `\n`. On runs from a press or long press, it is shown in a small window on the main screen (below) |
 
 - Write `text` and `sub` as strings (the number `57` is not read; write `"57"`).
 - Layout: the name small at the top, `text` in the middle, `sub` at the bottom. While running, the previous result is shown faded ("Running..." if there is no result yet). On low tiles only `text` is shown. When used as the long-press action, `text` and `sub` are shown side by side in the notice at the bottom of the screen.
@@ -737,7 +737,7 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the sa
 - If there is an `icon`, it is drawn as a square to the left of the result text (also on low tiles). Its size is the smaller of one third of the result area's width and its height, multiplied by the "Icon size" setting.
 - Put the images for `icon` in the MOD folder in advance, and return the name of one of them. If the MOD writes an image into its own folder when it runs, the MOD needs approval again and stops running (section 8). Images in `DISPLAYDECK_MOD_DATA` cannot be used.
 - When `error` is written, or when neither `text` nor `sub` is present, `icon`, `state`, `progress`, `color` and `colors` are not used either. These are also cleared after DisplayDeck restarts or the settings change. The `state` border and the `progress` bar are drawn over the `color`/`colors` background.
-- The `detail` window (since 1.7, whose release date is not decided yet): when the output of a run from a press or long press has `detail`, a small window sized to the text appears just above the tile (or below it if there is no room). It does not cover or dim anything else. It shows the tile name, the result `text` (omitted if `detail` already starts with it) and the `detail` text, in text as large as fits. Touching anywhere on the touch screen (or a mouse click) closes it; a touch outside the window also does what it normally does there. It also closes after 1 minute, on a page switch, or when the screen dims. It is not shown for runs on their own, "Try it now", or with `error`. The window disappears when closed, so also put important results in the tile's `text` and `sub`.
+- The `detail` window (since 1.7, whose release date is not decided yet): when the output of a run from a press or long press has `detail`, a small window sized to the text opens near the mouse pointer on the main screen (a real window, separate from the touch screen; if the pointer is on the touch screen, it opens on the primary screen). It hides nothing on the touch screen and does not take the focus from the window you are working in. It shows the tile name, the result `text` (omitted if `detail` already starts with it) and the `detail` text. Clicking the window, touching the touch screen, or 1 minute passing closes it. A new `detail` replaces its contents. It is not shown for runs on their own, "Try it now", or with `error`. The window disappears when closed, so also put important results in the tile's `text` and `sub`.
 - Sample: from Dice MOD 1.2.0, rolling 1D6 returns the image of the face that came up (`dice-1.png` to `dice-6.png`) as `icon`.
 
 **Weather**
