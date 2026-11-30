@@ -133,7 +133,7 @@ my-collection\     ← または my-collection.zip
 | `maxLength` | 整数 | | `20` | 入れられる文字数。1〜40 |
 
 - 合わない欄（key が決まりに合わない・`keys` も `choices` も使えない）は飛ばします。使える欄が 1 つも無ければ、`input` が無いのと同じです。
-- 入れられるのは、その欄の `keys` の文字（`choices` があればそのどれか）だけで、`maxLength` までです。
+- 入れられるのは、その欄の `keys` の文字（`choices` があればそのどれか）だけで、`maxLength` までです。`default` がこれに合わないときは、空として扱います。
 
 **日本語の項目（`_ja`）**: `name_ja`・`label_ja`・`credit_ja` は、DisplayDeck の画面の言語が日本語のときだけ使います（無ければ `_ja` の無いほう）。ほかの言語の項目（`name_de` など）はありません。`creditShort` に `_ja` はありません。
 
@@ -218,7 +218,7 @@ mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のア
   - mod.json に `"hold": true` と書いた MOD のタイルは、長押しで `DISPLAYDECK_TRIGGER` が `hold` で動きます。長押しの時間と輪の見せ方は、ほかのタイルと同じです。タイルの右上に、長押しできる印（点 3 つ）を出します。
   - 設定画面でそのタイルに長押しの動作を決めたときは、そちらが先です（MOD の長押しは動きません）。
 - 入力の窓（`input`。1.7 から。1.7 の公開時期は未定）:
-  - `when` が `tap` なら押したとき、`hold` なら長押ししたときに、タッチ画面のマス目を覆う入力の窓を出します。窓には MOD の名前、欄の名前と今の値（押すとその欄を選ぶ）、選んだ欄のキー（`keys`）か選ぶボタン（`choices`）、1 字消す・全部消す、「OK」「やめる」があります。30 秒さわらなければ「やめる」と同じです。
+  - `when` が `tap` なら押したとき、`hold` なら長押ししたときに、タッチ画面のマス目を覆う入力の窓を出します。窓には MOD の名前、欄の名前と今の値（押すとその欄を選ぶ）、選んだ欄のキー（`keys`）か選ぶボタン（`choices`）、1 字消す・全部消す、「OK」「やめる」があります。30 秒さわらなければ、またはページを切り替えると「やめる」と同じです。
   - 「OK」で、入れた値を `DISPLAYDECK_INPUT_<KEY>` に入れて動かします（`DISPLAYDECK_TRIGGER` は `when` が `tap` なら `tap`、`hold` なら `hold`）。「やめる」なら動かしません。
   - 入れた値はタイルごとに覚え、設定と一緒に保存します。次に窓を出すときはその値が入っています。窓を出さずに動くとき（`when` が `hold` で押したとき・自動・「今すぐ試す」）も、覚えている値（無ければ `default`）を渡します。
   - `when` が `hold` のタイルに、設定画面で長押しの動作を決めたときは、窓は出せません（覚えている値か `default` で動きます）。`"hold": true` と `when: "hold"` を両方書いたときは、長押しで窓を出し、「OK」で `hold` として動きます。
@@ -450,7 +450,7 @@ Out-Json @{
 ### 11. この仕様が当てはまる版
 
 - MOD は DisplayDeck 1.0.0（2026 年 11 月）で入りました。ダイス MOD を配布用 zip に入れ、プログラムの場所の mods も読むのも 1.0.0 からです。
-- この仕様書は 1.6.0 のコードで確かめました。1.7 で入る項目（`iconTint`・`intervalSeconds`・`choices`・`DISPLAYDECK_TRIGGER`・出力の `icon`・`state`・`progress`・MOD 集。`hold`・`cursor`・`input`・`color`・`colors` は作っている途中で、仕様を先に書いています）は、1.7 の作業中のコードで確かめました。1.7 を出すまでに、まだ変わることがあります。1.0.0 から 1.6.0 まで、mod.json・環境変数・出力の決まりは変わっていません。
+- この仕様書は 1.6.0 のコードで確かめました。1.7 で入る項目（`iconTint`・`intervalSeconds`・`choices`・`DISPLAYDECK_TRIGGER`・出力の `icon`・`state`・`progress`・MOD 集・`hold`・`cursor`・`input`・出力の `color`・`colors`）は、1.7 の作業中のコードで確かめました。1.7 を出すまでに、まだ変わることがあります。1.0.0 から 1.6.0 まで、mod.json・環境変数・出力の決まりは変わっていません。
 - 1.2.0: 確かめる画面の既定のボタンを「いいえ」にしました。
 - 1.5.0: アイコンの色の付け替えが入りましたが、MOD のアイコンは対象外です（4 節）。
 - 1.7（公開時期は未定）: mod.json に `iconTint`（4 節）と `intervalSeconds`（3・5 節）、設定の欄に `choices`（3 節）、`hold`・`cursor`・`input`（3・5 節）、環境変数 `DISPLAYDECK_TRIGGER`・`DISPLAYDECK_INPUT_<KEY>`・`DISPLAYDECK_CURSOR_*`（6 節）、タイルの出力に `icon`・`state`・`progress`・`color`・`colors`（7 節）が入ります。MOD 集からまとめて取り込む画面も入ります（2 節）。古い版の DisplayDeck は、これらの項目を読み飛ばします（アイコンは元の色のまま、タイルは押したときだけ動き、設定は自由に打つ欄、`DISPLAYDECK_TRIGGER` は空、結果は文字だけ。長押し・入力の窓・カーソルの情報は無い）。
@@ -582,7 +582,7 @@ Lets the user enter values, such as numbers, on the touch screen before the MOD 
 | `maxLength` | integer | | `20` | How many characters can be entered. 1–40 |
 
 - Fields that do not fit the rules (a key that breaks the rules, or neither `keys` nor `choices` usable) are skipped. If no field is usable, it is the same as no `input`.
-- Only the characters in the field's `keys` (or one of its `choices`) can be entered, up to `maxLength`.
+- Only the characters in the field's `keys` (or one of its `choices`) can be entered, up to `maxLength`. A `default` that does not fit this is treated as empty.
 
 **Japanese fields (`_ja`)**: `name_ja`, `label_ja` and `credit_ja` are used only when DisplayDeck's screen language is Japanese (otherwise, or if missing, the field without `_ja`). There are no fields for other languages (such as `name_de`). `creditShort` has no `_ja`.
 
@@ -667,7 +667,7 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the sa
   - A tile of a MOD whose mod.json has `"hold": true` runs it with `DISPLAYDECK_TRIGGER` set to `hold` on a long press. The long-press time and ring are the same as other tiles. The tile shows the long-press mark (three dots) at the top right.
   - If a long-press action is set for that tile in the settings, that action wins (the MOD's long press does not run).
 - The input window (`input`; since 1.7, whose release date is not decided yet):
-  - With `when` set to `tap` on a press, or `hold` on a long press, an input window covering the grid appears on the touch screen. It shows the MOD name, each field's name and current value (press one to select it), the keys (`keys`) or choice buttons (`choices`) of the selected field, delete-one and clear, and "OK" and "Cancel". After 30 seconds without a touch it is the same as "Cancel".
+  - With `when` set to `tap` on a press, or `hold` on a long press, an input window covering the grid appears on the touch screen. It shows the MOD name, each field's name and current value (press one to select it), the keys (`keys`) or choice buttons (`choices`) of the selected field, delete-one and clear, and "OK" and "Cancel". After 30 seconds without a touch, or when the page is switched, it is the same as "Cancel".
   - "OK" runs the MOD with the entered values in `DISPLAYDECK_INPUT_<KEY>` (`DISPLAYDECK_TRIGGER` is `tap` when `when` is `tap`, and `hold` when it is `hold`). "Cancel" does not run it.
   - The entered values are remembered per tile and saved with the settings, and are filled in the next time the window opens. Runs without the window (a press when `when` is `hold`, runs on its own, "Try it now") also receive the remembered values (or `default`).
   - If a long-press action is set in the settings for a tile whose `when` is `hold`, the window cannot be opened (the remembered values or `default` are used). With both `"hold": true` and `when: "hold"`, a long press opens the window, and "OK" runs it as `hold`.
@@ -899,7 +899,7 @@ Out-Json @{
 ### 11. Versions this specification applies to
 
 - MODs were added in DisplayDeck 1.0.0 (November 2026). Bundling the Dice MOD in the release zip, and also reading the program's mods folder, started in 1.0.0.
-- This specification was checked against the 1.6.0 code. The items added in 1.7 (`iconTint`, `intervalSeconds`, `choices`, `DISPLAYDECK_TRIGGER`, the output's `icon`, `state` and `progress`, and MOD collections) were checked against the 1.7 code in progress. `hold`, `cursor`, `input`, `color` and `colors` are still being built; their specification is written first. They may still change before 1.7 is released. From 1.0.0 to 1.6.0, the rules for mod.json, environment variables and output have not changed.
+- This specification was checked against the 1.6.0 code. The items added in 1.7 (`iconTint`, `intervalSeconds`, `choices`, `DISPLAYDECK_TRIGGER`, the output's `icon`, `state` and `progress`, MOD collections, `hold`, `cursor`, `input`, and the output's `color` and `colors`) were checked against the 1.7 code in progress. They may still change before 1.7 is released. From 1.0.0 to 1.6.0, the rules for mod.json, environment variables and output have not changed.
 - 1.2.0: the default button on the approval screen became "No".
 - 1.5.0: icon recoloring was added, but MOD icons are not included (section 4).
 - 1.7 (release date not decided yet): `iconTint` (section 4) and `intervalSeconds` (sections 3 and 5) are added to mod.json, `choices` to setting fields (section 3), `hold`, `cursor` and `input` (sections 3 and 5), the environment variables `DISPLAYDECK_TRIGGER`, `DISPLAYDECK_INPUT_<KEY>` and `DISPLAYDECK_CURSOR_*` (section 6), and `icon`, `state`, `progress`, `color` and `colors` to the tile output (section 7). A window for importing MODs from a MOD collection is added too (section 2). Older versions of DisplayDeck skip these (the icon keeps its own colors, the tile runs only when pressed, settings are free text fields, `DISPLAYDECK_TRIGGER` is empty, and the result is text only; there is no long press, input window or cursor information).
