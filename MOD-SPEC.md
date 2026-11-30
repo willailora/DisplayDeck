@@ -346,6 +346,7 @@ mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のア
 - 打ち切り（タイル 15 秒・天気 20 秒）より十分早く終わるようにしてください。通信には自分で短い時間切れを付けてください（見本の MOD は 10 秒）。
 - 同じ問い合わせを何度も繰り返さないでください（結果を `DISPLAYDECK_MOD_DATA` にためるなど）。天気の `intervalMinutes` とタイルの `intervalSeconds` は、使うサービスの制限に合わせてください。
 - 同じ MOD が同時に動くことがあるので、`DISPLAYDECK_MOD_DATA` のファイルが壊れない書き方にしてください。
+- 一覧などの大きなデータは、スクリプトに書き込まず、MOD のフォルダーの中のファイル（zip に圧縮してよい。Windows PowerShell 5.1 なら System.IO.Compression で読める）に入れて、動くたびに必要な分だけ読むと、スクリプトが小さく速いままになります。MOD のフォルダー全体の上限（8 節）は守ってください。
 - `"cursor": true` は、カーソルの情報を使う MOD だけにしてください（動かすたびに画面の 1 点を読みます）。カーソルの情報を保存したり送ったりしないでください。
 - パスワードや API キーのような秘密を、設定の欄で受け取らないでください（暗号化されずに保存・書き出しされます）。
 - `error` などの文は、`DISPLAYDECK_LANG` を見て利用者の言語で出してください（無理なら英語で）。
@@ -802,6 +803,7 @@ These are requests, not rules.
 - Finish well within the time limit (15 seconds for tiles, 20 for weather). Give network requests your own short timeout (the sample MODs use 10 seconds).
 - Do not repeat the same request over and over (keep results in `DISPLAYDECK_MOD_DATA`, for example). Set a weather MOD's `intervalMinutes` and a tile MOD's `intervalSeconds` to fit the service's limits.
 - The same MOD can run more than once at the same time, so write files in `DISPLAYDECK_MOD_DATA` in a way that does not corrupt them.
+- Put large data such as lists in a file inside the MOD folder (it may be a compressed zip; Windows PowerShell 5.1 can read it with System.IO.Compression) instead of writing it into the script, and read only what you need on each run. This keeps the script small and fast. Keep within the limits for the whole MOD folder (section 8).
 - Use `"cursor": true` only in MODs that use the cursor information (each run reads one pixel of the screen). Do not save or send the cursor information.
 - Do not ask for secrets such as passwords or API keys in the setting fields (they are stored and exported unencrypted).
 - Show `error` and other text in the user's language by looking at `DISPLAYDECK_LANG` (English if that is not possible).
