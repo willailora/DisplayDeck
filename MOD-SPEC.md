@@ -66,7 +66,7 @@ my-collection\     ← または my-collection.zip
 ```
 
 - MOD 集の直下のフォルダーを 1 つずつ MOD として読みます。ZIP の中身が 1 つのフォルダーに包まれていて、その中に mod.json のあるフォルダーがあれば、その中を読みます。
-- ZIP は 64MB まで、広げた中身は全部で 256MB までです。ZIP のいちばん上に置いたファイル（MOD 集の説明書など）は写しません。ZIP の中に使えない名前（Windows のファイル名に使えない文字を含む・「.」か空白で終わる）があると、ZIP ごと開けません。
+- ZIP は 64MB まで、広げた中身は全部で 256MB までです。ZIP のいちばん上に置いたファイル（MOD 集の説明書など）は写しません。ZIP の中に使えない名前（Windows のファイル名に使えない文字を含む・「.」か空白で終わる・Windows が特別扱いする名前（CON・PRN・AUX・NUL・COM0〜9・LPT0〜9。「CON.txt」のように拡張子が付いても同じ））があると、ZIP ごと開けません。
 - 一覧には直下のフォルダーがすべて出ます。上の「一覧に出る条件」に合わないものは灰色になり、理由が出ます（取り込めません）。写すときは 8 節の上限（200 ファイル・20MB・8 段・リンクなし）も見ます。
 - 写す先は、利用者の mods の中の、MOD 集と同じ名前のフォルダーです（その名前を別の MOD が使っていれば `-2` などを付けます）。同じ id の MOD が利用者の mods にあれば、置き換えるか聞いてから、そのフォルダーと入れ替えます。
 - まとめて確かめられるのは、その画面で取り込んだ MOD だけです。確かめる画面には、選んだ MOD の 8 節の内容をまとめて出します。既定のボタンは「いいえ」です。
@@ -559,7 +559,7 @@ my-collection\     <- or my-collection.zip
 ```
 
 - Each folder directly inside the collection is read as one MOD. If the ZIP's contents are wrapped in a single folder that contains folders with mod.json, those inner folders are read.
-- The ZIP can be up to 64 MB, and up to 256 MB in total when expanded. Files at the top level of the ZIP (such as a readme for the collection) are not copied. If the ZIP contains a name that cannot be used (characters not allowed in Windows file names, or ending in "." or a space), the whole ZIP cannot be opened.
+- The ZIP can be up to 64 MB, and up to 256 MB in total when expanded. Files at the top level of the ZIP (such as a readme for the collection) are not copied. If the ZIP contains a name that cannot be used (characters not allowed in Windows file names, ending in "." or a space, or a name Windows reserves for devices: CON, PRN, AUX, NUL, COM0–9 or LPT0–9, also with an extension such as "CON.txt"), the whole ZIP cannot be opened.
 - Every folder directly inside appears in the list. Folders that do not meet the "Conditions for appearing in the list" above are grayed out with the reason (they cannot be imported). Copying also checks the limits in section 8 (200 files, 20 MB, 8 levels, no links).
 - Each MOD is copied into a folder in the user's mods with the same name as in the collection (if another MOD already uses that name, `-2` or similar is added). If a MOD with the same id is in the user's mods, DisplayDeck asks before replacing that folder.
 - Only MODs imported in that window can be approved together. The approval screen shows the section 8 details of all chosen MODs together. The default button is "No".
