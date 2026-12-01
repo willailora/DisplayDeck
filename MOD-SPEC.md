@@ -1,7 +1,7 @@
 # DisplayDeck MOD 仕様書 / DisplayDeck MOD Specification
 
-MOD を作る人向けの仕様です。DisplayDeck 1.6.0 のコード（1.7 で入る項目は 1.7 の作業中のコード）で確かめた内容です（当てはまる版は最後の節）。
-This is the specification for people who make MODs. It was checked against the DisplayDeck 1.6.0 code (and, for items added in 1.7, the 1.7 code in progress; see the last section for versions).
+MOD を作る人向けの仕様です。DisplayDeck 1.6.0 のコード（1.8 で入る項目は 1.8 の作業中のコード）で確かめた内容です（当てはまる版は最後の節）。
+This is the specification for people who make MODs. It was checked against the DisplayDeck 1.6.0 code (and, for items added in 1.8, the 1.8 code in progress; see the last section for versions).
 
 - [日本語](#日本語)
 - [English](#english)
@@ -18,7 +18,7 @@ MOD は、DisplayDeck とは別に配る小さなプログラムです。利用�
 
 | 種類（`kind`） | 使われる所 | いつ動くか |
 |---|---|---|
-| `tile` | タイル。設定画面でタイルの種類を「MOD（追加の機能）」にして選ぶ。結果をタイルに出す（長押しの動作にしたときは、画面の下の知らせに出す） | タイルを押したとき（1.7 から、`intervalSeconds` を書くと決めた間隔ごとにも。5 節） |
+| `tile` | タイル。設定画面でタイルの種類を「MOD（追加の機能）」にして選ぶ。結果をタイルに出す（長押しの動作にしたときは、画面の下の知らせに出す） | タイルを押したとき（1.8 から、`intervalSeconds` を書くと決めた間隔ごとにも。5 節） |
 | `weather` | 天気の取り先。「その他の設定…」→「時計・予定・OBS」→「天気」の「取り先」で選ぶ。時計のカードの天気の行・天気のタイル・天気の部品に出る | 決めた間隔ごと |
 
 天気の MOD を取り先にしている間は、気象庁の警報・注意報は出ません。
@@ -51,7 +51,7 @@ mods\
 
 一覧に出ても、「確かめて使う」にはさらに次が要ります（8 節）: フォルダーの中が全部で 200 ファイル・20MB まで、サブフォルダーは 8 段まで、どこにもリンクが無い。
 
-**MOD 集（いくつもの MOD をまとめて配る）**（1.7 から。1.7 の公開時期は未定）
+**MOD 集（いくつもの MOD をまとめて配る）**（1.8 から。1.8 の公開時期は未定）
 
 利用者は、タイルの設定の「MOD 集から選ぶ…」で MOD 集を開き、選んだ MOD を利用者の mods に写して、まとめて確かめられます。MOD 集は、MOD のフォルダーを並べたフォルダーか、その ZIP です。
 
@@ -84,17 +84,17 @@ my-collection\     ← または my-collection.zip
 | `name` | 文字 | | id | 一覧とタイルに出る名前。40 文字で切る |
 | `name_ja` | 文字 | | `name` | 画面が日本語のときの名前 |
 | `version` | 文字 | | 空 | 名前の隣に出す版。20 文字で切る |
-| `tags` | 文字の配列 | | なし | 分類（下の「`tags`（分類）」）。MOD を選ぶ画面で分類ごとに絞り込める。いくつ付けてもよい（1.7 から。1.7 の公開時期は未定） |
+| `tags` | 文字の配列 | | なし | 分類（下の「`tags`（分類）」）。MOD を選ぶ画面で分類ごとに絞り込める。いくつ付けてもよい（1.8 から。1.8 の公開時期は未定） |
 | `command` | 文字 | 必須 | — | 動かすファイルの名前。MOD のフォルダーの直下のファイルだけ（`\`・`/`・`:` を含めない。`.`・`..` も不可）。拡張子は `.ps1` か `.exe`（`.bat`・`.cmd` は不可） |
-| `icon` | 文字 | | DisplayDeck の MOD のアイコン | タイルのアイコン。直下の `.png`・`.jpg`・`.webp`（`.webp` は 1.7 から）、2MB まで（4 節）。合わないときは既定のアイコン |
-| `iconTint` | 真偽 | | `false` | `true` のときだけ、アイコンをテーマの色に付け替える（`.png` のアイコンだけ。4 節。1.7 から。1.7 の公開時期は未定） |
+| `icon` | 文字 | | DisplayDeck の MOD のアイコン | タイルのアイコン。直下の `.png`・`.jpg`・`.webp`（`.webp` は 1.8 から）、2MB まで（4 節）。合わないときは既定のアイコン |
+| `iconTint` | 真偽 | | `false` | `true` のときだけ、アイコンをテーマの色に付け替える（`.png` のアイコンだけ。4 節。1.8 から。1.8 の公開時期は未定） |
 | `hosts` | 文字の配列 | | なし | 通信先。確かめる画面と設定画面に出す。1 つ 100 文字で切り、10 個まで（それより多いと「…」）。出すだけで、DisplayDeck は通信を確かめたり止めたりしない |
 | `settings` | 配列 | | なし | 設定の欄（下の表） |
 | `intervalMinutes` | 整数 | | `30` | 天気だけ。動かす間隔（分）。15〜360 に収める。`30.0` や `"30"` と書くと読まずに 30 |
-| `intervalSeconds` | 整数 | | なし | タイルだけ。書くと、タイルが見えている間、この間隔（秒）ごとにも自動で動く（5 節）。30〜3600 に収める（0 や負の数も 30 になるので、自動で動かさないときは書かない）。`30.0` や `"30"` と書くと読まず、自動では動かない（1.7 から。1.7 の公開時期は未定） |
-| `hold` | 真偽 | | `false` | タイルだけ。`true` なら、タイルを長押しすると、この MOD を `DISPLAYDECK_TRIGGER` が `hold` で動かす（5 節。1.7 から。1.7 の公開時期は未定） |
-| `cursor` | 真偽 | | `false` | タイルだけ。`true` なら、動かすたびにマウスカーソルの情報を環境変数で渡す（6 節。1.7 から） |
-| `input` | オブジェクトか配列 | | なし | タイルだけ。入力の窓（下の「`input`（入力の窓）」と 5 節。1.7 から） |
+| `intervalSeconds` | 整数 | | なし | タイルだけ。書くと、タイルが見えている間、この間隔（秒）ごとにも自動で動く（5 節）。30〜3600 に収める（0 や負の数も 30 になるので、自動で動かさないときは書かない）。`30.0` や `"30"` と書くと読まず、自動では動かない（1.8 から。1.8 の公開時期は未定） |
+| `hold` | 真偽 | | `false` | タイルだけ。`true` なら、タイルを長押しすると、この MOD を `DISPLAYDECK_TRIGGER` が `hold` で動かす（5 節。1.8 から。1.8 の公開時期は未定） |
+| `cursor` | 真偽 | | `false` | タイルだけ。`true` なら、動かすたびにマウスカーソルの情報を環境変数で渡す（6 節。1.8 から） |
+| `input` | オブジェクトか配列 | | なし | タイルだけ。入力の窓（下の「`input`（入力の窓）」と 5 節。1.8 から） |
 | `credit` | 文字 | | なし | 天気だけ。出典。200 文字で切る。設定画面と「このアプリについて」に出す。`creditShort` が無ければ天気の隣にも出す |
 | `credit_ja` | 文字 | | `credit` | 画面が日本語のときの出典 |
 | `creditUrl` | 文字 | | なし | 天気だけ。出典のページ。`https://` で始まるものだけ使う（ほかは無視）。天気の行・天気のタイルを押すと開く |
@@ -108,13 +108,13 @@ my-collection\     ← または my-collection.zip
 | `label` | 文字 | | key | 欄の名前。60 文字で切る |
 | `label_ja` | 文字 | | `label` | 画面が日本語のときの欄の名前 |
 | `default` | 文字 | | なし | 欄が空のときに渡す値。200 文字で切る |
-| `choices` | 文字の配列 | | なし | 選ぶ形にする（1.7 から。1.7 の公開時期は未定）。1〜50 個、1 つ 100 文字まで。合わない（数が多い・長い・文字でないものがある）ときは無いのと同じ（自由に打てる欄のまま）。`default` は選択肢の中の値にする |
+| `choices` | 文字の配列 | | なし | 選ぶ形にする（1.8 から。1.8 の公開時期は未定）。1〜50 個、1 つ 100 文字まで。合わない（数が多い・長い・文字でないものがある）ときは無いのと同じ（自由に打てる欄のまま）。`default` は選択肢の中の値にする |
 
 - `choices` があると、設定画面でその欄は一覧から選ぶ形になり、選んだ値をそのまま渡します（大文字・小文字もそのまま）。保存されている値が選択肢に無いときは `default`、それも無ければ最初の選択肢になります。古い版の DisplayDeck は `choices` を読み飛ばし、自由に打てる欄のままです。
 - 使う欄は 3 つまでです（4 つ目からは無視。key が決まりに合わない欄は数えずに飛ばします）。
 - 利用者が欄に入れられるのは 200 文字までです。タイルの設定では、空の欄に `default` を薄い字で出します。
 
-**`tags`（分類）**（1.7 から。1.7 の公開時期は未定）
+**`tags`（分類）**（1.8 から。1.8 の公開時期は未定）
 
 MOD を選ぶ画面（タイルの設定の MOD の欄・左の「MOD…」・「MOD 集から選ぶ…」）で、分類ごとに絞り込むための項目です。MOD が 100 個を超える MOD 集でも、探しやすくなります。
 
@@ -144,11 +144,11 @@ MOD を選ぶ画面（タイルの設定の MOD の欄・左の「MOD…」・�
 | `words` | ことば・知識 | Words & trivia | 分野 |  |
 | `health` | 健康・暮らし | Health & home | 分野 |  |
 
-**`input`（入力の窓）**（1.7 から。1.7 の公開時期は未定）
+**`input`（入力の窓）**（1.8 から。1.8 の公開時期は未定）
 
 押したときに、タッチ画面で数などを入れてもらってから動かすための項目です。入れた値は `DISPLAYDECK_INPUT_<KEY>` で渡します（6 節）。
 
-`input` は 1 つのオブジェクト（窓が 1 つ）か、2 つまでのオブジェクトの配列（押したときの窓と長押しの窓）です。配列のときは `when` が `tap` のものと `hold` のものを 1 つずつ書きます（同じ `when` の 2 つ目は無視）。配列は 1.7 から使えます。
+`input` は 1 つのオブジェクト（窓が 1 つ）か、2 つまでのオブジェクトの配列（押したときの窓と長押しの窓）です。配列のときは `when` が `tap` のものと `hold` のものを 1 つずつ書きます（同じ `when` の 2 つ目は無視）。配列は 1.8 から使えます。
 
 | 項目 | 型 | 必須 | 既定 | 決まり |
 |---|---|---|---|---|
@@ -178,17 +178,17 @@ MOD を選ぶ画面（タイルの設定の MOD の欄・左の「MOD…」・�
 #### 今の決まり
 
 - 使うのはタイルの MOD だけです（天気の MOD の `icon` は使いません）。
-- `icon` には MOD のフォルダーの直下のファイルの名前を書きます。`.png`・`.jpg`・`.webp`（`.jpeg` は不可。`.webp` は 1.7 から。Windows の WebP の部品が無い PC では出ない）、2MB まで、リンクは不可です。書かないとき・合わないときは、DisplayDeck の MOD のアイコンを出します。
+- `icon` には MOD のフォルダーの直下のファイルの名前を書きます。`.png`・`.jpg`・`.webp`（`.jpeg` は不可。`.webp` は 1.8 から。Windows の WebP の部品が無い PC では出ない）、2MB まで、リンクは不可です。書かないとき・合わないときは、DisplayDeck の MOD のアイコンを出します。
 - 正方形の絵として描きます（正方形でない絵は正方形に引き伸ばされます）。同梱のアイコンと同じ、384×384・透明の地の PNG がおすすめです。
 - 大きさはタイルの大きさと「アイコンの大きさ」の設定で決まります。名前はふつうアイコンの下です（設定で重ねる・出さないもできます）。
-- 一度押すと、アイコンの所に結果を出します（7 節）。1.7 から（1.7 の公開時期は未定）、出力の `icon` で、結果と並べて別のアイコンを出せます（7 節）。
+- 一度押すと、アイコンの所に結果を出します（7 節）。1.8 から（1.8 の公開時期は未定）、出力の `icon` で、結果と並べて別のアイコンを出せます（7 節）。
 - 利用者はタイルごとにアイコンを別の画像に替えられます。MOD のタイルでは「アイコンの出し方」の「タイルいっぱい」は使えません。
-- テーマの色（「背景・テーマ…」の「アイコンの色」と、タイルごとの「アイコンの色」）に付け替わるのは、mod.json に `"iconTint": true` と書いた MOD の `.png` のアイコンだけです（1.7 から。1.7 の公開時期は未定で、今の版では元の色のまま。下の「テーマの色に付け替わるアイコンの作り方」）。書かないとき・`.jpg` のときは、元の色のまま出ます。
+- テーマの色（「背景・テーマ…」の「アイコンの色」と、タイルごとの「アイコンの色」）に付け替わるのは、mod.json に `"iconTint": true` と書いた MOD の `.png` のアイコンだけです（1.8 から。1.8 の公開時期は未定で、今の版では元の色のまま。下の「テーマの色に付け替わるアイコンの作り方」）。書かないとき・`.jpg` のときは、元の色のまま出ます。
   - `icon` を書かない MOD が出す既定のアイコンは DisplayDeck の同梱のアイコンなので、こちらはいつも付け替わります。
 
 #### テーマの色に付け替わるアイコンの作り方
 
-mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のアイコンと同じように付け替えます（DisplayDeck 1.7 から。1.7 の公開時期は未定です。今の版はこの項目を読み飛ばすので、先に書いておいても害はありません）。付け替えるのは、`icon` が `.png` で、利用者が「この MOD を確かめて使う」を押した MOD だけです。下は、その付け替えの決まり（コードにあるもの）です。見本は同梱のダイス MOD（1.1.0 から `iconTint` を使っています）。
+mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のアイコンと同じように付け替えます（DisplayDeck 1.8 から。1.8 の公開時期は未定です。今の版はこの項目を読み飛ばすので、先に書いておいても害はありません）。付け替えるのは、`icon` が `.png` で、利用者が「この MOD を確かめて使う」を押した MOD だけです。下は、その付け替えの決まり（コードにあるもの）です。見本は同梱のダイス MOD（1.1.0 から `iconTint` を使っています）。
 
 **付け替えのしくみ**
 
@@ -238,20 +238,20 @@ mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のア
 
 **いつ動くか**
 
-- タイル: 押したとき（長押しの動作にしたときは長押しで）と、設定画面の「今すぐ試す」。1.7 から、mod.json に `intervalSeconds` を書いた MOD は自動でも動きます（下）。
+- タイル: 押したとき（長押しの動作にしたときは長押しで）と、設定画面の「今すぐ試す」。1.8 から、mod.json に `intervalSeconds` を書いた MOD は自動でも動きます（下）。
   - 動いている間に同じタイルを押しても受け付けません（自動で動いている間も同じ）。
   - 同じ MOD のタイルを 2 枚置いたときや「今すぐ試す」とは、同時に動くことがあります。
-- タイルが自動で動くとき（`intervalSeconds`。1.7 から。1.7 の公開時期は未定）:
+- タイルが自動で動くとき（`intervalSeconds`。1.8 から。1.8 の公開時期は未定）:
   - タッチ画面にタイルが見えている間だけ動きます（今のページのタイルと、共通のボタン）。画面を暗くしている間・隠れている間・PC のロック中・詳細やミキサーなどの画面で覆われている間・ほかのページを出している間は動きません。長押しの動作にした MOD は、自動では動きません。
   - タイルが見えるようになったとき、まだ動いていないか、前の回が終わってから `intervalSeconds` が過ぎていれば、すぐ動きます。そのあとは、前の回（押して動かした回も含む）が終わってから `intervalSeconds` ごとです。
   - タイルごとに数えます（同じ MOD のタイルを 2 枚置けば、それぞれ動きます）。設定を変えると、結果を消して最初から数えます。
   - 自動で動いている間は前の結果をそのまま出し、「実行しています…」は出しません。失敗したときは、押したときと同じく失敗の文を出します。
   - まだ確かめていない MOD は、何も出さずに動きません（10 秒ごとに見直します）。
   - 自動で動いた回は `DISPLAYDECK_TRIGGER` が `interval` になります（6 節）。押すと数や記録が変わる MOD（カウンターなど）に `intervalSeconds` を付けるときは、`interval` の回は何も変えずに今の値を出すだけにしてください。`DISPLAYDECK_TRIGGER` が空（古い版）のときは、押したときと同じに扱ってください。自動で動いた回は、入力の窓を出さずに前に入れた値で動きます。
-- タイルを長押ししたとき（`hold`。1.7 から。1.7 の公開時期は未定）:
+- タイルを長押ししたとき（`hold`。1.8 から。1.8 の公開時期は未定）:
   - mod.json に `"hold": true` と書いた MOD のタイルは、長押しで `DISPLAYDECK_TRIGGER` が `hold` で動きます。長押しの時間と輪の見せ方は、ほかのタイルと同じです。タイルの右上に、長押しできる印（点 3 つ）を出します。
   - 設定画面でそのタイルに長押しの動作を決めたときは、そちらが先です（MOD の長押しは動きません）。
-- 入力の窓（`input`。1.7 から。1.7 の公開時期は未定）:
+- 入力の窓（`input`。1.8 から。1.8 の公開時期は未定）:
   - `when` が `tap` なら押したとき、`hold` なら長押ししたときに、タッチ画面のマス目を覆う入力の窓を出します。窓には MOD の名前、欄の名前と今の値（押すとその欄を選ぶ）、選んだ欄のキー（`keys`）か選ぶボタン（`choices`）、1 字消す・全部消す、「OK」「やめる」があります。30 秒さわらなければ、またはページを切り替えると「やめる」と同じです。
   - 「OK」で、入れた値を `DISPLAYDECK_INPUT_<KEY>` に入れて動かします（`DISPLAYDECK_TRIGGER` は `when` が `tap` なら `tap`、`hold` なら `hold`）。「やめる」なら動かしません。
   - 入れた値はタイルごとに覚え、設定と一緒に保存します。次に窓を出すときはその値が入っています。窓を出さずに動くとき（`when` が `hold` で押したとき・自動・「今すぐ試す」）も、覚えている値（無ければ `default`）を渡します。
@@ -268,9 +268,9 @@ mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のア
 | 名前 | 中身 | 例 |
 |---|---|---|
 | `DISPLAYDECK_SETTING_<KEY>` | 設定の欄の値。`<KEY>` は settings の key を大文字にしたもの。利用者の値が空なら `default`、それも無ければ空の文字。宣言した欄の分は必ず作る。制御文字は空白にし、200 文字まで。前後の空白は消さない | key が `place` なら `DISPLAYDECK_SETTING_PLACE` |
-| `DISPLAYDECK_TRIGGER` | 何で動いたか（1.7 から。1.7 の公開時期は未定）。`tap`（タイルを押した）・`hold`（長押しの動作にした MOD か、`"hold": true` の MOD を長押しした）・`interval`（`intervalSeconds` で自動で動いた。天気の MOD は決まった間隔・起動したとき・設定を変えたとき）・`test`（設定画面の「今すぐ試す」「試しに読む」）。古い版では作られない（空） | `interval` |
-| `DISPLAYDECK_INPUT_<KEY>` | 入力の窓で入れた値（1.7 から。3・5 節）。`<KEY>` は `fields` の key を大文字にしたもの。`input` に書いた欄の分は必ず作る（値が無ければ空）。古い版では作られない | key が `pages` なら `DISPLAYDECK_INPUT_PAGES` |
-| `DISPLAYDECK_CURSOR_X`・`DISPLAYDECK_CURSOR_Y` | `"cursor": true` のときだけ（1.7 から）。動かす直前のマウスカーソルの位置（すべての画面をまとめた座標。物理ピクセル。負の数もある） | `2560`、`-1200` |
+| `DISPLAYDECK_TRIGGER` | 何で動いたか（1.8 から。1.8 の公開時期は未定）。`tap`（タイルを押した）・`hold`（長押しの動作にした MOD か、`"hold": true` の MOD を長押しした）・`interval`（`intervalSeconds` で自動で動いた。天気の MOD は決まった間隔・起動したとき・設定を変えたとき）・`test`（設定画面の「今すぐ試す」「試しに読む」）。古い版では作られない（空） | `interval` |
+| `DISPLAYDECK_INPUT_<KEY>` | 入力の窓で入れた値（1.8 から。3・5 節）。`<KEY>` は `fields` の key を大文字にしたもの。`input` に書いた欄の分は必ず作る（値が無ければ空）。古い版では作られない | key が `pages` なら `DISPLAYDECK_INPUT_PAGES` |
+| `DISPLAYDECK_CURSOR_X`・`DISPLAYDECK_CURSOR_Y` | `"cursor": true` のときだけ（1.8 から）。動かす直前のマウスカーソルの位置（すべての画面をまとめた座標。物理ピクセル。負の数もある） | `2560`、`-1200` |
 | `DISPLAYDECK_CURSOR_SCREEN` | `"cursor": true` のときだけ。カーソルのある画面の大きさ `幅x高さ`（物理ピクセル） | `3840x2160` |
 | `DISPLAYDECK_CURSOR_HZ` | `"cursor": true` のときだけ。その画面のリフレッシュレート（整数の Hz。取れなければ空） | `144` |
 | `DISPLAYDECK_CURSOR_COLOR` | `"cursor": true` のときだけ。カーソルの下の 1 点の色 `#RRGGBB`（取れなければ空） | `#3A86FF` |
@@ -299,25 +299,25 @@ mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のア
 | `text` | 文字 | `text` か `sub` のどちらかは要る | タイルに大きく出す結果。24 文字で切る。短いほど大きく出る（4 文字まで・8 文字まで・それより長い、の 3 段）。`\n` を入れると、そこで行を分けて出す（入りきらない長い結果は、改行が無くても折り返す） |
 | `sub` | 文字 | 〃 | 下に小さく出す補足。80 文字で切る。タイルの名前と同じなら出さない |
 | `error` | 文字か null | 省ける | うまくいかなかったときの短い説明。空でない文字なら、ほかの項目は見ずにこれを出す。120 文字で切る |
-| `icon` | 文字 | 省ける | 結果と並べて出すアイコン（1.7 から）。MOD のフォルダーの直下の `.png`・`.jpg`・`.webp` のファイル名。2MB まで、リンクは不可。合わないときは出さない（失敗にはしない）。mod.json の `iconTint` が `true` で `.png` なら、テーマの色に付け替わる（4 節） |
-| `state` | 文字 | 省ける | 結果の状態（1.7 から）。`ok`（ふつうの枠）・`warn`（黄色の枠。失敗のときと同じ色）・`alert`（赤の枠）のどれか（小文字）。ほかの値・無いときは `ok` と同じ |
-| `progress` | 数 | 省ける | 進み具合（1.7 から）。0〜100 の数（小数も可）。外の値は近い端に寄せる。`"50"` のような文字は読まない。タイルの下の端の内側に細いバーで出す。色は `state` に合わせる（`ok`・無し＝アクセントの色、`warn`＝黄色、`alert`＝赤） |
-| `color` | 文字 | 省ける | 結果を出している間のタイルの地の色（1.7 から）。`#RRGGBB`。文字は見やすい白か黒になる。形が合わなければ使わない |
-| `colors` | 文字の配列 | 省ける | 2〜5 個の `#RRGGBB`（1.7 から）。タイルの地を同じ幅の縦の帯に塗り分ける（配色の見本など）。`color` より先。合わない色は飛ばし、2 個に満たなければ使わない |
-| `detail` | 文字 | 省ける | タイルに入りきらない長い文（説明・意味など。1.7 から）。400 文字まで（それより後は切る）。`\n` で行を分けられる。押した・長押しした回にあれば、メインの画面に小さな窓で出す（下） |
-| `detailImage` | 文字 | 省ける | detail の窓に出す絵（1.7 から）。MOD のフォルダーの直下の `.png`・`.jpg`・`.webp` のファイル名。2MB まで、リンクは不可（`icon` と同じ決まり）。読めないときは出さない（失敗にはしない）。`detail` が無くても、これだけで窓を開く |
-| `say` | 文字 | 省ける | ペットに話させる一言（運勢・ひとこと・できあがりの知らせ・札の意味など。1.7 から）。長さの決まりはない（吹き出しが文に合わせて大きくなる）。`\n` で行を分けられる。押した・長押しした回にあれば、ペットが吹き出しで話す（下） |
-| `sayImage` | 文字 | 省ける | 吹き出しの文の左に出す絵（1.7 から。タロットの札など）。MOD のフォルダーの直下の `.png`・`.jpg`・`.webp` のファイル名。2MB まで、リンクは不可（`icon` と同じ決まり）。読めないときは出さない（失敗にはしない）。`say` があるときだけ使う |
+| `icon` | 文字 | 省ける | 結果と並べて出すアイコン（1.8 から）。MOD のフォルダーの直下の `.png`・`.jpg`・`.webp` のファイル名。2MB まで、リンクは不可。合わないときは出さない（失敗にはしない）。mod.json の `iconTint` が `true` で `.png` なら、テーマの色に付け替わる（4 節） |
+| `state` | 文字 | 省ける | 結果の状態（1.8 から）。`ok`（ふつうの枠）・`warn`（黄色の枠。失敗のときと同じ色）・`alert`（赤の枠）のどれか（小文字）。ほかの値・無いときは `ok` と同じ |
+| `progress` | 数 | 省ける | 進み具合（1.8 から）。0〜100 の数（小数も可）。外の値は近い端に寄せる。`"50"` のような文字は読まない。タイルの下の端の内側に細いバーで出す。色は `state` に合わせる（`ok`・無し＝アクセントの色、`warn`＝黄色、`alert`＝赤） |
+| `color` | 文字 | 省ける | 結果を出している間のタイルの地の色（1.8 から）。`#RRGGBB`。文字は見やすい白か黒になる。形が合わなければ使わない |
+| `colors` | 文字の配列 | 省ける | 2〜5 個の `#RRGGBB`（1.8 から）。タイルの地を同じ幅の縦の帯に塗り分ける（配色の見本など）。`color` より先。合わない色は飛ばし、2 個に満たなければ使わない |
+| `detail` | 文字 | 省ける | タイルに入りきらない長い文（説明・意味など。1.8 から）。400 文字まで（それより後は切る）。`\n` で行を分けられる。押した・長押しした回にあれば、メインの画面に小さな窓で出す（下） |
+| `detailImage` | 文字 | 省ける | detail の窓に出す絵（1.8 から）。MOD のフォルダーの直下の `.png`・`.jpg`・`.webp` のファイル名。2MB まで、リンクは不可（`icon` と同じ決まり）。読めないときは出さない（失敗にはしない）。`detail` が無くても、これだけで窓を開く |
+| `say` | 文字 | 省ける | ペットに話させる一言（運勢・ひとこと・できあがりの知らせ・札の意味など。1.8 から）。長さの決まりはない（吹き出しが文に合わせて大きくなる）。`\n` で行を分けられる。押した・長押しした回にあれば、ペットが吹き出しで話す（下） |
+| `sayImage` | 文字 | 省ける | 吹き出しの文の左に出す絵（1.8 から。タロットの札など）。MOD のフォルダーの直下の `.png`・`.jpg`・`.webp` のファイル名。2MB まで、リンクは不可（`icon` と同じ決まり）。読めないときは出さない（失敗にはしない）。`say` があるときだけ使う |
 
 - `text`・`sub` は文字で書きます（数の `57` は読みません。`"57"` と書きます）。
 - 出し方: 上に名前を小さく、真ん中に `text`、下に `sub`。動いている間は前の結果を薄く出します（まだ結果が無ければ「実行しています…」）。高さの低いタイルでは `text` だけです。長押しの動作にしたときは、画面の下の知らせに `text` と `sub` を並べて出します。
 - 結果は DisplayDeck が覚えておくだけで、保存しません。DisplayDeck を起動し直したときや設定を変えたときは、アイコンと名前の表示に戻ります（`icon`・`state` も消えます）。
-- 1.7 から（1.7 の公開時期は未定）、`state` が無し・`ok` から `warn`・`alert` に、または `warn` から `alert` に変わったとき、使う人がペットを置いて「MOD の知らせ」をオンにしていれば、ペットが「<タイルの名前>: <`text`>」と吹き出しで知らせ、知らせの履歴に残します（タイルに名前が無ければ MOD の `name`、`text` が無ければ `sub`。同じ `state` が続く間と `ok` に戻ったときは知らせません）。
+- 1.8 から（1.8 の公開時期は未定）、`state` が無し・`ok` から `warn`・`alert` に、または `warn` から `alert` に変わったとき、使う人がペットを置いて「MOD の知らせ」をオンにしていれば、ペットが「<タイルの名前>: <`text`>」と吹き出しで知らせ、知らせの履歴に残します（タイルに名前が無ければ MOD の `name`、`text` が無ければ `sub`。同じ `state` が続く間と `ok` に戻ったときは知らせません）。
 - `icon` があれば、結果の文字の左に正方形で出します（高さの低いタイルでも出します）。大きさは、結果の欄の幅の 3 分の 1 と高さの小さいほうに、「アイコンの大きさ」の設定を掛けたものです。
 - `icon` に使う絵は、MOD のフォルダーに先に入れておき、その中から名前を選んで返します。動いたときに MOD のフォルダーへ絵を書き込むと、確かめ直しになって動かなくなります（8 節）。`DISPLAYDECK_MOD_DATA` の中の絵は使えません。
 - `error` を書いたとき・`text` と `sub` がどちらも無いときは、`icon`・`state`・`progress`・`color`・`colors` も使いません。起動し直したときや設定を変えたときは、これらも消えます。`color`・`colors` の地の上に、`state` の枠と `progress` のバーを描きます。
-- `detail` の窓（1.7 から。1.7 の公開時期は未定）: 押した・長押しした回の出力に `detail` があると、メインの画面のマウスカーソルの近くに、文の量に合わせた大きさの小さな窓を開きます（タッチ画面とは別の、本物の窓。カーソルがタッチ画面にあるときは、いちばん主な画面に開きます）。タッチ画面のボタンは何も隠しません。作業中の窓のフォーカスは奪いません。窓には、`detailImage` の絵（あれば。文の左に、縦横比のまま小さめに）と、タイルの名前・結果の `text`（`detail` が同じ文で始まるときは出さない）・`detail` の文を出します。窓をクリックするか、タッチ画面に触れるか、1 分たつと閉じます。次の `detail` が来たら中身を入れ替えます。自動で動いた回と「今すぐ試す」・`error` のときは出しません。窓は閉じると消えるので、大事な結果はタイルの `text`・`sub` にも出してください。
-- `say`（1.7 から。1.7 の公開時期は未定）: 押した・長押しした回の出力に `say` があり、使う人がペットを置いて「MOD の知らせ」をオンにしていれば、ペットが `say` の文をそのまま吹き出しで話し、知らせの履歴に残します（タイルの名前は付けません。吹き出しは文の量と `sayImage` の絵に合わせて大きくなり（タッチ画面いっぱいまで。それでも入らないときだけ字を縮め、最後を「…」にします）、使う人が決めた「吹き出しを出す時間」だけ出ます。吹き出しを押すと閉じます（下のボタンは動きません）。「知らせの文を伏せる」がオンのときや、配信中に伏せる設定のときは伏せます）。ペットが話せないとき（ペットを置いていない・「MOD の知らせ」か「吹き出しを出す」がオフ）は、`say` の文を `detail` の窓に出します（`detail` もあれば、その前の行に足します。`sayImage` は、`detailImage` が無ければ窓の絵にします）。`detail` も返したときは、ペットが話すのに加えて `detail` の窓も開きます。小窓ではなくペットに話させたい短い結果（今日の運勢など）は、`say` だけを返してください。ひとことなら全角 40 字ほどまでが読みやすい長さです。札の意味のような説明も書けますが、吹き出しが大きいほどタッチ画面のボタンを隠すので、長い説明は `detail` の窓に分けることも考えてください。自動で動いた回・「今すぐ試す」・`error` のときは話しません。
+- `detail` の窓（1.8 から。1.8 の公開時期は未定）: 押した・長押しした回の出力に `detail` があると、メインの画面のマウスカーソルの近くに、文の量に合わせた大きさの小さな窓を開きます（タッチ画面とは別の、本物の窓。カーソルがタッチ画面にあるときは、いちばん主な画面に開きます）。タッチ画面のボタンは何も隠しません。作業中の窓のフォーカスは奪いません。窓には、`detailImage` の絵（あれば。文の左に、縦横比のまま小さめに）と、タイルの名前・結果の `text`（`detail` が同じ文で始まるときは出さない）・`detail` の文を出します。窓をクリックするか、タッチ画面に触れるか、1 分たつと閉じます。次の `detail` が来たら中身を入れ替えます。自動で動いた回と「今すぐ試す」・`error` のときは出しません。窓は閉じると消えるので、大事な結果はタイルの `text`・`sub` にも出してください。
+- `say`（1.8 から。1.8 の公開時期は未定）: 押した・長押しした回の出力に `say` があり、使う人がペットを置いて「MOD の知らせ」をオンにしていれば、ペットが `say` の文をそのまま吹き出しで話し、知らせの履歴に残します（タイルの名前は付けません。吹き出しは文の量と `sayImage` の絵に合わせて大きくなり（タッチ画面いっぱいまで。それでも入らないときだけ字を縮め、最後を「…」にします）、使う人が決めた「吹き出しを出す時間」だけ出ます。吹き出しを押すと閉じます（下のボタンは動きません）。「知らせの文を伏せる」がオンのときや、配信中に伏せる設定のときは伏せます）。ペットが話せないとき（ペットを置いていない・「MOD の知らせ」か「吹き出しを出す」がオフ）は、`say` の文を `detail` の窓に出します（`detail` もあれば、その前の行に足します。`sayImage` は、`detailImage` が無ければ窓の絵にします）。`detail` も返したときは、ペットが話すのに加えて `detail` の窓も開きます。小窓ではなくペットに話させたい短い結果（今日の運勢など）は、`say` だけを返してください。ひとことなら全角 40 字ほどまでが読みやすい長さです。札の意味のような説明も書けますが、吹き出しが大きいほどタッチ画面のボタンを隠すので、長い説明は `detail` の窓に分けることも考えてください。自動で動いた回・「今すぐ試す」・`error` のときは話しません。
 - 知らせが重なったとき: ペットの知らせは順番待ちになり、来た順に 1 つずつ、使う人が決めた「吹き出しを出す時間」だけ出します（10 件が一度に来たら 10 件を順に。吹き出しを押すと次へ進みます。どの知らせも履歴に残ります）。吹き出しの時間を「無期限」にしているときは、最後の 1 つは押すまで出したままにし、後ろに待っている知らせがあれば、今の知らせを決まった時間（使う人が選ぶ。既定は 10 秒）出してから次へ進みます。`say` は押した結果なので、順番待ちに入らず、今出ている知らせに割り込んですぐ話します（DisplayDeck 自身の、押した結果の知らせも同じ）。割り込まれた知らせは消えずに順番待ちの先頭に戻り、`say` の後にもう一度出ます。`say` 同士は新しい一言にすぐ置き換わります（続けてダイスを振ったときなど）。押した結果が後から遅れて話されることはありません。使う人は、割り込まずに `detail` の窓に出すようにも変えられます（ほかの知らせが出始めてから決まった時間の間だけ窓に出す・いつも窓に出す）。
 - 見本: ダイス MOD 1.2.0 から、1D6 を振ったときに出た目の絵（`dice-1.png`〜`dice-6.png`）を `icon` で返します。
 
@@ -493,10 +493,11 @@ Out-Json @{
 ### 11. この仕様が当てはまる版
 
 - MOD は DisplayDeck 1.0.0（2026 年 11 月）で入りました。ダイス MOD を配布用 zip に入れ、プログラムの場所の mods も読むのも 1.0.0 からです。
-- この仕様書は 1.6.0 のコードで確かめました。1.7 で入る項目（`iconTint`・`intervalSeconds`・`choices`・`DISPLAYDECK_TRIGGER`・出力の `icon`・`state`・`progress`・MOD 集・`hold`・`cursor`・`input`（2 つの窓も）・出力の `color`・`colors`・`detail`・`say`・`sayImage`）は、1.7 の作業中のコードで確かめました（7 節の「知らせが重なったとき」の順番待ちと割り込みも、1.7 の作業中のコードで確かめました）。分類の `tags` は、仕様を先に決めて、これから作ります。1.7 を出すまでに、まだ変わることがあります。1.0.0 から 1.6.0 まで、mod.json・環境変数・出力の決まりは変わっていません。
+- この仕様書は 1.6.0 のコードで確かめました。1.8 で入る項目（`iconTint`・`intervalSeconds`・`tags`・`choices`・`DISPLAYDECK_TRIGGER`・出力の `icon`・`state`・`progress`・MOD 集・`hold`・`cursor`・`input`（2 つの窓も）・出力の `color`・`colors`・`detail`・`say`・`sayImage`）は、1.8 の作業中のコードで確かめました（7 節の「知らせが重なったとき」の順番待ちと割り込みも、1.8 の作業中のコードで確かめました）。1.8 を出すまでに、まだ変わることがあります。1.0.0 から 1.6.0 まで、mod.json・環境変数・出力の決まりは変わっていません。
 - 1.2.0: 確かめる画面の既定のボタンを「いいえ」にしました。
 - 1.5.0: アイコンの色の付け替えが入りましたが、MOD のアイコンは対象外です（4 節）。
-- 1.7（公開時期は未定）: mod.json に `iconTint`（4 節）と `intervalSeconds`（3・5 節）と分類の `tags`（3 節）、設定の欄に `choices`（3 節）、`hold`・`cursor`・`input`（3・5 節）、環境変数 `DISPLAYDECK_TRIGGER`・`DISPLAYDECK_INPUT_<KEY>`・`DISPLAYDECK_CURSOR_*`（6 節）、タイルの出力に `icon`・`state`・`progress`・`color`・`colors`・`detail`・`say`・`sayImage`（7 節）が入ります。`input` は 2 つの窓（押したとき・長押し）も書けます。MOD 集からまとめて取り込む画面も入ります（2 節）。古い版の DisplayDeck は、これらの項目を読み飛ばします（アイコンは元の色のまま、タイルは押したときだけ動き、設定は自由に打つ欄、`DISPLAYDECK_TRIGGER` は空、結果は文字だけ。長押し・入力の窓・カーソルの情報は無い）。
+- 1.7 は出さず、1.7 として作っていたものは 1.8 にまとめました（2026-12-01）。前に「1.7 から」と書いていた項目は、どれも 1.8 からです。
+- 1.8（公開時期は未定）: mod.json に `iconTint`（4 節）と `intervalSeconds`（3・5 節）と分類の `tags`（3 節）、設定の欄に `choices`（3 節）、`hold`・`cursor`・`input`（3・5 節）、環境変数 `DISPLAYDECK_TRIGGER`・`DISPLAYDECK_INPUT_<KEY>`・`DISPLAYDECK_CURSOR_*`（6 節）、タイルの出力に `icon`・`state`・`progress`・`color`・`colors`・`detail`・`say`・`sayImage`（7 節）が入ります。`input` は 2 つの窓（押したとき・長押し）も書けます。MOD 集からまとめて取り込む画面も入ります（2 節）。古い版の DisplayDeck は、これらの項目を読み飛ばします（アイコンは元の色のまま、タイルは押したときだけ動き、設定は自由に打つ欄、`DISPLAYDECK_TRIGGER` は空、結果は文字だけ。長押し・入力の窓・カーソルの情報は無い）。
 
 ---
 
@@ -510,7 +511,7 @@ There are two kinds.
 
 | Kind (`kind`) | Where it is used | When it runs |
 |---|---|---|
-| `tile` | A tile. In the settings, set a tile's type to "MOD (add-on)" and choose it. The result is shown on the tile (when set as the long-press action, it is shown in the notice at the bottom of the screen) | When the tile is pressed (from 1.7, also at a fixed interval if `intervalSeconds` is set; section 5) |
+| `tile` | A tile. In the settings, set a tile's type to "MOD (add-on)" and choose it. The result is shown on the tile (when set as the long-press action, it is shown in the notice at the bottom of the screen) | When the tile is pressed (from 1.8, also at a fixed interval if `intervalSeconds` is set; section 5) |
 | `weather` | A weather source. Choose it under "Other settings…" → "Clock, Calendar, OBS" → "Weather" → "Source". It appears in the weather line of the clock card, the weather tile and the weather part | At a fixed interval |
 
 While a weather MOD is the source, the Japan Meteorological Agency's warnings and advisories are not shown.
@@ -543,7 +544,7 @@ mods\
 
 Even when listed, approving it also requires (section 8): at most 200 files and 20 MB in total, subfolders at most 8 levels deep, and no links anywhere.
 
-**MOD collections (distributing several MODs together)** (since 1.7; its release date is not decided yet)
+**MOD collections (distributing several MODs together)** (since 1.8; its release date is not decided yet)
 
 With "Browse MOD collection…" in the tile settings, the user opens a MOD collection, copies the chosen MODs into the user's mods and approves them together. A MOD collection is a folder of MOD folders, or a ZIP of one.
 
@@ -576,17 +577,17 @@ my-collection\     <- or my-collection.zip
 | `name` | text | | id | Name shown in the list and on the tile. Cut at 40 characters |
 | `name_ja` | text | | `name` | Name used when the screen is in Japanese |
 | `version` | text | | empty | Version shown next to the name. Cut at 20 characters |
-| `tags` | array of text | | none | Categories (see "`tags` (categories)" below). The windows for choosing MODs can filter by them. Any number may be given (since 1.7; its release date is not decided yet) |
+| `tags` | array of text | | none | Categories (see "`tags` (categories)" below). The windows for choosing MODs can filter by them. Any number may be given (since 1.8; its release date is not decided yet) |
 | `command` | text | yes | — | Name of the file to run. Only a file directly inside the MOD folder (no `\`, `/` or `:`; not `.` or `..`). Extension `.ps1` or `.exe` (`.bat` and `.cmd` are not allowed) |
-| `icon` | text | | DisplayDeck's MOD icon | Tile icon. A `.png`, `.jpg` or `.webp` (`.webp` since 1.7) directly inside the folder, up to 2 MB (section 4). Otherwise the default icon |
-| `iconTint` | boolean | | `false` | Only when `true`, the icon is recolored to the theme (`.png` icons only. Section 4. Since 1.7; its release date is not decided yet) |
+| `icon` | text | | DisplayDeck's MOD icon | Tile icon. A `.png`, `.jpg` or `.webp` (`.webp` since 1.8) directly inside the folder, up to 2 MB (section 4). Otherwise the default icon |
+| `iconTint` | boolean | | `false` | Only when `true`, the icon is recolored to the theme (`.png` icons only. Section 4. Since 1.8; its release date is not decided yet) |
 | `hosts` | array of text | | none | Hosts it talks to. Shown on the approval screen and in the settings. Each is cut at 100 characters; up to 10 (more are shown as "…"). Display only: DisplayDeck does not check or block network access |
 | `settings` | array | | none | Setting fields (table below) |
 | `intervalMinutes` | integer | | `30` | Weather only. Interval in minutes, kept within 15–360. Written as `30.0` or `"30"`, it is ignored and 30 is used |
-| `intervalSeconds` | integer | | none | Tile only. When set, the MOD also runs on its own every this many seconds while the tile is visible (section 5). Kept within 30–3600 (0 and negative numbers also become 30, so leave it out if the MOD should not run on its own). Written as `30.0` or `"30"`, it is ignored and the MOD does not run on its own (since 1.7; its release date is not decided yet) |
-| `hold` | boolean | | `false` | Tile only. When `true`, a long press on the tile runs this MOD with `DISPLAYDECK_TRIGGER` set to `hold` (section 5; since 1.7, whose release date is not decided yet) |
-| `cursor` | boolean | | `false` | Tile only. When `true`, each run receives information about the mouse cursor in environment variables (section 6; since 1.7) |
-| `input` | object or array | | none | Tile only. The input window (see "`input` (input window)" below and section 5; since 1.7) |
+| `intervalSeconds` | integer | | none | Tile only. When set, the MOD also runs on its own every this many seconds while the tile is visible (section 5). Kept within 30–3600 (0 and negative numbers also become 30, so leave it out if the MOD should not run on its own). Written as `30.0` or `"30"`, it is ignored and the MOD does not run on its own (since 1.8; its release date is not decided yet) |
+| `hold` | boolean | | `false` | Tile only. When `true`, a long press on the tile runs this MOD with `DISPLAYDECK_TRIGGER` set to `hold` (section 5; since 1.8, whose release date is not decided yet) |
+| `cursor` | boolean | | `false` | Tile only. When `true`, each run receives information about the mouse cursor in environment variables (section 6; since 1.8) |
+| `input` | object or array | | none | Tile only. The input window (see "`input` (input window)" below and section 5; since 1.8) |
 | `credit` | text | | none | Weather only. Attribution. Cut at 200 characters. Shown in the settings and in "About DisplayDeck…". Also shown next to the weather when `creditShort` is missing |
 | `credit_ja` | text | | `credit` | Attribution used when the screen is in Japanese |
 | `creditUrl` | text | | none | Weather only. Attribution page. Used only if it starts with `https://` (otherwise ignored). Opened when the weather line or the weather tile is tapped |
@@ -600,13 +601,13 @@ my-collection\     <- or my-collection.zip
 | `label` | text | | key | Field name. Cut at 60 characters |
 | `label_ja` | text | | `label` | Field name used when the screen is in Japanese |
 | `default` | text | | none | Value passed when the field is empty. Cut at 200 characters |
-| `choices` | array of text | | none | Makes the field a list to choose from (since 1.7; its release date is not decided yet). 1 to 50 items, each up to 100 characters. If it does not fit these rules (too many, too long, or an item that is not text), it is the same as no `choices` (a free text field). Make `default` one of the choices |
+| `choices` | array of text | | none | Makes the field a list to choose from (since 1.8; its release date is not decided yet). 1 to 50 items, each up to 100 characters. If it does not fit these rules (too many, too long, or an item that is not text), it is the same as no `choices` (a free text field). Make `default` one of the choices |
 
 - With `choices`, the field in the settings becomes a drop-down list, and the chosen value is passed as it is (case included). If the saved value is not one of the choices, `default` is used, or the first choice if there is no `default`. Older versions of DisplayDeck skip `choices` and keep a free text field.
 - Up to 3 fields are used (from the 4th on they are ignored; entries with an invalid key are skipped and not counted).
 - Users can type up to 200 characters. In tile settings, an empty field shows `default` as faint placeholder text.
 
-**`tags` (categories)** (since 1.7; its release date is not decided yet)
+**`tags` (categories)** (since 1.8; its release date is not decided yet)
 
 Lets the windows for choosing MODs (the MOD field in the tile settings, "MOD…" on the left, and "Choose from a MOD collection…") filter by category. This helps when a MOD collection has more than 100 MODs.
 
@@ -636,11 +637,11 @@ Lets the windows for choosing MODs (the MOD field in the tile settings, "MOD…"
 | `words` | ことば・知識 | Words & trivia | Field |  |
 | `health` | 健康・暮らし | Health & home | Field |  |
 
-**`input` (input window)** (since 1.7; its release date is not decided yet)
+**`input` (input window)** (since 1.8; its release date is not decided yet)
 
 Lets the user enter values, such as numbers, on the touch screen before the MOD runs. The values are passed as `DISPLAYDECK_INPUT_<KEY>` (section 6).
 
-`input` is either one object (one window) or an array of up to two objects (a window for a press and a window for a long press). In an array, write one with `when` set to `tap` and one with `hold` (a second one with the same `when` is ignored). The array form is available from 1.7.
+`input` is either one object (one window) or an array of up to two objects (a window for a press and a window for a long press). In an array, write one with `when` set to `tap` and one with `hold` (a second one with the same `when` is ignored). The array form is available from 1.8.
 
 | Field | Type | Required | Default | Rules |
 |---|---|---|---|---|
@@ -670,17 +671,17 @@ Lets the user enter values, such as numbers, on the touch screen before the MOD 
 #### Current rules
 
 - Only tile MODs use it (a weather MOD's `icon` is not used).
-- In `icon`, write the name of a file directly inside the MOD folder: `.png`, `.jpg` or `.webp` (`.jpeg` is not accepted; `.webp` since 1.7, and not shown on PCs without Windows' WebP component), up to 2 MB, not a link. If missing or not valid, DisplayDeck's MOD icon is shown.
+- In `icon`, write the name of a file directly inside the MOD folder: `.png`, `.jpg` or `.webp` (`.jpeg` is not accepted; `.webp` since 1.8, and not shown on PCs without Windows' WebP component), up to 2 MB, not a link. If missing or not valid, DisplayDeck's MOD icon is shown.
 - It is drawn as a square (a non-square image is stretched to a square). A 384×384 PNG with a transparent background, like the bundled icons, is recommended.
 - The size depends on the tile size and the "Icon size" setting. The name is usually below the icon (the settings can also overlay it or hide it).
-- After the first press, the result is shown where the icon was (section 7). From 1.7 (its release date is not decided yet), the output's `icon` can show a different icon next to the result (section 7).
+- After the first press, the result is shown where the icon was (section 7). From 1.8 (its release date is not decided yet), the output's `icon` can show a different icon next to the result (section 7).
 - Users can replace the icon per tile. MOD tiles cannot use "Fill the tile" under "Icon display".
-- An icon follows the theme ("Icon color" in "Background and theme…" and the per-tile "Icon color") only when mod.json says `"iconTint": true` and the icon is a `.png` (since 1.7, whose release date is not decided yet; current versions keep the icon's own colors; see "Making an icon that follows the theme color" below). Otherwise, and for `.jpg` icons, the icon keeps its own colors.
+- An icon follows the theme ("Icon color" in "Background and theme…" and the per-tile "Icon color") only when mod.json says `"iconTint": true` and the icon is a `.png` (since 1.8, whose release date is not decided yet; current versions keep the icon's own colors; see "Making an icon that follows the theme color" below). Otherwise, and for `.jpg` icons, the icon keeps its own colors.
   - The default icon shown for a MOD without `icon` is one of DisplayDeck's bundled icons, so that one is always recolored.
 
 #### Making an icon that follows the theme color
 
-Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the same way as the bundled icons (since DisplayDeck 1.7; its release date is not decided yet. Current versions skip this field, so it is safe to add it now). Only a `.png` icon of a MOD that the user has approved ("Verify and use this MOD") is recolored. The rules below are the recoloring rules in the code. The bundled Dice MOD uses `iconTint` since its version 1.1.0, as a sample.
+Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the same way as the bundled icons (since DisplayDeck 1.8; its release date is not decided yet. Current versions skip this field, so it is safe to add it now). Only a `.png` icon of a MOD that the user has approved ("Verify and use this MOD") is recolored. The rules below are the recoloring rules in the code. The bundled Dice MOD uses `iconTint` since its version 1.1.0, as a sample.
 
 **How recoloring works**
 
@@ -730,20 +731,20 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the sa
 
 **When it runs**
 
-- Tile: when pressed (or long-pressed, when set as the long-press action), and with "Try it now" in the settings. From 1.7, a MOD whose mod.json has `intervalSeconds` also runs on its own (below).
+- Tile: when pressed (or long-pressed, when set as the long-press action), and with "Try it now" in the settings. From 1.8, a MOD whose mod.json has `intervalSeconds` also runs on its own (below).
   - Pressing the same tile while it is running is ignored (also while it is running on its own).
   - With two tiles of the same MOD, or with "Try it now", it can run at the same time.
-- When a tile runs on its own (`intervalSeconds`; since 1.7, whose release date is not decided yet):
+- When a tile runs on its own (`intervalSeconds`; since 1.8, whose release date is not decided yet):
   - It runs only while the tile is visible on the touch screen (tiles on the current page and shared buttons). It does not run while the screen is dimmed, while DisplayDeck is hidden, while the PC is locked, while a screen such as details or the mixer covers it, or while another page is shown. A MOD set as a long-press action does not run on its own.
   - When the tile becomes visible, it runs right away if it has not run yet or if `intervalSeconds` have passed since the previous run finished. After that, it runs every `intervalSeconds` counted from the end of the previous run (runs started by pressing count too).
   - Each tile keeps its own count (two tiles of the same MOD each run). Changing the settings clears the results and starts counting again.
   - While it runs on its own, the previous result stays as it is and "Running..." is not shown. If it fails, the failure text is shown, the same as when pressed.
   - A MOD that has not been approved yet does not run and shows nothing (it is checked again every 10 seconds).
   - When it runs on its own, `DISPLAYDECK_TRIGGER` is `interval` (section 6). If you add `intervalSeconds` to a MOD whose count or record changes when pressed (a counter, for example), make the `interval` runs change nothing and only show the current value. Treat an empty `DISPLAYDECK_TRIGGER` (older versions) the same as a press. Runs on its own do not show the input window; they use the values entered last time.
-- When the tile is long-pressed (`hold`; since 1.7, whose release date is not decided yet):
+- When the tile is long-pressed (`hold`; since 1.8, whose release date is not decided yet):
   - A tile of a MOD whose mod.json has `"hold": true` runs it with `DISPLAYDECK_TRIGGER` set to `hold` on a long press. The long-press time and ring are the same as other tiles. The tile shows the long-press mark (three dots) at the top right.
   - If a long-press action is set for that tile in the settings, that action wins (the MOD's long press does not run).
-- The input window (`input`; since 1.7, whose release date is not decided yet):
+- The input window (`input`; since 1.8, whose release date is not decided yet):
   - With `when` set to `tap` on a press, or `hold` on a long press, an input window covering the grid appears on the touch screen. It shows the MOD name, each field's name and current value (press one to select it), the keys (`keys`) or choice buttons (`choices`) of the selected field, delete-one and clear, and "OK" and "Cancel". After 30 seconds without a touch, or when the page is switched, it is the same as "Cancel".
   - "OK" runs the MOD with the entered values in `DISPLAYDECK_INPUT_<KEY>` (`DISPLAYDECK_TRIGGER` is `tap` when `when` is `tap`, and `hold` when it is `hold`). "Cancel" does not run it.
   - The entered values are remembered per tile and saved with the settings, and are filled in the next time the window opens. Runs without the window (a press when `when` is `hold`, runs on its own, "Try it now") also receive the remembered values (or `default`).
@@ -760,9 +761,9 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the sa
 | Name | Content | Example |
 |---|---|---|
 | `DISPLAYDECK_SETTING_<KEY>` | A setting field's value. `<KEY>` is the settings key in upper case. If the user's value is empty, `default`; if there is none, an empty string. Always created for every declared field. Control characters become spaces; up to 200 characters. Leading and trailing spaces are kept | For key `place`: `DISPLAYDECK_SETTING_PLACE` |
-| `DISPLAYDECK_TRIGGER` | What made the MOD run (since 1.7; its release date is not decided yet). `tap` (the tile was pressed), `hold` (a MOD set as a long-press action, or a MOD with `"hold": true`, was long-pressed), `interval` (it ran on its own because of `intervalSeconds`; for weather MODs, at the fixed interval, at startup and after a settings change), `test` ("Try it now" or "Test read" in the settings). Not set (empty) in older versions | `interval` |
-| `DISPLAYDECK_INPUT_<KEY>` | A value entered in the input window (since 1.7; sections 3 and 5). `<KEY>` is the `fields` key in upper case. Always created for every field in `input` (empty if there is no value). Not set in older versions | For key `pages`: `DISPLAYDECK_INPUT_PAGES` |
-| `DISPLAYDECK_CURSOR_X`, `DISPLAYDECK_CURSOR_Y` | Only with `"cursor": true` (since 1.7). The mouse cursor position just before the run (coordinates across all screens, in physical pixels; can be negative) | `2560`, `-1200` |
+| `DISPLAYDECK_TRIGGER` | What made the MOD run (since 1.8; its release date is not decided yet). `tap` (the tile was pressed), `hold` (a MOD set as a long-press action, or a MOD with `"hold": true`, was long-pressed), `interval` (it ran on its own because of `intervalSeconds`; for weather MODs, at the fixed interval, at startup and after a settings change), `test` ("Try it now" or "Test read" in the settings). Not set (empty) in older versions | `interval` |
+| `DISPLAYDECK_INPUT_<KEY>` | A value entered in the input window (since 1.8; sections 3 and 5). `<KEY>` is the `fields` key in upper case. Always created for every field in `input` (empty if there is no value). Not set in older versions | For key `pages`: `DISPLAYDECK_INPUT_PAGES` |
+| `DISPLAYDECK_CURSOR_X`, `DISPLAYDECK_CURSOR_Y` | Only with `"cursor": true` (since 1.8). The mouse cursor position just before the run (coordinates across all screens, in physical pixels; can be negative) | `2560`, `-1200` |
 | `DISPLAYDECK_CURSOR_SCREEN` | Only with `"cursor": true`. Size of the screen under the cursor, `WIDTHxHEIGHT` (physical pixels) | `3840x2160` |
 | `DISPLAYDECK_CURSOR_HZ` | Only with `"cursor": true`. That screen's refresh rate (an integer in Hz; empty if unknown) | `144` |
 | `DISPLAYDECK_CURSOR_COLOR` | Only with `"cursor": true`. The color of the one pixel under the cursor, `#RRGGBB` (empty if unknown) | `#3A86FF` |
@@ -791,25 +792,25 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the sa
 | `text` | text | at least one of `text` and `sub` is needed | The result, shown large on the tile. Cut at 24 characters. The shorter, the larger (three steps: up to 4 characters, up to 8, longer). A `\n` starts a new line there (a long result also wraps without one) |
 | `sub` | text | 〃 | A note shown small below. Cut at 80 characters. Not shown if it equals the tile's name |
 | `error` | text or null | yes | A short message when something went wrong. If it is a non-empty string, it is shown and the other fields are ignored. Cut at 120 characters |
-| `icon` | text | yes | An icon shown next to the result (since 1.7). The name of a `.png`, `.jpg` or `.webp` file directly inside the MOD folder, up to 2 MB, not a link. If it does not fit these rules, no icon is shown (it is not treated as a failure). If mod.json has `"iconTint": true` and the file is a `.png`, it is recolored to the theme (section 4) |
-| `state` | text | yes | The result's state (since 1.7). One of `ok` (normal border), `warn` (yellow border, the same color as a failure) and `alert` (red border), in lowercase. Any other value, or none, is the same as `ok` |
-| `progress` | number | yes | Progress (since 1.7). A number from 0 to 100 (decimals allowed). Values outside are moved to the nearest end. Text such as `"50"` is not read. Shown as a thin bar inside the bottom edge of the tile, in the color of `state` (`ok` or none = accent color, `warn` = yellow, `alert` = red) |
-| `color` | text | yes | The tile's background color while the result is shown (since 1.7). `#RRGGBB`. The text becomes white or black, whichever is easier to read. Not used if it does not fit the format |
-| `colors` | array of text | yes | 2 to 5 `#RRGGBB` values (since 1.7). The tile's background is split into vertical bands of equal width (for a palette preview, for example). Takes priority over `color`. Values that do not fit are skipped; not used if fewer than 2 remain |
-| `detail` | text | yes | Long text that does not fit on the tile (an explanation, a meaning, and so on; since 1.7). Up to 400 characters (the rest is cut). Lines can be split with `\n`. On runs from a press or long press, it is shown in a small window on the main screen (below) |
-| `detailImage` | text | yes | A picture shown in the detail window (since 1.7). The name of a `.png`, `.jpg` or `.webp` file directly inside the MOD folder, up to 2 MB, not a link (the same rules as `icon`). Not shown if it cannot be read (not treated as a failure). Opens the window by itself even without `detail` |
-| `say` | text | yes | Words for the pet to say (a fortune, a one-liner, a "done" message, the meaning of a card, and so on; since 1.7). No length limit (the speech bubble grows to fit). Lines can be split with `\n`. On runs from a press or long press, the pet says it in a speech bubble (below) |
-| `sayImage` | text | yes | A picture shown to the left of the text in the speech bubble (since 1.7; a tarot card, for example). The name of a `.png`, `.jpg` or `.webp` file directly inside the MOD folder, up to 2 MB, not a link (the same rules as `icon`). Not shown if it cannot be read (not treated as a failure). Used only when there is `say` |
+| `icon` | text | yes | An icon shown next to the result (since 1.8). The name of a `.png`, `.jpg` or `.webp` file directly inside the MOD folder, up to 2 MB, not a link. If it does not fit these rules, no icon is shown (it is not treated as a failure). If mod.json has `"iconTint": true` and the file is a `.png`, it is recolored to the theme (section 4) |
+| `state` | text | yes | The result's state (since 1.8). One of `ok` (normal border), `warn` (yellow border, the same color as a failure) and `alert` (red border), in lowercase. Any other value, or none, is the same as `ok` |
+| `progress` | number | yes | Progress (since 1.8). A number from 0 to 100 (decimals allowed). Values outside are moved to the nearest end. Text such as `"50"` is not read. Shown as a thin bar inside the bottom edge of the tile, in the color of `state` (`ok` or none = accent color, `warn` = yellow, `alert` = red) |
+| `color` | text | yes | The tile's background color while the result is shown (since 1.8). `#RRGGBB`. The text becomes white or black, whichever is easier to read. Not used if it does not fit the format |
+| `colors` | array of text | yes | 2 to 5 `#RRGGBB` values (since 1.8). The tile's background is split into vertical bands of equal width (for a palette preview, for example). Takes priority over `color`. Values that do not fit are skipped; not used if fewer than 2 remain |
+| `detail` | text | yes | Long text that does not fit on the tile (an explanation, a meaning, and so on; since 1.8). Up to 400 characters (the rest is cut). Lines can be split with `\n`. On runs from a press or long press, it is shown in a small window on the main screen (below) |
+| `detailImage` | text | yes | A picture shown in the detail window (since 1.8). The name of a `.png`, `.jpg` or `.webp` file directly inside the MOD folder, up to 2 MB, not a link (the same rules as `icon`). Not shown if it cannot be read (not treated as a failure). Opens the window by itself even without `detail` |
+| `say` | text | yes | Words for the pet to say (a fortune, a one-liner, a "done" message, the meaning of a card, and so on; since 1.8). No length limit (the speech bubble grows to fit). Lines can be split with `\n`. On runs from a press or long press, the pet says it in a speech bubble (below) |
+| `sayImage` | text | yes | A picture shown to the left of the text in the speech bubble (since 1.8; a tarot card, for example). The name of a `.png`, `.jpg` or `.webp` file directly inside the MOD folder, up to 2 MB, not a link (the same rules as `icon`). Not shown if it cannot be read (not treated as a failure). Used only when there is `say` |
 
 - Write `text` and `sub` as strings (the number `57` is not read; write `"57"`).
 - Layout: the name small at the top, `text` in the middle, `sub` at the bottom. While running, the previous result is shown faded ("Running..." if there is no result yet). On low tiles only `text` is shown. When used as the long-press action, `text` and `sub` are shown side by side in the notice at the bottom of the screen.
 - DisplayDeck only keeps the result in memory and does not save it. After DisplayDeck restarts or the settings change, the tile goes back to showing the icon and name (`icon` and `state` are cleared too).
-- From 1.7 (its release date is not decided yet), when `state` changes from none or `ok` to `warn` or `alert`, or from `warn` to `alert`, and the user has placed a pet with "MOD notifications" turned on, the pet shows "<tile name>: <`text`>" in a speech bubble and keeps it in its notification history (the MOD's `name` if the tile has no name, and `sub` if there is no `text`; nothing is shown while the same `state` continues or when it goes back to `ok`).
+- From 1.8 (its release date is not decided yet), when `state` changes from none or `ok` to `warn` or `alert`, or from `warn` to `alert`, and the user has placed a pet with "MOD notifications" turned on, the pet shows "<tile name>: <`text`>" in a speech bubble and keeps it in its notification history (the MOD's `name` if the tile has no name, and `sub` if there is no `text`; nothing is shown while the same `state` continues or when it goes back to `ok`).
 - If there is an `icon`, it is drawn as a square to the left of the result text (also on low tiles). Its size is the smaller of one third of the result area's width and its height, multiplied by the "Icon size" setting.
 - Put the images for `icon` in the MOD folder in advance, and return the name of one of them. If the MOD writes an image into its own folder when it runs, the MOD needs approval again and stops running (section 8). Images in `DISPLAYDECK_MOD_DATA` cannot be used.
 - When `error` is written, or when neither `text` nor `sub` is present, `icon`, `state`, `progress`, `color` and `colors` are not used either. These are also cleared after DisplayDeck restarts or the settings change. The `state` border and the `progress` bar are drawn over the `color`/`colors` background.
-- The `detail` window (since 1.7, whose release date is not decided yet): when the output of a run from a press or long press has `detail`, a small window sized to the text opens near the mouse pointer on the main screen (a real window, separate from the touch screen; if the pointer is on the touch screen, it opens on the primary screen). It hides nothing on the touch screen and does not take the focus from the window you are working in. It shows the `detailImage` picture (if any; to the left of the text, small, keeping its aspect ratio), the tile name, the result `text` (omitted if `detail` already starts with it) and the `detail` text. Clicking the window, touching the touch screen, or 1 minute passing closes it. A new `detail` replaces its contents. It is not shown for runs on their own, "Try it now", or with `error`. The window disappears when closed, so also put important results in the tile's `text` and `sub`.
-- `say` (since 1.7, whose release date is not decided yet): when the output of a run from a press or long press has `say`, and the user has placed a pet with "MOD notifications" turned on, the pet says the `say` text as is in a speech bubble and keeps it in its notification history (the tile name is not added; the bubble grows to fit the text and the `sayImage` picture, up to the whole touch screen, and only if it still does not fit is the text made smaller and cut with "…"; it stays for the user's "Speech bubble duration", and touching the bubble closes it without pressing the button under it; it is hidden when "Hide notification text" is on or while streaming if the user chose to hide notifications then). When the pet cannot say it (no pet placed, or "MOD notifications" or "Show speech bubbles" off), the `say` text is shown in the `detail` window instead (added as the line before `detail` if there is one; `sayImage` becomes the window's picture if there is no `detailImage`). If you also return `detail`, the `detail` window opens as well as the pet speaking. For short results the pet should say instead of a small window (such as today's fortune), return only `say`. For a one-liner, around 40 characters is easy to read. You can also write an explanation such as the meaning of a card, but the bigger the bubble, the more buttons on the touch screen it covers, so consider putting long explanations in the `detail` window instead. Nothing is said for runs on their own, "Try it now", or with `error`.
+- The `detail` window (since 1.8, whose release date is not decided yet): when the output of a run from a press or long press has `detail`, a small window sized to the text opens near the mouse pointer on the main screen (a real window, separate from the touch screen; if the pointer is on the touch screen, it opens on the primary screen). It hides nothing on the touch screen and does not take the focus from the window you are working in. It shows the `detailImage` picture (if any; to the left of the text, small, keeping its aspect ratio), the tile name, the result `text` (omitted if `detail` already starts with it) and the `detail` text. Clicking the window, touching the touch screen, or 1 minute passing closes it. A new `detail` replaces its contents. It is not shown for runs on their own, "Try it now", or with `error`. The window disappears when closed, so also put important results in the tile's `text` and `sub`.
+- `say` (since 1.8, whose release date is not decided yet): when the output of a run from a press or long press has `say`, and the user has placed a pet with "MOD notifications" turned on, the pet says the `say` text as is in a speech bubble and keeps it in its notification history (the tile name is not added; the bubble grows to fit the text and the `sayImage` picture, up to the whole touch screen, and only if it still does not fit is the text made smaller and cut with "…"; it stays for the user's "Speech bubble duration", and touching the bubble closes it without pressing the button under it; it is hidden when "Hide notification text" is on or while streaming if the user chose to hide notifications then). When the pet cannot say it (no pet placed, or "MOD notifications" or "Show speech bubbles" off), the `say` text is shown in the `detail` window instead (added as the line before `detail` if there is one; `sayImage` becomes the window's picture if there is no `detailImage`). If you also return `detail`, the `detail` window opens as well as the pet speaking. For short results the pet should say instead of a small window (such as today's fortune), return only `say`. For a one-liner, around 40 characters is easy to read. You can also write an explanation such as the meaning of a card, but the bigger the bubble, the more buttons on the touch screen it covers, so consider putting long explanations in the `detail` window instead. Nothing is said for runs on their own, "Try it now", or with `error`.
 - When notifications overlap: the pet's notifications wait in line and are shown one at a time in the order they came, each for the user's "Speech bubble duration" (if 10 come at once, all 10 are shown in turn; touching the bubble moves to the next one; every notification stays in the history). When the bubble time is set to "no limit", the last one stays until touched, and if others are waiting, the current one is shown for a set time (chosen by the user; 10 seconds by default) before moving on. Because `say` is the result of a press, it does not wait in line: it interrupts the notification being shown and is said at once (the same goes for DisplayDeck's own notifications about the result of a press). The interrupted notification is not lost; it goes back to the front of the line and is shown again after the `say`. A new `say` replaces an earlier `say` at once (for example when dice are rolled in a row). A result from a press is never said later after a delay. The user can change this so that `say` goes to the `detail` window instead of interrupting (only within the set time after another notification started showing, or always).
 - Sample: from Dice MOD 1.2.0, rolling 1D6 returns the image of the face that came up (`dice-1.png` to `dice-6.png`) as `icon`.
 
@@ -985,7 +986,8 @@ Out-Json @{
 ### 11. Versions this specification applies to
 
 - MODs were added in DisplayDeck 1.0.0 (November 2026). Bundling the Dice MOD in the release zip, and also reading the program's mods folder, started in 1.0.0.
-- This specification was checked against the 1.6.0 code. The items added in 1.7 (`iconTint`, `intervalSeconds`, `choices`, `DISPLAYDECK_TRIGGER`, the output's `icon`, `state` and `progress`, MOD collections, `hold`, `cursor`, `input` (including two windows), and the output's `color`, `colors`, `detail`, `say` and `sayImage`) were checked against the 1.7 code in progress (including the waiting line and interruption in "When notifications overlap" in section 7). The categories `tags` were specified first and are being built now. They may still change before 1.7 is released. From 1.0.0 to 1.6.0, the rules for mod.json, environment variables and output have not changed.
+- This specification was checked against the 1.6.0 code. The items added in 1.8 (`iconTint`, `intervalSeconds`, `tags`, `choices`, `DISPLAYDECK_TRIGGER`, the output's `icon`, `state` and `progress`, MOD collections, `hold`, `cursor`, `input` (including two windows), and the output's `color`, `colors`, `detail`, `say` and `sayImage`) were checked against the 1.8 code in progress (including the waiting line and interruption in "When notifications overlap" in section 7). They may still change before 1.8 is released. From 1.0.0 to 1.6.0, the rules for mod.json, environment variables and output have not changed.
 - 1.2.0: the default button on the approval screen became "No".
 - 1.5.0: icon recoloring was added, but MOD icons are not included (section 4).
-- 1.7 (release date not decided yet): `iconTint` (section 4), `intervalSeconds` (sections 3 and 5) and the categories `tags` (section 3) are added to mod.json, `choices` to setting fields (section 3), `hold`, `cursor` and `input` (sections 3 and 5), the environment variables `DISPLAYDECK_TRIGGER`, `DISPLAYDECK_INPUT_<KEY>` and `DISPLAYDECK_CURSOR_*` (section 6), and `icon`, `state`, `progress`, `color`, `colors`, `detail`, `say` and `sayImage` to the tile output (section 7). `input` can also describe two windows (press and long press). A window for importing MODs from a MOD collection is added too (section 2). Older versions of DisplayDeck skip these (the icon keeps its own colors, the tile runs only when pressed, settings are free text fields, `DISPLAYDECK_TRIGGER` is empty, and the result is text only; there is no long press, input window or cursor information).
+- There is no 1.7; what was being built as 1.7 comes together in 1.8 (December 1, 2026). Items that earlier said "since 1.7" are all since 1.8.
+- 1.8 (release date not decided yet): `iconTint` (section 4), `intervalSeconds` (sections 3 and 5) and the categories `tags` (section 3) are added to mod.json, `choices` to setting fields (section 3), `hold`, `cursor` and `input` (sections 3 and 5), the environment variables `DISPLAYDECK_TRIGGER`, `DISPLAYDECK_INPUT_<KEY>` and `DISPLAYDECK_CURSOR_*` (section 6), and `icon`, `state`, `progress`, `color`, `colors`, `detail`, `say` and `sayImage` to the tile output (section 7). `input` can also describe two windows (press and long press). A window for importing MODs from a MOD collection is added too (section 2). Older versions of DisplayDeck skip these (the icon keeps its own colors, the tile runs only when pressed, settings are free text fields, `DISPLAYDECK_TRIGGER` is empty, and the result is text only; there is no long press, input window or cursor information).
