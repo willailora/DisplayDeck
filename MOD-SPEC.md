@@ -84,6 +84,7 @@ my-collection\     ← または my-collection.zip
 | `name` | 文字 | | id | 一覧とタイルに出る名前。40 文字で切る |
 | `name_ja` | 文字 | | `name` | 画面が日本語のときの名前 |
 | `version` | 文字 | | 空 | 名前の隣に出す版。20 文字で切る |
+| `tags` | 文字の配列 | | なし | 分類（下の「`tags`（分類）」）。MOD を選ぶ画面で分類ごとに絞り込める。いくつ付けてもよい（1.7 から。1.7 の公開時期は未定） |
 | `command` | 文字 | 必須 | — | 動かすファイルの名前。MOD のフォルダーの直下のファイルだけ（`\`・`/`・`:` を含めない。`.`・`..` も不可）。拡張子は `.ps1` か `.exe`（`.bat`・`.cmd` は不可） |
 | `icon` | 文字 | | DisplayDeck の MOD のアイコン | タイルのアイコン。直下の `.png`・`.jpg`・`.webp`（`.webp` は 1.7 から）、2MB まで（4 節）。合わないときは既定のアイコン |
 | `iconTint` | 真偽 | | `false` | `true` のときだけ、アイコンをテーマの色に付け替える（`.png` のアイコンだけ。4 節。1.7 から。1.7 の公開時期は未定） |
@@ -112,6 +113,36 @@ my-collection\     ← または my-collection.zip
 - `choices` があると、設定画面でその欄は一覧から選ぶ形になり、選んだ値をそのまま渡します（大文字・小文字もそのまま）。保存されている値が選択肢に無いときは `default`、それも無ければ最初の選択肢になります。古い版の DisplayDeck は `choices` を読み飛ばし、自由に打てる欄のままです。
 - 使う欄は 3 つまでです（4 つ目からは無視。key が決まりに合わない欄は数えずに飛ばします）。
 - 利用者が欄に入れられるのは 200 文字までです。タイルの設定では、空の欄に `default` を薄い字で出します。
+
+**`tags`（分類）**（1.7 から。1.7 の公開時期は未定）
+
+MOD を選ぶ画面（タイルの設定の MOD の欄・左の「MOD…」・「MOD 集から選ぶ…」）で、分類ごとに絞り込むための項目です。MOD が 100 個を超える MOD 集でも、探しやすくなります。
+
+- 分類の名前を文字の配列で書きます。例: `"tags": ["hobby", "fortune"]`。1 つの MOD にいくつ付けてもかまいません。
+- 下の表の名前（決まった分類）は、DisplayDeck が画面の言語の名前で出します。まず「用途」から 1 つ以上、次に合う「分野」をいくつか付けてください。
+- 表に無い名前も書けます（英小文字・数字・`-` の 1〜30 文字）。その名前のまま、決まった分類の後に出します。合わない名前（大文字・空白・日本語など）は読み飛ばします。同じ名前は 1 つにまとめます。
+- `tags` を書かない MOD は「分類なし」に入ります。古い版の DisplayDeck は `tags` を読み飛ばします。
+
+| 名前 | 日本語 | 英語 | まとまり | 目安 |
+|---|---|---|---|---|
+| `hobby` | ホビー | Hobby | 用途 | 遊び・楽しみ・趣味のもの |
+| `learning` | 学習 | Learning | 用途 | 覚える・知る・調べるためのもの |
+| `utility` | 実用 | Utility | 用途 | ふだんの作業・暮らしに役立つもの |
+| `creative` | 制作 | Creative work | 用途 | 動画・音・絵・ゲームなどを作る人向けのもの |
+| `time` | 時計・日付 | Time & date | 分野 |  |
+| `record` | 記録 | Logs & tracking | 分野 |  |
+| `text` | 文字・クリップボード | Text & clipboard | 分野 |  |
+| `calc` | 計算 | Calculators | 分野 |  |
+| `pc` | PC・ネット | PC & network | 分野 |  |
+| `color` | 色・デザイン | Color & design | 分野 |  |
+| `image` | 画像・印刷 | Images & print | 分野 |  |
+| `video` | 動画 | Video | 分野 |  |
+| `audio` | 音・音楽 | Audio & music | 分野 |  |
+| `gamedev` | ゲーム制作 | Game development | 分野 |  |
+| `game` | ゲーム・遊び | Games | 分野 |  |
+| `fortune` | 占い・くじ | Fortune & draws | 分野 |  |
+| `words` | ことば・知識 | Words & trivia | 分野 |  |
+| `health` | 健康・暮らし | Health & home | 分野 |  |
 
 **`input`（入力の窓）**（1.7 から。1.7 の公開時期は未定）
 
@@ -462,10 +493,10 @@ Out-Json @{
 ### 11. この仕様が当てはまる版
 
 - MOD は DisplayDeck 1.0.0（2026 年 11 月）で入りました。ダイス MOD を配布用 zip に入れ、プログラムの場所の mods も読むのも 1.0.0 からです。
-- この仕様書は 1.6.0 のコードで確かめました。1.7 で入る項目（`iconTint`・`intervalSeconds`・`choices`・`DISPLAYDECK_TRIGGER`・出力の `icon`・`state`・`progress`・MOD 集・`hold`・`cursor`・`input`（2 つの窓も）・出力の `color`・`colors`・`detail`・`say`・`sayImage`）は、1.7 の作業中のコードで確かめました（7 節の「知らせが重なったとき」の順番待ちと割り込みも、1.7 の作業中のコードで確かめました）。1.7 を出すまでに、まだ変わることがあります。1.0.0 から 1.6.0 まで、mod.json・環境変数・出力の決まりは変わっていません。
+- この仕様書は 1.6.0 のコードで確かめました。1.7 で入る項目（`iconTint`・`intervalSeconds`・`choices`・`DISPLAYDECK_TRIGGER`・出力の `icon`・`state`・`progress`・MOD 集・`hold`・`cursor`・`input`（2 つの窓も）・出力の `color`・`colors`・`detail`・`say`・`sayImage`）は、1.7 の作業中のコードで確かめました（7 節の「知らせが重なったとき」の順番待ちと割り込みも、1.7 の作業中のコードで確かめました）。分類の `tags` は、仕様を先に決めて、これから作ります。1.7 を出すまでに、まだ変わることがあります。1.0.0 から 1.6.0 まで、mod.json・環境変数・出力の決まりは変わっていません。
 - 1.2.0: 確かめる画面の既定のボタンを「いいえ」にしました。
 - 1.5.0: アイコンの色の付け替えが入りましたが、MOD のアイコンは対象外です（4 節）。
-- 1.7（公開時期は未定）: mod.json に `iconTint`（4 節）と `intervalSeconds`（3・5 節）、設定の欄に `choices`（3 節）、`hold`・`cursor`・`input`（3・5 節）、環境変数 `DISPLAYDECK_TRIGGER`・`DISPLAYDECK_INPUT_<KEY>`・`DISPLAYDECK_CURSOR_*`（6 節）、タイルの出力に `icon`・`state`・`progress`・`color`・`colors`・`detail`・`say`・`sayImage`（7 節）が入ります。`input` は 2 つの窓（押したとき・長押し）も書けます。MOD 集からまとめて取り込む画面も入ります（2 節）。古い版の DisplayDeck は、これらの項目を読み飛ばします（アイコンは元の色のまま、タイルは押したときだけ動き、設定は自由に打つ欄、`DISPLAYDECK_TRIGGER` は空、結果は文字だけ。長押し・入力の窓・カーソルの情報は無い）。
+- 1.7（公開時期は未定）: mod.json に `iconTint`（4 節）と `intervalSeconds`（3・5 節）と分類の `tags`（3 節）、設定の欄に `choices`（3 節）、`hold`・`cursor`・`input`（3・5 節）、環境変数 `DISPLAYDECK_TRIGGER`・`DISPLAYDECK_INPUT_<KEY>`・`DISPLAYDECK_CURSOR_*`（6 節）、タイルの出力に `icon`・`state`・`progress`・`color`・`colors`・`detail`・`say`・`sayImage`（7 節）が入ります。`input` は 2 つの窓（押したとき・長押し）も書けます。MOD 集からまとめて取り込む画面も入ります（2 節）。古い版の DisplayDeck は、これらの項目を読み飛ばします（アイコンは元の色のまま、タイルは押したときだけ動き、設定は自由に打つ欄、`DISPLAYDECK_TRIGGER` は空、結果は文字だけ。長押し・入力の窓・カーソルの情報は無い）。
 
 ---
 
@@ -545,6 +576,7 @@ my-collection\     <- or my-collection.zip
 | `name` | text | | id | Name shown in the list and on the tile. Cut at 40 characters |
 | `name_ja` | text | | `name` | Name used when the screen is in Japanese |
 | `version` | text | | empty | Version shown next to the name. Cut at 20 characters |
+| `tags` | array of text | | none | Categories (see "`tags` (categories)" below). The windows for choosing MODs can filter by them. Any number may be given (since 1.7; its release date is not decided yet) |
 | `command` | text | yes | — | Name of the file to run. Only a file directly inside the MOD folder (no `\`, `/` or `:`; not `.` or `..`). Extension `.ps1` or `.exe` (`.bat` and `.cmd` are not allowed) |
 | `icon` | text | | DisplayDeck's MOD icon | Tile icon. A `.png`, `.jpg` or `.webp` (`.webp` since 1.7) directly inside the folder, up to 2 MB (section 4). Otherwise the default icon |
 | `iconTint` | boolean | | `false` | Only when `true`, the icon is recolored to the theme (`.png` icons only. Section 4. Since 1.7; its release date is not decided yet) |
@@ -573,6 +605,36 @@ my-collection\     <- or my-collection.zip
 - With `choices`, the field in the settings becomes a drop-down list, and the chosen value is passed as it is (case included). If the saved value is not one of the choices, `default` is used, or the first choice if there is no `default`. Older versions of DisplayDeck skip `choices` and keep a free text field.
 - Up to 3 fields are used (from the 4th on they are ignored; entries with an invalid key are skipped and not counted).
 - Users can type up to 200 characters. In tile settings, an empty field shows `default` as faint placeholder text.
+
+**`tags` (categories)** (since 1.7; its release date is not decided yet)
+
+Lets the windows for choosing MODs (the MOD field in the tile settings, "MOD…" on the left, and "Choose from a MOD collection…") filter by category. This helps when a MOD collection has more than 100 MODs.
+
+- Write the category names as an array of text. Example: `"tags": ["hobby", "fortune"]`. A MOD may have any number of tags.
+- The names in the table below (standard categories) are shown by DisplayDeck in the screen language. Give at least one "Purpose" tag first, then any "Field" tags that fit.
+- Other names are allowed too (1 to 30 lowercase letters, digits or `-`). They are shown as written, after the standard ones. Names that do not fit (capital letters, spaces, Japanese and so on) are skipped. Duplicates are merged.
+- MODs without `tags` go under "Uncategorized". Older versions of DisplayDeck skip `tags`.
+
+| Name | Japanese | English | Group | Meaning |
+|---|---|---|---|---|
+| `hobby` | ホビー | Hobby | Purpose | For fun and hobbies |
+| `learning` | 学習 | Learning | Purpose | For learning and looking things up |
+| `utility` | 実用 | Utility | Purpose | Practical everyday tools |
+| `creative` | 制作 | Creative work | Purpose | For people who make video, audio, art, games and so on |
+| `time` | 時計・日付 | Time & date | Field |  |
+| `record` | 記録 | Logs & tracking | Field |  |
+| `text` | 文字・クリップボード | Text & clipboard | Field |  |
+| `calc` | 計算 | Calculators | Field |  |
+| `pc` | PC・ネット | PC & network | Field |  |
+| `color` | 色・デザイン | Color & design | Field |  |
+| `image` | 画像・印刷 | Images & print | Field |  |
+| `video` | 動画 | Video | Field |  |
+| `audio` | 音・音楽 | Audio & music | Field |  |
+| `gamedev` | ゲーム制作 | Game development | Field |  |
+| `game` | ゲーム・遊び | Games | Field |  |
+| `fortune` | 占い・くじ | Fortune & draws | Field |  |
+| `words` | ことば・知識 | Words & trivia | Field |  |
+| `health` | 健康・暮らし | Health & home | Field |  |
 
 **`input` (input window)** (since 1.7; its release date is not decided yet)
 
@@ -923,7 +985,7 @@ Out-Json @{
 ### 11. Versions this specification applies to
 
 - MODs were added in DisplayDeck 1.0.0 (November 2026). Bundling the Dice MOD in the release zip, and also reading the program's mods folder, started in 1.0.0.
-- This specification was checked against the 1.6.0 code. The items added in 1.7 (`iconTint`, `intervalSeconds`, `choices`, `DISPLAYDECK_TRIGGER`, the output's `icon`, `state` and `progress`, MOD collections, `hold`, `cursor`, `input` (including two windows), and the output's `color`, `colors`, `detail`, `say` and `sayImage`) were checked against the 1.7 code in progress (including the waiting line and interruption in "When notifications overlap" in section 7). They may still change before 1.7 is released. From 1.0.0 to 1.6.0, the rules for mod.json, environment variables and output have not changed.
+- This specification was checked against the 1.6.0 code. The items added in 1.7 (`iconTint`, `intervalSeconds`, `choices`, `DISPLAYDECK_TRIGGER`, the output's `icon`, `state` and `progress`, MOD collections, `hold`, `cursor`, `input` (including two windows), and the output's `color`, `colors`, `detail`, `say` and `sayImage`) were checked against the 1.7 code in progress (including the waiting line and interruption in "When notifications overlap" in section 7). The categories `tags` were specified first and are being built now. They may still change before 1.7 is released. From 1.0.0 to 1.6.0, the rules for mod.json, environment variables and output have not changed.
 - 1.2.0: the default button on the approval screen became "No".
 - 1.5.0: icon recoloring was added, but MOD icons are not included (section 4).
-- 1.7 (release date not decided yet): `iconTint` (section 4) and `intervalSeconds` (sections 3 and 5) are added to mod.json, `choices` to setting fields (section 3), `hold`, `cursor` and `input` (sections 3 and 5), the environment variables `DISPLAYDECK_TRIGGER`, `DISPLAYDECK_INPUT_<KEY>` and `DISPLAYDECK_CURSOR_*` (section 6), and `icon`, `state`, `progress`, `color`, `colors`, `detail`, `say` and `sayImage` to the tile output (section 7). `input` can also describe two windows (press and long press). A window for importing MODs from a MOD collection is added too (section 2). Older versions of DisplayDeck skip these (the icon keeps its own colors, the tile runs only when pressed, settings are free text fields, `DISPLAYDECK_TRIGGER` is empty, and the result is text only; there is no long press, input window or cursor information).
+- 1.7 (release date not decided yet): `iconTint` (section 4), `intervalSeconds` (sections 3 and 5) and the categories `tags` (section 3) are added to mod.json, `choices` to setting fields (section 3), `hold`, `cursor` and `input` (sections 3 and 5), the environment variables `DISPLAYDECK_TRIGGER`, `DISPLAYDECK_INPUT_<KEY>` and `DISPLAYDECK_CURSOR_*` (section 6), and `icon`, `state`, `progress`, `color`, `colors`, `detail`, `say` and `sayImage` to the tile output (section 7). `input` can also describe two windows (press and long press). A window for importing MODs from a MOD collection is added too (section 2). Older versions of DisplayDeck skip these (the icon keeps its own colors, the tile runs only when pressed, settings are free text fields, `DISPLAYDECK_TRIGGER` is empty, and the result is text only; there is no long press, input window or cursor information).
