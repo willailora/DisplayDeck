@@ -265,7 +265,7 @@ mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のア
 
 | 項目 | 型 | 省けるか | 意味 |
 |---|---|---|---|
-| `text` | 文字 | `text` か `sub` のどちらかは要る | タイルに大きく出す結果。24 文字で切る。短いほど大きく出る（4 文字まで・8 文字まで・それより長い、の 3 段） |
+| `text` | 文字 | `text` か `sub` のどちらかは要る | タイルに大きく出す結果。24 文字で切る。短いほど大きく出る（4 文字まで・8 文字まで・それより長い、の 3 段）。`\n` を入れると、そこで行を分けて出す（入りきらない長い結果は、改行が無くても折り返す） |
 | `sub` | 文字 | 〃 | 下に小さく出す補足。80 文字で切る。タイルの名前と同じなら出さない |
 | `error` | 文字か null | 省ける | うまくいかなかったときの短い説明。空でない文字なら、ほかの項目は見ずにこれを出す。120 文字で切る |
 | `icon` | 文字 | 省ける | 結果と並べて出すアイコン（1.7 から）。MOD のフォルダーの直下の `.png`・`.jpg`・`.webp` のファイル名。2MB まで、リンクは不可。合わないときは出さない（失敗にはしない）。mod.json の `iconTint` が `true` で `.png` なら、テーマの色に付け替わる（4 節） |
@@ -275,8 +275,7 @@ mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のア
 | `colors` | 文字の配列 | 省ける | 2〜5 個の `#RRGGBB`（1.7 から）。タイルの地を同じ幅の縦の帯に塗り分ける（配色の見本など）。`color` より先。合わない色は飛ばし、2 個に満たなければ使わない |
 | `detail` | 文字 | 省ける | タイルに入りきらない長い文（説明・意味など。1.7 から）。400 文字まで（それより後は切る）。`\n` で行を分けられる。押した・長押しした回にあれば、メインの画面に小さな窓で出す（下） |
 | `detailImage` | 文字 | 省ける | detail の窓に出す絵（1.7 から）。MOD のフォルダーの直下の `.png`・`.jpg`・`.webp` のファイル名。2MB まで、リンクは不可（`icon` と同じ決まり）。読めないときは出さない（失敗にはしない）。`detail` が無くても、これだけで窓を開く |
-| `say` | 文字 | 省ける | ペットに話させる一言（運勢・ひとこと・できあがりの知らせ・札の意味など。1.7 から）。長さの決まりはない（吹き出しが文に合わせて大きくなる）。`
-` で行を分けられる。押した・長押しした回にあれば、ペットが吹き出しで話す（下） |
+| `say` | 文字 | 省ける | ペットに話させる一言（運勢・ひとこと・できあがりの知らせ・札の意味など。1.7 から）。長さの決まりはない（吹き出しが文に合わせて大きくなる）。`\n` で行を分けられる。押した・長押しした回にあれば、ペットが吹き出しで話す（下） |
 | `sayImage` | 文字 | 省ける | 吹き出しの文の左に出す絵（1.7 から。タロットの札など）。MOD のフォルダーの直下の `.png`・`.jpg`・`.webp` のファイル名。2MB まで、リンクは不可（`icon` と同じ決まり）。読めないときは出さない（失敗にはしない）。`say` があるときだけ使う |
 
 - `text`・`sub` は文字で書きます（数の `57` は読みません。`"57"` と書きます）。
@@ -463,7 +462,7 @@ Out-Json @{
 ### 11. この仕様が当てはまる版
 
 - MOD は DisplayDeck 1.0.0（2026 年 11 月）で入りました。ダイス MOD を配布用 zip に入れ、プログラムの場所の mods も読むのも 1.0.0 からです。
-- この仕様書は 1.6.0 のコードで確かめました。1.7 で入る項目（`iconTint`・`intervalSeconds`・`choices`・`DISPLAYDECK_TRIGGER`・出力の `icon`・`state`・`progress`・MOD 集・`hold`・`cursor`・`input`（2 つの窓も）・出力の `color`・`colors`・`detail`・`say`・`sayImage`）は、1.7 の作業中のコードで確かめました（`say`・`sayImage` も 1.7 の作業中のコードで確かめました。7 節の「知らせが重なったとき」の順番待ちと割り込みは、いま作っています）。1.7 を出すまでに、まだ変わることがあります。1.0.0 から 1.6.0 まで、mod.json・環境変数・出力の決まりは変わっていません。
+- この仕様書は 1.6.0 のコードで確かめました。1.7 で入る項目（`iconTint`・`intervalSeconds`・`choices`・`DISPLAYDECK_TRIGGER`・出力の `icon`・`state`・`progress`・MOD 集・`hold`・`cursor`・`input`（2 つの窓も）・出力の `color`・`colors`・`detail`・`say`・`sayImage`）は、1.7 の作業中のコードで確かめました（7 節の「知らせが重なったとき」の順番待ちと割り込みも、1.7 の作業中のコードで確かめました）。1.7 を出すまでに、まだ変わることがあります。1.0.0 から 1.6.0 まで、mod.json・環境変数・出力の決まりは変わっていません。
 - 1.2.0: 確かめる画面の既定のボタンを「いいえ」にしました。
 - 1.5.0: アイコンの色の付け替えが入りましたが、MOD のアイコンは対象外です（4 節）。
 - 1.7（公開時期は未定）: mod.json に `iconTint`（4 節）と `intervalSeconds`（3・5 節）、設定の欄に `choices`（3 節）、`hold`・`cursor`・`input`（3・5 節）、環境変数 `DISPLAYDECK_TRIGGER`・`DISPLAYDECK_INPUT_<KEY>`・`DISPLAYDECK_CURSOR_*`（6 節）、タイルの出力に `icon`・`state`・`progress`・`color`・`colors`・`detail`・`say`・`sayImage`（7 節）が入ります。`input` は 2 つの窓（押したとき・長押し）も書けます。MOD 集からまとめて取り込む画面も入ります（2 節）。古い版の DisplayDeck は、これらの項目を読み飛ばします（アイコンは元の色のまま、タイルは押したときだけ動き、設定は自由に打つ欄、`DISPLAYDECK_TRIGGER` は空、結果は文字だけ。長押し・入力の窓・カーソルの情報は無い）。
@@ -727,7 +726,7 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the sa
 
 | Field | Type | Optional | Meaning |
 |---|---|---|---|
-| `text` | text | at least one of `text` and `sub` is needed | The result, shown large on the tile. Cut at 24 characters. The shorter, the larger (three steps: up to 4 characters, up to 8, longer) |
+| `text` | text | at least one of `text` and `sub` is needed | The result, shown large on the tile. Cut at 24 characters. The shorter, the larger (three steps: up to 4 characters, up to 8, longer). A `\n` starts a new line there (a long result also wraps without one) |
 | `sub` | text | 〃 | A note shown small below. Cut at 80 characters. Not shown if it equals the tile's name |
 | `error` | text or null | yes | A short message when something went wrong. If it is a non-empty string, it is shown and the other fields are ignored. Cut at 120 characters |
 | `icon` | text | yes | An icon shown next to the result (since 1.7). The name of a `.png`, `.jpg` or `.webp` file directly inside the MOD folder, up to 2 MB, not a link. If it does not fit these rules, no icon is shown (it is not treated as a failure). If mod.json has `"iconTint": true` and the file is a `.png`, it is recolored to the theme (section 4) |
@@ -737,8 +736,7 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the sa
 | `colors` | array of text | yes | 2 to 5 `#RRGGBB` values (since 1.7). The tile's background is split into vertical bands of equal width (for a palette preview, for example). Takes priority over `color`. Values that do not fit are skipped; not used if fewer than 2 remain |
 | `detail` | text | yes | Long text that does not fit on the tile (an explanation, a meaning, and so on; since 1.7). Up to 400 characters (the rest is cut). Lines can be split with `\n`. On runs from a press or long press, it is shown in a small window on the main screen (below) |
 | `detailImage` | text | yes | A picture shown in the detail window (since 1.7). The name of a `.png`, `.jpg` or `.webp` file directly inside the MOD folder, up to 2 MB, not a link (the same rules as `icon`). Not shown if it cannot be read (not treated as a failure). Opens the window by itself even without `detail` |
-| `say` | text | yes | Words for the pet to say (a fortune, a one-liner, a "done" message, the meaning of a card, and so on; since 1.7). No length limit (the speech bubble grows to fit). Lines can be split with `
-`. On runs from a press or long press, the pet says it in a speech bubble (below) |
+| `say` | text | yes | Words for the pet to say (a fortune, a one-liner, a "done" message, the meaning of a card, and so on; since 1.7). No length limit (the speech bubble grows to fit). Lines can be split with `\n`. On runs from a press or long press, the pet says it in a speech bubble (below) |
 | `sayImage` | text | yes | A picture shown to the left of the text in the speech bubble (since 1.7; a tarot card, for example). The name of a `.png`, `.jpg` or `.webp` file directly inside the MOD folder, up to 2 MB, not a link (the same rules as `icon`). Not shown if it cannot be read (not treated as a failure). Used only when there is `say` |
 
 - Write `text` and `sub` as strings (the number `57` is not read; write `"57"`).
@@ -925,7 +923,7 @@ Out-Json @{
 ### 11. Versions this specification applies to
 
 - MODs were added in DisplayDeck 1.0.0 (November 2026). Bundling the Dice MOD in the release zip, and also reading the program's mods folder, started in 1.0.0.
-- This specification was checked against the 1.6.0 code. The items added in 1.7 (`iconTint`, `intervalSeconds`, `choices`, `DISPLAYDECK_TRIGGER`, the output's `icon`, `state` and `progress`, MOD collections, `hold`, `cursor`, `input` (including two windows), and the output's `color`, `colors`, `detail`, `say` and `sayImage`) were checked against the 1.7 code in progress (`say` and `sayImage` were also checked against the 1.7 code in progress; the waiting line and interruption in "When notifications overlap" in section 7 are being built now). They may still change before 1.7 is released. From 1.0.0 to 1.6.0, the rules for mod.json, environment variables and output have not changed.
+- This specification was checked against the 1.6.0 code. The items added in 1.7 (`iconTint`, `intervalSeconds`, `choices`, `DISPLAYDECK_TRIGGER`, the output's `icon`, `state` and `progress`, MOD collections, `hold`, `cursor`, `input` (including two windows), and the output's `color`, `colors`, `detail`, `say` and `sayImage`) were checked against the 1.7 code in progress (including the waiting line and interruption in "When notifications overlap" in section 7). They may still change before 1.7 is released. From 1.0.0 to 1.6.0, the rules for mod.json, environment variables and output have not changed.
 - 1.2.0: the default button on the approval screen became "No".
 - 1.5.0: icon recoloring was added, but MOD icons are not included (section 4).
 - 1.7 (release date not decided yet): `iconTint` (section 4) and `intervalSeconds` (sections 3 and 5) are added to mod.json, `choices` to setting fields (section 3), `hold`, `cursor` and `input` (sections 3 and 5), the environment variables `DISPLAYDECK_TRIGGER`, `DISPLAYDECK_INPUT_<KEY>` and `DISPLAYDECK_CURSOR_*` (section 6), and `icon`, `state`, `progress`, `color`, `colors`, `detail`, `say` and `sayImage` to the tile output (section 7). `input` can also describe two windows (press and long press). A window for importing MODs from a MOD collection is added too (section 2). Older versions of DisplayDeck skip these (the icon keeps its own colors, the tile runs only when pressed, settings are free text fields, `DISPLAYDECK_TRIGGER` is empty, and the result is text only; there is no long press, input window or cursor information).
