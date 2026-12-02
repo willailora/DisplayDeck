@@ -1,8 +1,8 @@
 {
-  "version": "1.8.0",
+  "version": "1.8.1",
   "url": "https://willlive.itch.io/displaydeck",
   "url_ja": "https://ailorawill.booth.pm/items/9117668",
   "url_en": "https://willlive.itch.io/displaydeck",
-  "notes_ja": "「なかま」アップデートです。タッチ画面にペットが住み、Claude・Codex の作業や知らせを吹き出しで教えてくれます。同梱の 3 つの MOD 集（149 個）から分類で選んで MOD を取り込めます。タップ BPM・カウンター・時計の暦なども足しました。",
-  "notes_en": "The Companions update: a pet on your touch screen tells you about Claude and Codex work in speech bubbles, and 149 MODs in three bundled collections can be picked by category. Tap BPM, a counter tile, calendars on the clock and more."
+  "notes_ja": "不具合の修正です。設定が読めないときに控えから戻す、既定のマイクを替えた直後のミュート、一晩置いた確認待ちが消える、MOD のタイルで画面が待たされる、などを直しました。",
+  "notes_en": "Bug fixes: restoring settings from the backup when they cannot be read, mute right after changing the default microphone, sessions awaiting approval disappearing overnight, the screen waiting on MOD tiles, and more."
 }
