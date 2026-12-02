@@ -57,6 +57,15 @@ percentage is rounded down).
 
 Mods are an early-access feature of Claude Code, so a future Claude Code update may require an update of this mod.
 
+## Antigravity
+
+The [`Antigravity`](Antigravity/README.md) folder is a separate, optional add-on for Antigravity usage (not part of this
+Claude Code mod; installing the mod does not install it). It runs your own Antigravity CLI in headless mode every few
+minutes you choose, so use it at your own risk after reading its README.
+
+[`Antigravity`](Antigravity/README.md) のフォルダーは、Antigravity の使用量のための別の任意の部品です（この Claude Code の mod とは別で、
+mod を入れても入りません）。決めた分ごとに Antigravity CLI をヘッドレスモードで動かすので、README を読んだうえで自己責任でお使いください。
+
 ## License
 
 MIT (this folder only). DisplayDeck itself is distributed separately and is not open source.

@@ -1,0 +1,2 @@
+# Keep the Windows line endings of the batch files as they are (GitHub "Download ZIP" serves what is stored).
+*.cmd -text

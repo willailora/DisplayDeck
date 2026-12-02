@@ -19,6 +19,11 @@ The app itself is distributed on the download pages below (it is not open source
 - `displaydeck-usage/` — a small Claude Code mod (MIT) that hands your Claude usage (5-hour / weekly) to DisplayDeck,
   also while you use the Claude desktop app. See [displaydeck-usage/README.md](displaydeck-usage/README.md).
   Claude の使用量を DisplayDeck に渡す、Claude Code 用の小さな mod（MIT ライセンス）。
+- `displaydeck-usage/Antigravity/` — an optional add-on (MIT, use at your own risk) that keeps DisplayDeck's Antigravity card
+  up to date while Antigravity CLI is closed: every few minutes you choose (5 or more), it runs your own `agy` once in
+  headless mode. See [displaydeck-usage/Antigravity/README.md](displaydeck-usage/Antigravity/README.md).
+  Antigravity CLI を開いていないときも、DisplayDeck の Antigravity のカードを新しい値にする任意の部品（MIT ライセンス・自己責任）。
+  決めた分（5 分以上）ごとに、この PC の `agy` をヘッドレスモードで 1 回動かします。
 - `lang/` — the screen-text template (`en.json`) and how to add your own language. See [lang/README.md](lang/README.md).
   画面の文字のひな形と、言語の増やし方（MIT ライセンス）。
 - `MOD-SPEC.md` — how to make a DisplayDeck MOD (an add-on tile or weather source): mod.json, environment variables, output, icons. A working sample is the [Dice MOD](https://github.com/willailora/DiceDisplayDeckMOD).
