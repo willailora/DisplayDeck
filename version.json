@@ -1,8 +1,8 @@
 {
-  "version": "1.6.0",
+  "version": "1.8.0",
   "url": "https://willlive.itch.io/displaydeck",
   "url_ja": "https://ailorawill.booth.pm/items/9117668",
   "url_en": "https://willlive.itch.io/displaydeck",
-  "notes_ja": "「キーボード」アップデートです。タッチ画面にキーボードを置いたり、タイルから呼び出したりできます。ページごとの配列、自分の配列、日本語・韓国語のフリック入力、絵文字と記号、トラックパッド、スクロールの帯も足しました。",
-  "notes_en": "The Keyboard update: a keyboard on your touch screen, always there or called up from a tile, with a layout per page, your own layouts, Japanese and Korean flick input, emoji & symbols, a touchpad and a scroll strip."
+  "notes_ja": "「なかま」アップデートです。タッチ画面にペットが住み、Claude・Codex の作業や知らせを吹き出しで教えてくれます。同梱の 3 つの MOD 集（149 個）から分類で選んで MOD を取り込めます。タップ BPM・カウンター・時計の暦なども足しました。",
+  "notes_en": "The Companions update: a pet on your touch screen tells you about Claude and Codex work in speech bubbles, and 149 MODs in three bundled collections can be picked by category. Tap BPM, a counter tile, calendars on the clock and more."
 }
