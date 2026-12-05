@@ -41,6 +41,14 @@ Other engines that copy a voice from a sample, such as an OpenAI-compatible serv
 same file. See "Read notices aloud" in the DisplayDeck manual for each engine.
 OpenAI 互換のサーバーや、声をまねる版のモデルの Pocket TTS など、参照音声で声をまねるほかのエンジンでも使えます。エンジンごとの使い方は、DisplayDeck の説明書の「知らせを読み上げる」を見てください。
 
+For Qwen3-TTS (OpenAI-compatible, with `tools\tts\qwen3_tts_server.py` in the DisplayDeck ZIP), also enter what the reference says as the **Reference transcript**.
+The English voice in DisplayDeck's trailer was made this way, from the same Japanese reference.
+Qwen3-TTS（OpenAI 互換。DisplayDeck の zip の `tools\tts\qwen3_tts_server.py`）では、参照音声で話している内容を「参照音声の文字起こし」に入れます。DisplayDeck の紹介動画の英語の声も、同じ日本語の参照音声からこの形で作りました。
+
+| Setting / 欄 | Value / 値 |
+|---|---|
+| Reference transcript / 参照音声の文字起こし | さあ、地層の奥へ。準備はいい？ドリルの出現率を上げれば、道は見つかるはず。 |
+
 Voice engines and models are not part of DisplayDeck. Install them yourself and follow their own terms.
 声のエンジンとモデルは DisplayDeck に入っていません。それぞれの手順で入れ、それぞれの利用条件に従ってください。
 
