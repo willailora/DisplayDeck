@@ -86,9 +86,10 @@ my-collection\     ← または my-collection.zip
 | `version` | 文字 | | 空 | 名前の隣に出す版。20 文字で切る |
 | `tags` | 文字の配列 | | なし | 分類（下の「`tags`（分類）」）。MOD を選ぶ画面で分類ごとに絞り込める。いくつ付けてもよい（1.8 から） |
 | `command` | 文字 | 必須 | — | 動かすファイルの名前。MOD のフォルダーの直下のファイルだけ（`\`・`/`・`:` を含めない。`.`・`..` も不可）。拡張子は `.ps1` か `.exe`（`.bat`・`.cmd` は不可） |
-| `icon` | 文字 | | DisplayDeck の MOD のアイコン | タイルのアイコン。直下の `.png`・`.jpg`・`.webp`（`.webp` は 1.8 から）、2MB まで（4 節）。合わないときは既定のアイコン |
-| `iconTint` | 真偽 | | `false` | `true` のときだけ、アイコンをテーマの色に付け替える（`.png` のアイコンだけ。4 節。1.8 から） |
+| `icon` | 文字 | | DisplayDeck の MOD のアイコン | タイルのアイコン。直下の `.png`・`.jpg`・`.webp`（`.webp` は 1.8 から）、2MB まで。または `mdi:<名前>`（Rust 版 2.0 から。4 節）。合わないときは既定のアイコン |
+| `iconTint` | 真偽 | | `false` | `true` のとき、MOD が同梱した `.png` のアイコンをテーマの色に付け替える（4 節。1.8 から） |
 | `hosts` | 文字の配列 | | なし | 通信先。確かめる画面と設定画面に出す。1 つ 100 文字で切り、10 個まで（それより多いと「…」）。出すだけで、DisplayDeck は通信を確かめたり止めたりしない |
+| `actions` | 文字の配列 | | なし | タイルだけ（2.0 から）。DisplayDeck に頼める動作を宣言する。例 `"actions": ["openUrl", "page", "sound"]`。`openUrl` はブラウザー、`page` はページ・セット移動、`sound` は音。未対応の名前は無視し、同じ名前は 1 つにまとめる（7・8 節） |
 | `settings` | 配列 | | なし | 設定の欄（下の表） |
 | `intervalMinutes` | 整数 | | `30` | 天気だけ。動かす間隔（分）。15〜360 に収める。`30.0` や `"30"` と書くと読まずに 30 |
 | `intervalSeconds` | 整数 | | なし | タイルだけ。書くと、タイルが見えている間、この間隔（秒）ごとにも自動で動く（5 節）。30〜3600 に収める（0 や負の数も 30 になるので、自動で動かさないときは書かない）。`30.0` や `"30"` と書くと読まず、自動では動かない（1.8 から） |
@@ -178,17 +179,18 @@ MOD を選ぶ画面（タイルの設定の MOD の欄・左の「MOD…」・�
 #### 今の決まり
 
 - 使うのはタイルの MOD だけです（天気の MOD の `icon` は使いません）。
-- `icon` には MOD のフォルダーの直下のファイルの名前を書きます。`.png`・`.jpg`・`.webp`（`.jpeg` は不可。`.webp` は 1.8 から。Windows の WebP の部品が無い PC では出ない）、2MB まで、リンクは不可です。書かないとき・合わないときは、DisplayDeck の MOD のアイコンを出します。
+- 画像ファイルを使うときは、`icon` に MOD のフォルダーの直下のファイルの名前を書きます。`.png`・`.jpg`・`.webp`（`.jpeg` は不可。`.webp` は 1.8 から。Windows の WebP の部品が無い PC では出ない）、2MB まで、リンクは不可です。書かないとき・合わないときは、DisplayDeck の MOD のアイコンを出します。
+- Rust 版 2.0 から、`mdi:weather-cloudy` のように `mdi:<名前>` で内蔵の MDI の記号を指定できます。タイルで選んだ記号と同じ角丸の板と白い記号で描き、テーマとタイルのアイコンの色設定が効きます。`iconTint` を省いた場合も色設定が効きます。記号集に名前が無ければ既定のアイコンを出します。旧版は `mdi:…` を画像のファイル名として探すため、見つからず既定のアイコンを出します。
 - 正方形の絵として描きます（正方形でない絵は正方形に引き伸ばされます）。同梱のアイコンと同じ、384×384・透明の地の PNG がおすすめです。
 - 大きさはタイルの大きさと「アイコンの大きさ」の設定で決まります。名前はふつうアイコンの下です（設定で重ねる・出さないもできます）。
 - 一度押すと、アイコンの所に結果を出します（7 節）。1.8 から、出力の `icon` で、結果と並べて別のアイコンを出せます（7 節）。
 - 利用者はタイルごとにアイコンを別の画像に替えられます。MOD のタイルでは「アイコンの出し方」の「タイルいっぱい」は使えません。
-- テーマの色（「背景・テーマ…」の「アイコンの色」と、タイルごとの「アイコンの色」）に付け替わるのは、mod.json に `"iconTint": true` と書いた MOD の `.png` のアイコンだけです（1.8 から。今の版では元の色のまま。下の「テーマの色に付け替わるアイコンの作り方」）。書かないとき・`.jpg` のときは、元の色のまま出ます。
+- MOD が同梱した画像をテーマの色（「背景・テーマ…」の「アイコンの色」と、タイルごとの「アイコンの色」）に付け替えるには、`.png` を使い、mod.json に `"iconTint": true` と書きます（1.8 から。下の「テーマの色に付け替わるアイコンの作り方」）。書かないとき・`.jpg` のときは、元の色のまま出ます。
   - `icon` を書かない MOD が出す既定のアイコンは DisplayDeck の同梱のアイコンなので、こちらはいつも付け替わります。
 
 #### テーマの色に付け替わるアイコンの作り方
 
-mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のアイコンと同じように付け替えます（DisplayDeck 1.8 から。今の版はこの項目を読み飛ばすので、先に書いておいても害はありません）。付け替えるのは、`icon` が `.png` で、利用者が「この MOD を確かめて使う」を押した MOD だけです。下は、その付け替えの決まり（コードにあるもの）です。見本は同梱のダイス MOD（1.1.0 から `iconTint` を使っています）。
+mod.json に `"iconTint": true` を書くと、その MOD の PNG を DisplayDeck の同梱のアイコンと同じように付け替えます（DisplayDeck 1.8 から。1.8 より前の版はこの項目を読み飛ばします）。付け替えるのは、利用者が「この MOD を確かめて使う」を押した MOD の PNG です。下は、その付け替えの決まり（コードにあるもの）です。見本は同梱のダイス MOD（1.1.0 から `iconTint` を使っています）。
 
 **付け替えのしくみ**
 
@@ -290,36 +292,57 @@ mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のア
 - 文字コードは UTF-8 にします（BOM はあってもよい）。UTF-8 として読めないときは、Windows の OEM のコードページ（日本語の Windows なら Shift_JIS）として読みます。
 - 読むのは先頭の 4,000 文字までです（約 16KB で読むのをやめます）。長すぎると JSON が途中で切れて読めません。
 - 前後の空白を取ってから、最初の `{` から最後の `}` までを JSON として読みます。JSON のほかには何も書かないでください。
-- 項目の名前は小文字で、表のとおりに書きます。
+- 項目の名前は大文字・小文字まで表のとおりに書きます。
 
 **タイル**
 
 | 項目 | 型 | 省けるか | 意味 |
 |---|---|---|---|
-| `text` | 文字 | `text` か `sub` のどちらかは要る | タイルに大きく出す結果。24 文字で切る。短いほど大きく出る（4 文字まで・8 文字まで・それより長い、の 3 段）。`\n` を入れると、そこで行を分けて出す（入りきらない長い結果は、改行が無くても折り返す） |
+| `text` | 文字 | `text` か `sub` のどちらか（下記の例外あり） | タイルに大きく出す結果。24 文字で切る。短いほど大きく出る（4 文字まで・8 文字まで・それより長い、の 3 段）。`\n` を入れると、そこで行を分けて出す（入りきらない長い結果は、改行が無くても折り返す） |
 | `sub` | 文字 | 〃 | 下に小さく出す補足。80 文字で切る。タイルの名前と同じなら出さない |
 | `error` | 文字か null | 省ける | うまくいかなかったときの短い説明。空でない文字なら、ほかの項目は見ずにこれを出す。120 文字で切る |
-| `icon` | 文字 | 省ける | 結果と並べて出すアイコン（1.8 から）。MOD のフォルダーの直下の `.png`・`.jpg`・`.webp` のファイル名。2MB まで、リンクは不可。合わないときは出さない（失敗にはしない）。mod.json の `iconTint` が `true` で `.png` なら、テーマの色に付け替わる（4 節） |
+| `icon` | 文字 | 省ける | 結果と並べて出すアイコン（1.8 から）。MOD のフォルダーの直下の `.png`・`.jpg`・`.webp` のファイル名（2MB まで、リンクは不可）、または `mdi:<名前>`（Rust 版 2.0 から）。合わないときは出さない（失敗にはしない）。MDI の記号と、mod.json の `iconTint` が `true` のときの `.png` はテーマの色に付け替わる（4 節） |
+| `tileImage` | 文字 | 省ける | 広いタイルに出す画像（2.0 から）。MOD の直下のファイル名か、`data/graph.png` のように `DISPLAYDECK_MOD_DATA` の直下を指す名前。下の「タイル画像」参照 |
+| `actions` | オブジェクトの配列 | 省ける | 押した回・長押しした回に DisplayDeck に頼む動作（2.0 から）。下の「連携動作」参照 |
 | `state` | 文字 | 省ける | 結果の状態（1.8 から）。`ok`（ふつうの枠）・`warn`（黄色の枠。失敗のときと同じ色）・`alert`（赤の枠）のどれか（小文字）。ほかの値・無いときは `ok` と同じ |
 | `progress` | 数 | 省ける | 進み具合（1.8 から）。0〜100 の数（小数も可）。外の値は近い端に寄せる。`"50"` のような文字は読まない。タイルの下の端の内側に細いバーで出す。色は `state` に合わせる（`ok`・無し＝アクセントの色、`warn`＝黄色、`alert`＝赤） |
 | `color` | 文字 | 省ける | 結果を出している間のタイルの地の色（1.8 から）。`#RRGGBB`。文字は見やすい白か黒になる。形が合わなければ使わない |
 | `colors` | 文字の配列 | 省ける | 2〜5 個の `#RRGGBB`（1.8 から）。タイルの地を同じ幅の縦の帯に塗り分ける（配色の見本など）。`color` より先。合わない色は飛ばし、2 個に満たなければ使わない |
 | `detail` | 文字 | 省ける | タイルに入りきらない長い文（説明・意味など。1.8 から）。400 文字まで（それより後は切る）。`\n` で行を分けられる。押した・長押しした回にあれば、メインの画面に小さな窓で出す（下） |
-| `detailImage` | 文字 | 省ける | detail の窓に出す絵（1.8 から）。MOD のフォルダーの直下の `.png`・`.jpg`・`.webp` のファイル名。2MB まで、リンクは不可（`icon` と同じ決まり）。読めないときは出さない（失敗にはしない）。`detail` が無くても、これだけで窓を開く |
+| `detailImage` | 文字 | 省ける | detail の窓に出す絵（1.8 から）。MOD のフォルダーの直下の `.png`・`.jpg`・`.webp` のファイル名。2MB まで、リンクは不可。読めないときは出さない（失敗にはしない）。`detail` が無くても、これだけで窓を開く |
 | `say` | 文字 | 省ける | ペットに話させる一言（運勢・ひとこと・できあがりの知らせ・札の意味など。1.8 から）。長さの決まりはない（吹き出しが文に合わせて大きくなる）。`\n` で行を分けられる。押した・長押しした回にあれば、ペットが吹き出しで話す（下） |
-| `sayImage` | 文字 | 省ける | 吹き出しの文の左に出す絵（1.8 から。タロットの札など）。MOD のフォルダーの直下の `.png`・`.jpg`・`.webp` のファイル名。2MB まで、リンクは不可（`icon` と同じ決まり）。読めないときは出さない（失敗にはしない）。`say` があるときだけ使う |
+| `sayImage` | 文字 | 省ける | 吹き出しの文の左に出す絵（1.8 から。タロットの札など）。MOD のフォルダーの直下の `.png`・`.jpg`・`.webp` のファイル名。2MB まで、リンクは不可。読めないときは出さない（失敗にはしない）。`say` があるときだけ使う |
 
 - `text`・`sub` は文字で書きます（数の `57` は読みません。`"57"` と書きます）。
 - 出し方: 上に名前を小さく、真ん中に `text`、下に `sub`。動いている間は前の結果を薄く出します（まだ結果が無ければ「実行しています…」）。高さの低いタイルでは `text` だけです。長押しの動作にしたときは、画面の下の知らせに `text` と `sub` を並べて出します。
 - 結果は DisplayDeck が覚えておくだけで、保存しません。DisplayDeck を起動し直したときや設定を変えたときは、アイコンと名前の表示に戻ります（`icon`・`state` も消えます）。
 - 1.8 から、`state` が無し・`ok` から `warn`・`alert` に、または `warn` から `alert` に変わったとき、使う人がペットを置いて「MOD の知らせ」をオンにしていれば、ペットが「<タイルの名前>: <`text`>」と吹き出しで知らせ、知らせの履歴に残します（タイルに名前が無ければ MOD の `name`、`text` が無ければ `sub`。同じ `state` が続く間と `ok` に戻ったときは知らせません）。
 - `icon` があれば、結果の文字の左に正方形で出します（高さの低いタイルでも出します）。大きさは、結果の欄の幅の 3 分の 1 と高さの小さいほうに、「アイコンの大きさ」の設定を掛けたものです。
-- `icon` に使う絵は、MOD のフォルダーに先に入れておき、その中から名前を選んで返します。動いたときに MOD のフォルダーへ絵を書き込むと、確かめ直しになって動かなくなります（8 節）。`DISPLAYDECK_MOD_DATA` の中の絵は使えません。
+- `icon` に画像ファイルを使うときは、MOD のフォルダーに先に入れておき、その中から名前を選んで返します。動いたときに MOD のフォルダーへ絵を書き込むと、確かめ直しになって動かなくなります（8 節）。`DISPLAYDECK_MOD_DATA` の中の絵は使えません。
+- Rust 版 2.0 からは、例えば `{"text":"曇り","icon":"mdi:weather-cloudy"}` で内蔵の記号を出せます。記号集に名前が無ければ結果の文字だけを出します。旧版は `mdi:…` を画像のファイル名として探すため、見つからず結果の文字だけを出します。
 - `error` を書いたとき・`text` と `sub` がどちらも無いときは、`icon`・`state`・`progress`・`color`・`colors` も使いません。起動し直したときや設定を変えたときは、これらも消えます。`color`・`colors` の地の上に、`state` の枠と `progress` のバーを描きます。
 - `detail` の窓（1.8 から）: 押した・長押しした回の出力に `detail` があると、メインの画面のマウスカーソルの近くに、文の量に合わせた大きさの小さな窓を開きます（タッチ画面とは別の、本物の窓。カーソルがタッチ画面にあるときは、いちばん主な画面に開きます）。タッチ画面のボタンは何も隠しません。作業中の窓のフォーカスは奪いません。窓には、`detailImage` の絵（あれば。文の左に、縦横比のまま小さめに）と、タイルの名前・結果の `text`（`detail` が同じ文で始まるときは出さない）・`detail` の文を出します。窓をクリックするか、タッチ画面に触れるか、1 分たつと閉じます。次の `detail` が来たら中身を入れ替えます。自動で動いた回と「今すぐ試す」・`error` のときは出しません。窓は閉じると消えるので、大事な結果はタイルの `text`・`sub` にも出してください。
 - `say`（1.8 から）: 押した・長押しした回の出力に `say` があり、使う人がペットを置いて「MOD の知らせ」をオンにしていれば、ペットが `say` の文をそのまま吹き出しで話し、知らせの履歴に残します（タイルの名前は付けません。吹き出しは文の量と `sayImage` の絵に合わせて大きくなり（タッチ画面いっぱいまで。それでも入らないときだけ字を縮め、最後を「…」にします）、使う人が決めた「吹き出しを出す時間」だけ出ます。吹き出しを押すと閉じます（下のボタンは動きません）。「知らせの文を伏せる」がオンのときや、配信中に伏せる設定のときは伏せます）。ペットが話せないとき（ペットを置いていない・「MOD の知らせ」か「吹き出しを出す」がオフ）は、`say` の文を `detail` の窓に出します（`detail` もあれば、その前の行に足します。`sayImage` は、`detailImage` が無ければ窓の絵にします）。`detail` も返したときは、ペットが話すのに加えて `detail` の窓も開きます。小窓ではなくペットに話させたい短い結果（今日の運勢など）は、`say` だけを返してください。ひとことなら全角 40 字ほどまでが読みやすい長さです。札の意味のような説明も書けますが、吹き出しが大きいほどタッチ画面のボタンを隠すので、長い説明は `detail` の窓に分けることも考えてください。自動で動いた回・「今すぐ試す」・`error` のときは話しません。
 - 知らせが重なったとき: ペットの知らせは順番待ちになり、来た順に 1 つずつ、使う人が決めた「吹き出しを出す時間」だけ出します（10 件が一度に来たら 10 件を順に。吹き出しを押すと次へ進みます。どの知らせも履歴に残ります）。吹き出しの時間を「無期限」にしているときは、最後の 1 つは押すまで出したままにし、後ろに待っている知らせがあれば、今の知らせを決まった時間（使う人が選ぶ。既定は 10 秒）出してから次へ進みます。`say` は押した結果なので、順番待ちに入らず、今出ている知らせに割り込んですぐ話します（DisplayDeck 自身の、押した結果の知らせも同じ）。割り込まれた知らせは消えずに順番待ちの先頭に戻り、`say` の後にもう一度出ます。`say` 同士は新しい一言にすぐ置き換わります（続けてダイスを振ったときなど）。押した結果が後から遅れて話されることはありません。使う人は、割り込まずに `detail` の窓に出すようにも変えられます（ほかの知らせが出始めてから決まった時間の間だけ窓に出す・いつも窓に出す）。
 - 見本: ダイス MOD 1.2.0 から、1D6 を振ったときに出た目の絵（`dice-1.png`〜`dice-6.png`）を `icon` で返します。
+
+**タイル画像（2.0 から）**
+
+- `.png`・`.jpg`・`.webp` の 4 MB までです。リンク、`..`、ファイル名の中の区切り文字は使えません。`data/` だけが使える接頭辞です。条件に合わない画像や読めない画像は飛ばし、ほかの結果は通常どおり扱います。
+- 横か縦が 2 マス以上のタイルで、縦横比を保ったままタイルいっぱいに収めます。余白はテーマの色で、`text` があれば下端の帯に小さく重ねます。1 マスのタイルは通常のアイコンと文字で表示します。
+- 出力を受け取るたびに、ファイルの更新時刻とサイズを確かめます。同じ名前でもどちらかが変われば読み直します。実行するたびに描くグラフなどは `DISPLAYDECK_MOD_DATA` に書き、`data/graph.png` のように返してください。
+- 2.0 では `say`、`tileImage`、`actions` を返すときに `text` と `sub` を省けます。1×1 のタイルにも結果を表示したいときは `text` を添えてください。旧版でも出力エラーを避けるには、`tileImage` や `actions` と一緒に `text` または `sub` を返してください。
+
+**連携動作（2.0 から）**
+
+| 出力の例 | mod.json の宣言 | 動き |
+|---|---|---|
+| `{"type":"openUrl","url":"https://example.org/"}` | `openUrl` | 既定のブラウザーで開く。HTTP・HTTPS の URL のみで、1 回の出力につき 1 件まで |
+| `{"type":"page","page":2}` | `page` | 現在のセットのページ番号（1 から）へ移る。`"next"`・`"prev"` は次・前のページへ移り、端で一周する |
+| `{"type":"set","set":"仕事","page":1}` | `page` | 名前でセットを選び、指定のページ番号（1 から）へ移る |
+| `{"type":"sound","file":"ding.wav"}` | `sound` | MOD のフォルダーの直下にある 2 MB までの `.wav` を、押下音と同じ方式・音量で鳴らす。リンクやサブフォルダーは不可 |
+
+- 配列の先頭から、宣言と書式が合う動作を最大 3 件扱います。存在しないセット・ページや読めない音は飛ばします。宣言していない動作はログに残します。自動実行（`interval`）、試験（`test`）、`error` の出力からは動作を起こしません。
 
 **天気**
 
@@ -360,6 +383,7 @@ mod.json に `"iconTint": true` を書くと、そのアイコンを同梱のア
 
 - MOD は、この PC で、利用者と同じ権限のふつうのプログラムとして動きます。DisplayDeck は MOD を囲いません（ファイル・通信・ほかのプログラムについて、利用者ができることは MOD もできます）。だから、利用者が「この MOD を確かめて使う」を押したものだけを動かします。
 - **確かめる画面に出すもの**: 名前と版、フォルダー（フルパス）、実行するファイル（フルパス）、通信先（`hosts`。無ければ「-」）と、「MOD はこの PC でプログラムとして動きます。信頼できる配布元のものだけを使ってください。」。既定のボタンは「いいえ」です。
+- **連携動作（2.0 から）**: 確かめる画面には mod.json の `actions` に宣言した動作も表示します。DisplayDeck が動かすのは、承認済みのタイル MOD が押した回・長押しした回に返した、宣言済みの動作だけです。宣言の追加などで mod.json を変えると確かめ直しが必要です。
 - **確かめた印**: MOD のフォルダーの中のすべてのファイル（README・画像・サブフォルダーの中も）を、名前の順に、相対パス・大きさ・中身ごと SHA-256 でハッシュしたものです。`<id> <ハッシュ>` の 1 行を `<設定のフォルダー>\data\mod-approved.txt` に足します。
 - 確かめる画面を出す前にハッシュを取り、それを許可します（画面を出している間に中身が変わっても、見た中身だけを許可します）。
 - **確かめ直しになるとき**: 中のファイルを 1 つでも書き換える・足す・消す・名前を変える、id を変える。もう一度押すまで動きません（前に確かめた中身に戻せば、また動きます）。設定の欄の値を変えても、確かめ直しは要りません。
@@ -498,6 +522,7 @@ Out-Json @{
 - 1.5.0: アイコンの色の付け替えが入りましたが、MOD のアイコンは対象外です（4 節）。
 - 1.7 は出さず、1.7 として作っていたものは 1.8 にまとめました（2026-12-01）。前に「1.7 から」と書いていた項目は、どれも 1.8 からです。
 - 1.8.0（2026-12-02 公開）: mod.json に `iconTint`（4 節）と `intervalSeconds`（3・5 節）と分類の `tags`（3 節）、設定の欄に `choices`（3 節）、`hold`・`cursor`・`input`（3・5 節）、環境変数 `DISPLAYDECK_TRIGGER`・`DISPLAYDECK_INPUT_<KEY>`・`DISPLAYDECK_CURSOR_*`（6 節）、タイルの出力に `icon`・`state`・`progress`・`color`・`colors`・`detail`・`say`・`sayImage`（7 節）が入ります。`input` は 2 つの窓（押したとき・長押し）も書けます。MOD 集からまとめて取り込む画面も入ります（2 節）。古い版の DisplayDeck は、これらの項目を読み飛ばします（アイコンは元の色のまま、タイルは押したときだけ動き、設定は自由に打つ欄、`DISPLAYDECK_TRIGGER` は空、結果は文字だけ。長押し・入力の窓・カーソルの情報は無い）。
+- 2.0（Rust 版）: タイルの出力に `tileImage` と `actions`、mod.json に連携動作の宣言 `actions` を追加（3・7・8 節）。旧版はこれらの項目を読み飛ばすため、旧版でも出力エラーを避けるには `text` または `sub` を添えてください。
 
 ---
 
@@ -579,9 +604,10 @@ my-collection\     <- or my-collection.zip
 | `version` | text | | empty | Version shown next to the name. Cut at 20 characters |
 | `tags` | array of text | | none | Categories (see "`tags` (categories)" below). The windows for choosing MODs can filter by them. Any number may be given (since 1.8) |
 | `command` | text | yes | — | Name of the file to run. Only a file directly inside the MOD folder (no `\`, `/` or `:`; not `.` or `..`). Extension `.ps1` or `.exe` (`.bat` and `.cmd` are not allowed) |
-| `icon` | text | | DisplayDeck's MOD icon | Tile icon. A `.png`, `.jpg` or `.webp` (`.webp` since 1.8) directly inside the folder, up to 2 MB (section 4). Otherwise the default icon |
-| `iconTint` | boolean | | `false` | Only when `true`, the icon is recolored to the theme (`.png` icons only. Section 4. Since 1.8) |
+| `icon` | text | | DisplayDeck's MOD icon | Tile icon. A `.png`, `.jpg` or `.webp` (`.webp` since 1.8) directly inside the folder, up to 2 MB, or `mdi:<name>` (since Rust 2.0, section 4). Otherwise the default icon |
+| `iconTint` | boolean | | `false` | When `true`, the MOD's own `.png` icons are recolored to the theme (section 4, since 1.8) |
 | `hosts` | array of text | | none | Hosts it talks to. Shown on the approval screen and in the settings. Each is cut at 100 characters; up to 10 (more are shown as "…"). Display only: DisplayDeck does not check or block network access |
+| `actions` | array of text | | none | Tiles only (since 2.0). Declares actions the MOD can request from DisplayDeck. Example: `"actions": ["openUrl", "page", "sound"]`. `openUrl` opens the browser, `page` navigates pages and sets, and `sound` plays audio. Unknown names are ignored and duplicates are combined (sections 7 and 8) |
 | `settings` | array | | none | Setting fields (table below) |
 | `intervalMinutes` | integer | | `30` | Weather only. Interval in minutes, kept within 15–360. Written as `30.0` or `"30"`, it is ignored and 30 is used |
 | `intervalSeconds` | integer | | none | Tile only. When set, the MOD also runs on its own every this many seconds while the tile is visible (section 5). Kept within 30–3600 (0 and negative numbers also become 30, so leave it out if the MOD should not run on its own). Written as `30.0` or `"30"`, it is ignored and the MOD does not run on its own (since 1.8) |
@@ -671,17 +697,18 @@ Lets the user enter values, such as numbers, on the touch screen before the MOD 
 #### Current rules
 
 - Only tile MODs use it (a weather MOD's `icon` is not used).
-- In `icon`, write the name of a file directly inside the MOD folder: `.png`, `.jpg` or `.webp` (`.jpeg` is not accepted; `.webp` since 1.8, and not shown on PCs without Windows' WebP component), up to 2 MB, not a link. If missing or not valid, DisplayDeck's MOD icon is shown.
+- To use an image file, set `icon` to the name of a regular `.png`, `.jpg` or `.webp` file directly inside the MOD folder, up to 2 MB. Use the `.jpg` extension for JPEG images. The `.webp` format requires version 1.8 or later and the Windows WebP component. If the icon is missing or invalid, DisplayDeck shows its default MOD icon.
+- Starting with the Rust edition 2.0, `mdi:<name>` selects a built-in MDI symbol, for example `mdi:weather-cloudy`. It uses the same rounded plate and white symbol as selected tile icons and follows the theme and per-tile icon colors even when `iconTint` is omitted. An unknown symbol shows the default icon. Older versions look up `mdi:…` as an image filename, fail to find it, and show the default icon.
 - It is drawn as a square (a non-square image is stretched to a square). A 384×384 PNG with a transparent background, like the bundled icons, is recommended.
 - The size depends on the tile size and the "Icon size" setting. The name is usually below the icon (the settings can also overlay it or hide it).
 - After the first press, the result is shown where the icon was (section 7). From 1.8, the output's `icon` can show a different icon next to the result (section 7).
 - Users can replace the icon per tile. MOD tiles cannot use "Fill the tile" under "Icon display".
-- An icon follows the theme ("Icon color" in "Background and theme…" and the per-tile "Icon color") only when mod.json says `"iconTint": true` and the icon is a `.png` (since 1.8; current versions keep the icon's own colors; see "Making an icon that follows the theme color" below). Otherwise, and for `.jpg` icons, the icon keeps its own colors.
+- To make a MOD's own image file follow the theme ("Icon color" in "Background and theme…" and the per-tile "Icon color"), use a `.png` and set `"iconTint": true` in mod.json (since 1.8, see "Making an icon that follows the theme color" below). Other image files and PNGs without this setting keep their original colors.
   - The default icon shown for a MOD without `icon` is one of DisplayDeck's bundled icons, so that one is always recolored.
 
 #### Making an icon that follows the theme color
 
-Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the same way as the bundled icons (since DisplayDeck 1.8. Current versions skip this field, so it is safe to add it now). Only a `.png` icon of a MOD that the user has approved ("Verify and use this MOD") is recolored. The rules below are the recoloring rules in the code. The bundled Dice MOD uses `iconTint` since its version 1.1.0, as a sample.
+Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the MOD's PNG icons the same way as its bundled icons. This is available since DisplayDeck 1.8. Earlier versions skip this field. Recoloring applies to PNG icons from MODs that the user has approved ("Verify and use this MOD"). The rules below describe how DisplayDeck recolors these images. The bundled Dice MOD uses `iconTint` since its version 1.1.0, as a sample.
 
 **How recoloring works**
 
@@ -783,36 +810,57 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the sa
 - Use UTF-8 (a BOM is fine). If the output is not valid UTF-8, it is read in Windows' OEM code page (Shift_JIS on Japanese Windows).
 - Only the first 4,000 characters are read (reading stops at about 16 KB). If it is longer, the JSON is cut off and cannot be read.
 - After trimming, everything from the first `{` to the last `}` is parsed as JSON. Do not write anything other than the JSON.
-- Write field names in lowercase, exactly as in the tables.
+- Write field names exactly as in the tables, including capitalization.
 
 **Tile**
 
 | Field | Type | Optional | Meaning |
 |---|---|---|---|
-| `text` | text | at least one of `text` and `sub` is needed | The result, shown large on the tile. Cut at 24 characters. The shorter, the larger (three steps: up to 4 characters, up to 8, longer). A `\n` starts a new line there (a long result also wraps without one) |
+| `text` | text | at least one of `text` and `sub` (see exceptions below) | The result, shown large on the tile. Cut at 24 characters. The shorter, the larger (three steps: up to 4 characters, up to 8, longer). A `\n` starts a new line there (a long result also wraps without one) |
 | `sub` | text | 〃 | A note shown small below. Cut at 80 characters. Not shown if it equals the tile's name |
 | `error` | text or null | yes | A short message when something went wrong. If it is a non-empty string, it is shown and the other fields are ignored. Cut at 120 characters |
-| `icon` | text | yes | An icon shown next to the result (since 1.8). The name of a `.png`, `.jpg` or `.webp` file directly inside the MOD folder, up to 2 MB, not a link. If it does not fit these rules, no icon is shown (it is not treated as a failure). If mod.json has `"iconTint": true` and the file is a `.png`, it is recolored to the theme (section 4) |
+| `icon` | text | yes | An icon shown next to the result (since 1.8). Use the name of a regular `.png`, `.jpg` or `.webp` file directly inside the MOD folder, up to 2 MB, or `mdi:<name>` (since Rust 2.0). An invalid or missing icon is omitted and the result still succeeds. MDI symbols and PNGs with `"iconTint": true` in mod.json are recolored to the theme (section 4) |
+| `tileImage` | text | yes | An image for a tile spanning multiple cells (since 2.0). Use a filename directly inside the MOD folder, or a name like `data/graph.png` for a file directly inside `DISPLAYDECK_MOD_DATA`. See “Tile images” below |
+| `actions` | array of objects | yes | Actions to request from DisplayDeck in a run triggered by a press or long press (since 2.0). See “Integration actions” below |
 | `state` | text | yes | The result's state (since 1.8). One of `ok` (normal border), `warn` (yellow border, the same color as a failure) and `alert` (red border), in lowercase. Any other value, or none, is the same as `ok` |
 | `progress` | number | yes | Progress (since 1.8). A number from 0 to 100 (decimals allowed). Values outside are moved to the nearest end. Text such as `"50"` is not read. Shown as a thin bar inside the bottom edge of the tile, in the color of `state` (`ok` or none = accent color, `warn` = yellow, `alert` = red) |
 | `color` | text | yes | The tile's background color while the result is shown (since 1.8). `#RRGGBB`. The text becomes white or black, whichever is easier to read. Not used if it does not fit the format |
 | `colors` | array of text | yes | 2 to 5 `#RRGGBB` values (since 1.8). The tile's background is split into vertical bands of equal width (for a palette preview, for example). Takes priority over `color`. Values that do not fit are skipped; not used if fewer than 2 remain |
 | `detail` | text | yes | Long text that does not fit on the tile (an explanation, a meaning, and so on; since 1.8). Up to 400 characters (the rest is cut). Lines can be split with `\n`. On runs from a press or long press, it is shown in a small window on the main screen (below) |
-| `detailImage` | text | yes | A picture shown in the detail window (since 1.8). The name of a `.png`, `.jpg` or `.webp` file directly inside the MOD folder, up to 2 MB, not a link (the same rules as `icon`). Not shown if it cannot be read (not treated as a failure). Opens the window by itself even without `detail` |
+| `detailImage` | text | yes | A picture shown in the detail window (since 1.8). The name of a `.png`, `.jpg` or `.webp` file directly inside the MOD folder, up to 2 MB, not a link. Not shown if it cannot be read (not treated as a failure). Opens the window by itself even without `detail` |
 | `say` | text | yes | Words for the pet to say (a fortune, a one-liner, a "done" message, the meaning of a card, and so on; since 1.8). No length limit (the speech bubble grows to fit). Lines can be split with `\n`. On runs from a press or long press, the pet says it in a speech bubble (below) |
-| `sayImage` | text | yes | A picture shown to the left of the text in the speech bubble (since 1.8; a tarot card, for example). The name of a `.png`, `.jpg` or `.webp` file directly inside the MOD folder, up to 2 MB, not a link (the same rules as `icon`). Not shown if it cannot be read (not treated as a failure). Used only when there is `say` |
+| `sayImage` | text | yes | A picture shown to the left of the text in the speech bubble (since 1.8; a tarot card, for example). The name of a `.png`, `.jpg` or `.webp` file directly inside the MOD folder, up to 2 MB, not a link. Not shown if it cannot be read (not treated as a failure). Used only when there is `say` |
 
 - Write `text` and `sub` as strings (the number `57` is not read; write `"57"`).
 - Layout: the name small at the top, `text` in the middle, `sub` at the bottom. While running, the previous result is shown faded ("Running..." if there is no result yet). On low tiles only `text` is shown. When used as the long-press action, `text` and `sub` are shown side by side in the notice at the bottom of the screen.
 - DisplayDeck only keeps the result in memory and does not save it. After DisplayDeck restarts or the settings change, the tile goes back to showing the icon and name (`icon` and `state` are cleared too).
 - From 1.8, when `state` changes from none or `ok` to `warn` or `alert`, or from `warn` to `alert`, and the user has placed a pet with "MOD notifications" turned on, the pet shows "<tile name>: <`text`>" in a speech bubble and keeps it in its notification history (the MOD's `name` if the tile has no name, and `sub` if there is no `text`; nothing is shown while the same `state` continues or when it goes back to `ok`).
 - If there is an `icon`, it is drawn as a square to the left of the result text (also on low tiles). Its size is the smaller of one third of the result area's width and its height, multiplied by the "Icon size" setting.
-- Put the images for `icon` in the MOD folder in advance, and return the name of one of them. If the MOD writes an image into its own folder when it runs, the MOD needs approval again and stops running (section 8). Images in `DISPLAYDECK_MOD_DATA` cannot be used.
+- To use an image file for `icon`, put it in the MOD folder in advance and return its name. If the MOD writes an image into its own folder when it runs, the MOD needs approval again and stops running (section 8). Images in `DISPLAYDECK_MOD_DATA` cannot be used.
+- Starting with the Rust edition 2.0, a result such as `{"text":"Cloudy","icon":"mdi:weather-cloudy"}` displays a built-in symbol. An unknown symbol leaves the result text on its own. Older versions look up `mdi:…` as an image filename, fail to find it, and display the result text on its own.
 - When `error` is written, or when neither `text` nor `sub` is present, `icon`, `state`, `progress`, `color` and `colors` are not used either. These are also cleared after DisplayDeck restarts or the settings change. The `state` border and the `progress` bar are drawn over the `color`/`colors` background.
 - The `detail` window (since 1.8): when the output of a run from a press or long press has `detail`, a small window sized to the text opens near the mouse pointer on the main screen (a real window, separate from the touch screen; if the pointer is on the touch screen, it opens on the primary screen). It hides nothing on the touch screen and does not take the focus from the window you are working in. It shows the `detailImage` picture (if any; to the left of the text, small, keeping its aspect ratio), the tile name, the result `text` (omitted if `detail` already starts with it) and the `detail` text. Clicking the window, touching the touch screen, or 1 minute passing closes it. A new `detail` replaces its contents. It is not shown for runs on their own, "Try it now", or with `error`. The window disappears when closed, so also put important results in the tile's `text` and `sub`.
 - `say` (since 1.8): when the output of a run from a press or long press has `say`, and the user has placed a pet with "MOD notifications" turned on, the pet says the `say` text as is in a speech bubble and keeps it in its notification history (the tile name is not added; the bubble grows to fit the text and the `sayImage` picture, up to the whole touch screen, and only if it still does not fit is the text made smaller and cut with "…"; it stays for the user's "Speech bubble duration", and touching the bubble closes it without pressing the button under it; it is hidden when "Hide notification text" is on or while streaming if the user chose to hide notifications then). When the pet cannot say it (no pet placed, or "MOD notifications" or "Show speech bubbles" off), the `say` text is shown in the `detail` window instead (added as the line before `detail` if there is one; `sayImage` becomes the window's picture if there is no `detailImage`). If you also return `detail`, the `detail` window opens as well as the pet speaking. For short results the pet should say instead of a small window (such as today's fortune), return only `say`. For a one-liner, around 40 characters is easy to read. You can also write an explanation such as the meaning of a card, but the bigger the bubble, the more buttons on the touch screen it covers, so consider putting long explanations in the `detail` window instead. Nothing is said for runs on their own, "Try it now", or with `error`.
 - When notifications overlap: the pet's notifications wait in line and are shown one at a time in the order they came, each for the user's "Speech bubble duration" (if 10 come at once, all 10 are shown in turn; touching the bubble moves to the next one; every notification stays in the history). When the bubble time is set to "no limit", the last one stays until touched, and if others are waiting, the current one is shown for a set time (chosen by the user; 10 seconds by default) before moving on. Because `say` is the result of a press, it does not wait in line: it interrupts the notification being shown and is said at once (the same goes for DisplayDeck's own notifications about the result of a press). The interrupted notification is not lost; it goes back to the front of the line and is shown again after the `say`. A new `say` replaces an earlier `say` at once (for example when dice are rolled in a row). A result from a press is never said later after a delay. The user can change this so that `say` goes to the `detail` window instead of interrupting (only within the set time after another notification started showing, or always).
 - Sample: from Dice MOD 1.2.0, rolling 1D6 returns the image of the face that came up (`dice-1.png` to `dice-6.png`) as `icon`.
+
+**Tile images (since 2.0)**
+
+- Use a `.png`, `.jpg` or `.webp` file up to 4 MB. Links, `..` and path separators inside filenames are disallowed. The only permitted prefix is `data/`. Unreadable or invalid images are skipped and the rest of the result is handled as usual.
+- On a tile at least two cells wide or tall, the image fills as much of the tile as its aspect ratio allows. The theme color fills any margins, and a small strip at the bottom displays `text` if supplied. A one-cell tile displays its usual icon and text.
+- The file's modification time and size are checked on every output. If either changes, the image is reloaded even if the name stays the same. For a graph drawn on each run, write it to `DISPLAYDECK_MOD_DATA` and return a value like `data/graph.png`.
+- In 2.0, you can omit both `text` and `sub` when returning `say`, `tileImage` or `actions`. Include `text` to display a result on a 1×1 tile. To avoid an output error in earlier versions, include `text` or `sub` when returning `tileImage` or `actions`.
+
+**Integration actions (since 2.0)**
+
+| Example output | Declaration in mod.json | Action |
+|---|---|---|
+| `{"type":"openUrl","url":"https://example.org/"}` | `openUrl` | Opens the default browser. HTTP and HTTPS URLs only. At most one per output |
+| `{"type":"page","page":2}` | `page` | Goes to a page in the current set, numbered from 1. Use `"next"` or `"prev"` to step between pages and wrap at the ends |
+| `{"type":"set","set":"Work","page":1}` | `page` | Switches to the named set and the specified page, numbered from 1 |
+| `{"type":"sound","file":"ding.wav"}` | `sound` | Plays a `.wav` file up to 2 MB directly inside the MOD folder, using the tap sound playback and volume. Links and subfolders are disallowed |
+
+- DisplayDeck considers the array in order and handles up to three actions with matching declarations and valid syntax. Missing sets or pages and unreadable sounds are skipped. Undeclared actions are logged. No actions are performed for scheduled (`interval`) or test (`test`) runs, or from output containing an `error`.
 
 **Weather**
 
@@ -853,6 +901,7 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the icon the sa
 
 - A MOD runs on this PC as an ordinary program with the same rights as the user. DisplayDeck does not sandbox MODs (whatever the user can do with files, the network and other programs, a MOD can do too). That is why only MODs the user approved with "Verify and use this MOD" are run.
 - **The approval screen shows**: name and version, the folder (full path), the file that will run (full path), the hosts (`hosts`, or "-" if none), and "A MOD runs as a program on this PC. Only use MODs from sources you trust." The default button is "No".
+- **Integration actions (since 2.0)**: The approval screen also lists actions declared in mod.json under `actions`. DisplayDeck only performs declared actions returned by an approved tile MOD after a press or long press. Changes to mod.json, including new action declarations, require approval again.
 - **The approval mark**: a SHA-256 hash over every file in the MOD folder (README, images and subfolders included), in name order, covering each relative path, size and content. One line, `<id> <hash>`, is added to `<settings folder>\data\mod-approved.txt`.
 - The hash is taken before the approval screen is shown, and that hash is what gets approved (if the contents change while the screen is open, only what was shown is approved).
 - **When approval is needed again**: changing, adding, removing or renaming any file in the folder, or changing the id. The MOD will not run until it is approved again (going back to contents that were approved before makes it run again). Changing values in the setting fields does not need re-approval.
@@ -991,3 +1040,4 @@ Out-Json @{
 - 1.5.0: icon recoloring was added, but MOD icons are not included (section 4).
 - There is no 1.7; what was being built as 1.7 comes together in 1.8 (December 1, 2026). Items that earlier said "since 1.7" are all since 1.8.
 - 1.8.0 (released December 2, 2026): `iconTint` (section 4), `intervalSeconds` (sections 3 and 5) and the categories `tags` (section 3) are added to mod.json, `choices` to setting fields (section 3), `hold`, `cursor` and `input` (sections 3 and 5), the environment variables `DISPLAYDECK_TRIGGER`, `DISPLAYDECK_INPUT_<KEY>` and `DISPLAYDECK_CURSOR_*` (section 6), and `icon`, `state`, `progress`, `color`, `colors`, `detail`, `say` and `sayImage` to the tile output (section 7). `input` can also describe two windows (press and long press). A window for importing MODs from a MOD collection is added too (section 2). Older versions of DisplayDeck skip these (the icon keeps its own colors, the tile runs only when pressed, settings are free text fields, `DISPLAYDECK_TRIGGER` is empty, and the result is text only; there is no long press, input window or cursor information).
+- 2.0 (Rust edition): Adds `tileImage` and `actions` to tile output and the `actions` declaration to mod.json (sections 3, 7 and 8). Earlier versions skip these fields. Include `text` or `sub` to avoid an output error in earlier versions.

@@ -24,6 +24,9 @@ The app itself is distributed on the download pages below (it is not open source
   headless mode. See [displaydeck-usage/Antigravity/README.md](displaydeck-usage/Antigravity/README.md).
   Antigravity CLI を開いていないときも、DisplayDeck の Antigravity のカードを新しい値にする任意の部品（MIT ライセンス・自己責任）。
   決めた分（5 分以上）ごとに、この PC の `agy` をヘッドレスモードで 1 回動かします。
+- `voices/lumina/` — Lumina's reference voice, for reading notices aloud in her own voice with a voice engine that copies a voice
+  (optional; DisplayDeck reads with Windows voices without it). See [voices/lumina/README.md](voices/lumina/README.md).
+  同梱のペット「ルミナ」の参照音声。声をまねるエンジンで、ルミナの声で知らせを読みます（任意。無くても Windows の声で読めます）。
 - `lang/` — the screen-text template (`en.json`) and how to add your own language. See [lang/README.md](lang/README.md).
   画面の文字のひな形と、言語の増やし方（MIT ライセンス）。
 - `MOD-SPEC.md` — how to make a DisplayDeck MOD (an add-on tile or weather source): mod.json, environment variables, output, icons. A working sample is the [Dice MOD](https://github.com/willailora/DiceDisplayDeckMOD).
