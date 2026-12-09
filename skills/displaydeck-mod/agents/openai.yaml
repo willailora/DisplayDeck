@@ -1,0 +1,4 @@
+interface:
+  display_name: "DisplayDeck MOD"
+  short_description: "Write DisplayDeck MODs - the programs behind touch-screen buttons"
+  default_prompt: "Use $displaydeck-mod to make a DisplayDeck button that shows how much space is left on drive C."
