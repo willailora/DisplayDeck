@@ -139,11 +139,15 @@ you change: delete `Look`, `Grid`, `Parts` or whole sets you leave as they are (
 - **Sets**: keep `Replace` and `Base` as exported. `Replace` names the set to replace; change `Name` to rename it.
   The pages you send replace the set's pages.
   - Keep `Ref` on every tile you keep. A tile with `Ref` starts from the user's tile: the keys you send replace those
-    keys, keys you leave out stay, and `null` clears a key. So `{"Ref": "t7", "Col": 0, "Row": 2}` just moves tile t7.
-    A tile without `Ref` is new. A tile you leave out is removed. Each `Ref` once.
+    keys, keys you leave out stay, and `null` clears a key. Objects (`Http`, `Live`, `Hold`, `Flick`, `Mod`...) are
+    merged one level the same way. So `{"Ref": "t7", "Col": 0, "Row": 2}` just moves tile t7.
+    A tile without `Ref` is new. A tile you leave out is removed. Each `Ref` once. A folder tile sent without `Folder`
+    keeps its folder with the tiles in it (do not use their `Ref` elsewhere).
   - `Col` and `Row` set to `-1` place the tile in the next free cell.
-  - `"<hidden N>"` are values the user chose not to share (text to type, URLs, arguments). Keep them as they are; they
-    may move with their tile. DisplayDeck puts the real values back.
+  - `"<hidden N>"` are values the user chose not to share (text to type, URLs, arguments, MOD settings). Keep them as
+    they are; they may move with their tile. DisplayDeck puts the real values back. `--ai check` then shows such URLs
+    and commands as `<hidden>` too.
+  - Changing the order of pages changes where `page:<number>` buttons and time switches go; `--ai check` warns.
   - `Presses` is read only (how often the tile was pressed).
 - **Look**: only the keys in `lookValues` of `--ai info` (accent and base colors, background, icon and label size,
   label place, tile gap, tap effect...). `Background` is an image path, one of `backgrounds` in `--ai info`, or `null`.
