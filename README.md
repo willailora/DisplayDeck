@@ -27,6 +27,9 @@ The app itself is distributed on the download pages below (it is not open source
 - `voices/lumina/` — Lumina's reference voice, for reading notices aloud in her own voice with a voice engine that copies a voice
   (optional; DisplayDeck reads with Windows voices without it). See [voices/lumina/README.md](voices/lumina/README.md).
   同梱のペット「ルミナ」の参照音声。声をまねるエンジンで、ルミナの声で知らせを読みます（任意。無くても Windows の声で読めます）。
+- `skills/displaydeck-pet-extra/` — a Codex skill (MIT) that draws extended motions (sleep, talk, petted, umbrella, AI work and more)
+  for your own pet, matched to its current spritesheet (DisplayDeck 2.0.1 or later). See [skills/displaydeck-pet-extra/README.md](skills/displaydeck-pet-extra/README.md).
+  自分のペットに「拡張の動き」（眠る・喋る・撫でられる・傘・AI の作業など）を描き足す Codex のスキル（MIT ライセンス。DisplayDeck 2.0.1 以降）。
 - `lang/` — the screen-text template (`en.json`) and how to add your own language. See [lang/README.md](lang/README.md).
   画面の文字のひな形と、言語の増やし方（MIT ライセンス）。
 - `MOD-SPEC.md` — how to make a DisplayDeck MOD (an add-on tile or weather source): mod.json, environment variables, output, icons. A working sample is the [Dice MOD](https://github.com/willailora/DiceDisplayDeckMOD).

@@ -1,0 +1,4 @@
+interface:
+  display_name: "DisplayDeck Pet Extra"
+  short_description: "Extra motions for a DisplayDeck pet"
+  default_prompt: "Use $displaydeck-pet-extra to add DisplayDeck extended motions (extra.png and extra.json) to my pet."
