@@ -1,8 +1,8 @@
 {
-  "version": "2.0.0",
+  "version": "2.0.1",
   "url": "https://willlive.itch.io/displaydeck",
   "url_ja": "https://ailorawill.booth.pm/items/9117668",
   "url_en": "https://willlive.itch.io/displaydeck",
-  "notes_ja": "「おうち」アップデートです。Home Assistant につながり、ボタン 1 つで部屋の明かりをつけられます。同梱のペットにルミナが加わり、知らせを声で読み上げます（Windows の声なら何も入れずに使えます）。ダイヤル・アプリ別の音量・手書きの付箋なども足し、1 つの exe に作り直して軽くなりました（.NET は要りません）。",
-  "notes_en": "The Home update: connect Home Assistant and turn on the lights with one tap. Lumina joins the pets and reads your notices aloud (Windows voices work with nothing to install). Also a dial, per-app volume, handwritten notes and more, rebuilt as a single, lighter exe with no .NET needed."
+  "notes_ja": "不具合の修正と小さな追加です。ペットが拡張の動き（撫でられる・喋る・傘・AI の作業中に考える・読む・書くなど）を使えるようになり、ルミナに入れました。自分のペットの動きは Codex のスキルで作れます。Claude のデスクトップアプリで頼んだとき作業を始めた知らせが出なかった不具合などを直しました。",
+  "notes_en": "Fixes and small additions. Pets can use extended motions (being patted, talking, an umbrella, and thinking, reading or writing while an AI works), and Lumina has them. Make them for your own pet with a Codex skill. Also fixes the missing \"started\" notice when asking from the Claude desktop app."
 }
