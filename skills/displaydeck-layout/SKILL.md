@@ -1,14 +1,16 @@
 ---
 name: displaydeck-layout
-description: Design DisplayDeck button sets for the apps the user uses (for example "make a DisplayDeck set for Blender" or "I mostly use Figma, Slack and VS Code - make sets for them"). Reads the current DisplayDeck layout, writes a set, checks it, renders preview images, and sends it to the DisplayDeck touch screen, where the user approves it. Use when the user asks for DisplayDeck buttons, sets, pages or shortcuts for an app.
+description: Design and reorganize DisplayDeck button sets for the apps the user uses (for example "make a DisplayDeck set for Blender", "I mostly use Figma, Slack and VS Code - make sets for them", "tidy up my DisplayDeck Excel set" or "make my DisplayDeck darker and bigger"). Reads the current DisplayDeck layout, writes new sets or edits existing ones, the look, the parts and the grid, checks the proposal, renders preview images, and sends it to the DisplayDeck touch screen, where the user approves it. Use when the user asks for DisplayDeck buttons, sets, pages, shortcuts, layout or look.
 ---
 
 # DisplayDeck layout
 
 DisplayDeck (Windows) turns a touch monitor into a panel of buttons and PC information. A **button set** is a group of
 pages of buttons (tiles), usually for one app; DisplayDeck can switch to a set automatically when that app is in front.
-This skill designs new sets with the user. DisplayDeck itself has no AI: you design, and DisplayDeck checks, draws and
-applies your proposal through its `--ai` commands. The user approves every proposal on the DisplayDeck touch screen.
+**Parts** (clock, PC meters, volume, music, dial...) sit in the same grid on every page; tiles fill the other cells.
+This skill designs new sets and reorganizes existing sets, the look, the parts and the grid with the user.
+DisplayDeck itself has no AI: you design, and DisplayDeck checks, draws and applies your proposal through its `--ai`
+commands. The user approves every proposal on the DisplayDeck touch screen.
 
 ## Find DisplayDeck
 
@@ -30,32 +32,35 @@ in the working folder needs no escalation.
 
 | Command | What it does |
 |---|---|
-| `DisplayDeck.exe --ai info` | Grid, parts, existing sets and pages, available Presets, step types, key names, rules, limits |
+| `DisplayDeck.exe --ai info` | Grid, parts, look, existing sets and pages, available Presets, step types, key names, look values, bundled backgrounds, rules, limits |
 | `DisplayDeck.exe --ai icons <word>` | Search Material Design icon names, for example `--ai icons camera` |
-| `DisplayDeck.exe --ai check <proposal.json>` | Check a proposal. Exit code 0 and `"ok": true` when it can be applied |
-| `DisplayDeck.exe --ai preview <proposal.json> <folder>` | Draw every page of the proposal as PNG files in the folder (as it will look on the user's screen) |
+| `DisplayDeck.exe --ai export <file.json> [set name...]` | Write the current sets (all, or the named ones), look, parts and grid to a file you can edit and send back |
+| `DisplayDeck.exe --ai check <proposal.json>` | Check a proposal. Exit code 0 and `"ok": true` when it can be applied. Also lists what changes |
+| `DisplayDeck.exe --ai preview <proposal.json> <folder>` | Draw the pages of the proposal as PNG files in the folder (as they will look on the user's screen) |
 | `DisplayDeck.exe --ai apply <proposal.json>` | Show the proposal on the touch screen and wait (up to 15 minutes) until the user presses Add or Cancel |
 | `DisplayDeck.exe --ai status <id>` | The result of an earlier request |
-| `DisplayDeck.exe --ai undo` | Remove the sets added by the last applied proposal (only if the user has not changed them since) |
+| `DisplayDeck.exe --ai undo` | Undo the last applied proposal (only if the user has not changed those sets, the look, the parts or the grid since) |
 
 ## Steps
 
-1. Ask which apps the user uses most and what they do in each. If they only name apps, propose the common tasks and ask
-   what to add or drop. Ask which language the button labels should use if it is not clear (`language` in `--ai info`
-   is the language DisplayDeck shows).
-2. Run `--ai info`. If a set for the app already exists, say so and ask whether to make another one.
-3. Write one proposal file per request in the current working folder (UTF-8 JSON, format below). One file may hold
-   several sets (`{"Format": 2, "Sets": [...]}`).
-4. Run `--ai check`. Fix every `error` and read every `warning` until `"ok": true`.
+1. Ask what the user wants: new sets for apps they use, a tidier existing set, or a different look or grid. For new
+   sets, ask which apps they use most and what they do in each; if they only name apps, propose the common tasks and
+   ask what to add or drop. Ask which language the labels should use if it is not clear (`language` in `--ai info`).
+2. Run `--ai info`. If a set for the app already exists, say so and ask whether to tidy it up or make another one.
+3. Write the proposal file in the current working folder (UTF-8 JSON):
+   - New sets: write them from scratch (format below).
+   - Changes to existing sets, the look, the parts or the grid: run `--ai export <file> "<set name>"` (only the sets
+     you need; a full export can be large), edit the file and keep only what you change (see "Changing what exists").
+4. Run `--ai check`. Fix every `error` and read every `warning` until `"ok": true`. Read `replaced`, `look`, `grid`,
+   `parts` and `other_pages`: they say what will change, including tiles on other pages that move or would no longer
+   be shown.
 5. Run `--ai preview` and look at the images. Fix labels that are cut off, crowded pages and unclear icons.
-6. Show the user the preview images and `contents` from the check (what the buttons run: apps, URLs, commands, keys).
+6. Show the user the preview images and what changes: removed buttons, `contents` (what the buttons run: apps, URLs,
+   commands, keys) and pages of other sets that change.
 7. Run `--ai apply`. DisplayDeck shows the proposal full screen on the touch monitor. Tell the user to press
-   **入れる / Add** there to add it, or **やめる / Cancel**. The command prints `"state": "applied"`, `"cancelled"` or
+   **入れる / Add** there to apply it, or **やめる / Cancel**. The command prints `"state": "applied"`, `"cancelled"` or
    `"rejected"` (with the issues).
 8. If the user does not want it after all, run `--ai undo`.
-
-This version adds new sets only. It cannot change existing sets, the look, the parts or the grid yet: tell the user to
-do that in the DisplayDeck settings if they ask.
 
 ## Good sets
 
@@ -66,8 +71,11 @@ do that in the DisplayDeck settings if they ask.
 - Put the app's process name in `Apps` so DisplayDeck switches to the set when the app is in front. Find it while the
   app is running: `Get-Process | Where-Object MainWindowTitle | Select-Object ProcessName, MainWindowTitle`.
 - Write in `Note` that the set was made with AI and for which app version, so the user knows where it came from.
+- When tidying up: keep the user's buttons unless they agree to remove them, and keep their labels and icons unless
+  asked. `Presses` (only when the user turned on counting in DisplayDeck: Other → Ask an AI) shows how often each tile
+  was pressed: put often used tiles at the top left, and only suggest removing tiles that are never pressed.
 
-## Proposal format
+## Proposal format (new sets)
 
 One set:
 
@@ -122,3 +130,30 @@ Optional on every tile:
   order; `--ai check` reports tiles that do not fit.
 
 Only these keys are allowed: a misspelled key (for example `Lable`) is an error, not ignored.
+
+## Changing what exists
+
+Start from `--ai export`. The file has `Help`, `LayoutBase`, `Look`, `Grid`, `Parts` and `Sets`. Send back only what
+you change: delete `Look`, `Grid`, `Parts` or whole sets you leave as they are (sending them unchanged is harmless).
+
+- **Sets**: keep `Replace` and `Base` as exported. `Replace` names the set to replace; change `Name` to rename it.
+  The pages you send replace the set's pages.
+  - Keep `Ref` on every tile you keep. A tile with `Ref` starts from the user's tile: the keys you send replace those
+    keys, keys you leave out stay, and `null` clears a key. So `{"Ref": "t7", "Col": 0, "Row": 2}` just moves tile t7.
+    A tile without `Ref` is new. A tile you leave out is removed. Each `Ref` once.
+  - `Col` and `Row` set to `-1` place the tile in the next free cell.
+  - `"<hidden N>"` are values the user chose not to share (text to type, URLs, arguments). Keep them as they are; they
+    may move with their tile. DisplayDeck puts the real values back.
+  - `Presses` is read only (how often the tile was pressed).
+- **Look**: only the keys in `lookValues` of `--ai info` (accent and base colors, background, icon and label size,
+  label place, tile gap, tap effect...). `Background` is an image path, one of `backgrounds` in `--ai info`, or `null`.
+- **Grid**: `Columns` (1-13), `Rows` (1-12), `RowColumns` (a row's own number of columns, 0 = Columns; tiles and parts
+  that span rows need the same number of columns in those rows), `RowHeights` (one per row, 100 = normal). Keep
+  `LayoutBase` when you change the grid or the parts.
+- **Parts**: the whole list. Keep `Ref` on parts you keep and change `Col`, `Row`, `Width`, `Height`. A part without
+  `Ref` is new (`Kind` from `partKinds`, `Col`, `Row`, `Width`, `Height`). A part you leave out is removed. Parts
+  must fit the grid and must not overlap; only `dial` may appear more than once.
+- Changing the grid or the parts moves tiles on every page of every set. Check `other_pages` and tell the user which
+  pages change and which buttons would no longer be shown.
+- If the user changed DisplayDeck since the export, `--ai check` reports `Base` or `LayoutBase`: export again and redo
+  the changes.
