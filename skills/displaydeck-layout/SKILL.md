@@ -23,6 +23,11 @@ The commands do not touch any file of DisplayDeck: they ask the running DisplayD
 Run them from PowerShell and wait for them to finish (DisplayDeck.exe is a window app; with `Start-Process -Wait
 -RedirectStandardOutput <file>` you can read the output reliably).
 
+**Sandbox:** the commands talk to the DisplayDeck window on the user's desktop. A sandbox (for example Codex's) cannot
+reach it: the command then answers "running, but its window cannot be reached" (exit code 5). Run the DisplayDeck
+commands outside the sandbox - request escalated permission so the user can approve them. Writing the proposal files
+in the working folder needs no escalation.
+
 | Command | What it does |
 |---|---|
 | `DisplayDeck.exe --ai info` | Grid, parts, existing sets and pages, available Presets, step types, key names, rules, limits |

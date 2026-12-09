@@ -14,6 +14,8 @@ API キーも要りません（考えるのは、いつも使っている AI で
 
 - DisplayDeck with the `--ai` commands, running. / `--ai` の命令がある版の DisplayDeck（起動しておく）。
 - Codex or Claude Code on the same PC. / 同じ PC の Codex か Claude Code。
+- Codex: approve the DisplayDeck commands when Codex asks to run them outside its sandbox (the sandbox cannot reach the DisplayDeck window).
+  Codex: DisplayDeck の命令を囲い（サンドボックス）の外で動かしてよいか聞かれたら、許可してください（囲いの中からは DisplayDeck の窓に届きません）。
 
 ## Install / 入れ方
 
