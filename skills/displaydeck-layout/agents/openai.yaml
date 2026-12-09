@@ -1,0 +1,4 @@
+interface:
+  display_name: "DisplayDeck Layout"
+  short_description: "Design DisplayDeck button sets for your apps"
+  default_prompt: "Use $displaydeck-layout to make DisplayDeck button sets for the apps I use most."
