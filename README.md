@@ -40,8 +40,8 @@ The app itself is distributed on the download pages below (it is not open source
   ボタンの裏で動く MOD を AI に作ってもらうスキル（MIT ライセンス。DisplayDeck 2.2 以降）。タッチ画面で確かめて「入れて使う」を押したときだけ入ります。
 - `skills/displaydeck-pet-motion/` — a skill for Codex and Claude Code (MIT) that makes a motion pack for your pet. You compare the current
   motion and the new one on the touch screen before installing (DisplayDeck 2.2 or later).
-  See [skills/displaydeck-pet-motion/README.md](skills/displaydeck-pet-motion/README.md).
-  ペットの新しい動き（動きパック）を AI に作ってもらうスキル（MIT ライセンス。DisplayDeck 2.2 以降）。タッチ画面で今の動きと見比べてから入れます。
+  See [skills/displaydeck-pet-motion/README.md](skills/displaydeck-pet-motion/README.md). To draw the pictures with Ideogram 4.6 in your own ComfyUI, see `ideogram46-pet-motion` below.
+  ペットの新しい動き（動きパック）を AI に作ってもらうスキル（MIT ライセンス。DisplayDeck 2.2 以降）。タッチ画面で今の動きと見比べてから入れます。絵を手元の ComfyUI の Ideogram 4.6 で描くなら、下の `ideogram46-pet-motion` を使います。
 - `skills/ideogram46-pet-motion/` — a skill for Claude Code and Codex (MIT, use at your own risk) that makes pet motions (transparent GIF and a
   DisplayDeck motion pack) with Ideogram 4.6 in your own ComfyUI. A strong model (Sonnet 5.5 at xhigh or better) is recommended; the author takes
   no responsibility and every cost is yours. See [skills/ideogram46-pet-motion/README.md](skills/ideogram46-pet-motion/README.md).
