@@ -312,6 +312,8 @@ mod.json に `"iconTint": true` を書くと、その MOD の PNG を DisplayDec
 | `detailImage` | 文字 | 省ける | detail の窓に出す絵（1.8 から）。MOD のフォルダーの直下の `.png`・`.jpg`・`.webp` のファイル名。2MB まで、リンクは不可。読めないときは出さない（失敗にはしない）。`detail` が無くても、これだけで窓を開く |
 | `say` | 文字 | 省ける | ペットに話させる一言（運勢・ひとこと・できあがりの知らせ・札の意味など。1.8 から）。長さの決まりはない（吹き出しが文に合わせて大きくなる）。`\n` で行を分けられる。押した・長押しした回にあれば、ペットが吹き出しで話す（下） |
 | `sayImage` | 文字 | 省ける | 吹き出しの文の左に出す絵（1.8 から。タロットの札など）。MOD のフォルダーの直下の `.png`・`.jpg`・`.webp` のファイル名。2MB まで、リンクは不可。読めないときは出さない（失敗にはしない）。`say` があるときだけ使う |
+| `motion` | 文字 | 省ける | ペットの動きの id（2.2 から）。決まった 26 種類か利用者の動き。例 `"motion":"praise"` |
+| `reaction` | 文字 | 省ける | 利用者が設定した `Pet.Reactions` のリアクションの id（2.2 から）。例 `"reaction":"yay"`。両方あれば `reaction` を使う |
 
 - `text`・`sub` は文字で書きます（数の `57` は読みません。`"57"` と書きます）。
 - 出し方: 上に名前を小さく、真ん中に `text`、下に `sub`。動いている間は前の結果を薄く出します（まだ結果が無ければ「実行しています…」）。高さの低いタイルでは `text` だけです。長押しの動作にしたときは、画面の下の知らせに `text` と `sub` を並べて出します。
@@ -325,6 +327,13 @@ mod.json に `"iconTint": true` を書くと、その MOD の PNG を DisplayDec
 - `say`（1.8 から）: 押した・長押しした回の出力に `say` があり、使う人がペットを置いて「MOD の知らせ」をオンにしていれば、ペットが `say` の文をそのまま吹き出しで話し、知らせの履歴に残します（タイルの名前は付けません。吹き出しは文の量と `sayImage` の絵に合わせて大きくなり（タッチ画面いっぱいまで。それでも入らないときだけ字を縮め、最後を「…」にします）、使う人が決めた「吹き出しを出す時間」だけ出ます。吹き出しを押すと閉じます（下のボタンは動きません）。「知らせの文を伏せる」がオンのときや、配信中に伏せる設定のときは伏せます）。ペットが話せないとき（ペットを置いていない・「MOD の知らせ」か「吹き出しを出す」がオフ）は、`say` の文を `detail` の窓に出します（`detail` もあれば、その前の行に足します。`sayImage` は、`detailImage` が無ければ窓の絵にします）。`detail` も返したときは、ペットが話すのに加えて `detail` の窓も開きます。小窓ではなくペットに話させたい短い結果（今日の運勢など）は、`say` だけを返してください。ひとことなら全角 40 字ほどまでが読みやすい長さです。札の意味のような説明も書けますが、吹き出しが大きいほどタッチ画面のボタンを隠すので、長い説明は `detail` の窓に分けることも考えてください。自動で動いた回・「今すぐ試す」・`error` のときは話しません。
 - 知らせが重なったとき: ペットの知らせは順番待ちになり、来た順に 1 つずつ、使う人が決めた「吹き出しを出す時間」だけ出します（10 件が一度に来たら 10 件を順に。吹き出しを押すと次へ進みます。どの知らせも履歴に残ります）。吹き出しの時間を「無期限」にしているときは、最後の 1 つは押すまで出したままにし、後ろに待っている知らせがあれば、今の知らせを決まった時間（使う人が選ぶ。既定は 10 秒）出してから次へ進みます。`say` は押した結果なので、順番待ちに入らず、今出ている知らせに割り込んですぐ話します（DisplayDeck 自身の、押した結果の知らせも同じ）。割り込まれた知らせは消えずに順番待ちの先頭に戻り、`say` の後にもう一度出ます。`say` 同士は新しい一言にすぐ置き換わります（続けてダイスを振ったときなど）。押した結果が後から遅れて話されることはありません。使う人は、割り込まずに `detail` の窓に出すようにも変えられます（ほかの知らせが出始めてから決まった時間の間だけ窓に出す・いつも窓に出す）。
 - 見本: ダイス MOD 1.2.0 から、1D6 を振ったときに出た目の絵（`dice-1.png`〜`dice-6.png`）を `icon` で返します。
+
+**ペットのしぐさ（2.2 から）**
+
+- id は英小文字・数字・`_`・`-` の 1〜32 字です。動きの一覧は [ペットの拡張の動き](pet-extra.md)、リアクションの書き方は [しぐさの決まり表とリアクション](pet-rules.md) を参照してください。しぐさだけを返すときは `text` と `sub` を省けます。
+- 押した回・長押しした回、または定期更新で結果が変わった回に、「MOD の知らせ」を受け持つペット（設定「ペット」の「知らせを受け持つペット」。初めは 1 体目。受け持つペットが出ていなければ 1 体目）が 1 回しぐさを出します。定期更新では前回の定期更新と JSON の中身を比べます。空白や項目の並び順だけが変わったときは同じ結果として扱います。
+- 設定「ペット」の「MOD の結果でしぐさを出す」でオン・オフを選べます（`Pet.ModMotion`。既定はオン）。「この画面に固定」中、ペットが出ていないとき、id が使えないとき、指定の動きに絵が無いときはしぐさを出しません。タイルは結果を通常どおり表示します。`reaction` の id が使えない場合も `motion` には切り替わりません。
+- 「今すぐ試す」と `--ai mod-check --run` ではペットはしぐさを出しません。`mod-check --run` の `run.result` に `motion`・`reaction` が出ます。書式に合わない id は `warnings` に出ます。
 
 **タイル画像（2.0 から）**
 
@@ -384,6 +393,7 @@ mod.json に `"iconTint": true` を書くと、その MOD の PNG を DisplayDec
 - MOD は、この PC で、利用者と同じ権限のふつうのプログラムとして動きます。DisplayDeck は MOD を囲いません（ファイル・通信・ほかのプログラムについて、利用者ができることは MOD もできます）。だから、利用者が「この MOD を確かめて使う」を押したものだけを動かします。
 - **確かめる画面に出すもの**: 名前と版、フォルダー（フルパス）、実行するファイル（フルパス）、通信先（`hosts`。無ければ「-」）と、「MOD はこの PC でプログラムとして動きます。信頼できる配布元のものだけを使ってください。」。既定のボタンは「いいえ」です。
 - **連携動作（2.0 から）**: 確かめる画面には mod.json の `actions` に宣言した動作も表示します。DisplayDeck が動かすのは、承認済みのタイル MOD が押した回・長押しした回に返した、宣言済みの動作だけです。宣言の追加などで mod.json を変えると確かめ直しが必要です。
+- **AI に作ってもらった MOD（2.2 から）**: 利用者の AI の道具が `DisplayDeck.exe --ai mod-install <フォルダー>` を動かすと、タッチ画面に確かめのカード（名前・種類・動かすファイル・通信先・頼める動作・入れる場所・動かすファイルの頭）が出ます。利用者が「入れて使う」を押したときだけ、利用者の mods に写し、確かめた印を記録します。カードの中身と入れる中身は、頼まれたときに 1 回だけ写したものです。`--ai mod-check <フォルダー> [--run]` は入れずに形を確かめ、頼まれたときだけ 1 回動かします。
 - **確かめた印**: MOD のフォルダーの中のすべてのファイル（README・画像・サブフォルダーの中も）を、名前の順に、相対パス・大きさ・中身ごと SHA-256 でハッシュしたものです。`<id> <ハッシュ>` の 1 行を `<設定のフォルダー>\data\mod-approved.txt` に足します。
 - 確かめる画面を出す前にハッシュを取り、それを許可します（画面を出している間に中身が変わっても、見た中身だけを許可します）。
 - **確かめ直しになるとき**: 中のファイルを 1 つでも書き換える・足す・消す・名前を変える、id を変える。もう一度押すまで動きません（前に確かめた中身に戻せば、また動きます）。設定の欄の値を変えても、確かめ直しは要りません。
@@ -523,6 +533,8 @@ Out-Json @{
 - 1.7 は出さず、1.7 として作っていたものは 1.8 にまとめました（2026-12-01）。前に「1.7 から」と書いていた項目は、どれも 1.8 からです。
 - 1.8.0（2026-12-02 公開）: mod.json に `iconTint`（4 節）と `intervalSeconds`（3・5 節）と分類の `tags`（3 節）、設定の欄に `choices`（3 節）、`hold`・`cursor`・`input`（3・5 節）、環境変数 `DISPLAYDECK_TRIGGER`・`DISPLAYDECK_INPUT_<KEY>`・`DISPLAYDECK_CURSOR_*`（6 節）、タイルの出力に `icon`・`state`・`progress`・`color`・`colors`・`detail`・`say`・`sayImage`（7 節）が入ります。`input` は 2 つの窓（押したとき・長押し）も書けます。MOD 集からまとめて取り込む画面も入ります（2 節）。古い版の DisplayDeck は、これらの項目を読み飛ばします（アイコンは元の色のまま、タイルは押したときだけ動き、設定は自由に打つ欄、`DISPLAYDECK_TRIGGER` は空、結果は文字だけ。長押し・入力の窓・カーソルの情報は無い）。
 - 2.0（Rust 版）: タイルの出力に `tileImage` と `actions`、mod.json に連携動作の宣言 `actions` を追加（3・7・8 節）。旧版はこれらの項目を読み飛ばすため、旧版でも出力エラーを避けるには `text` または `sub` を添えてください。
+- 2.1 は出さず、2.0.1 の次は 2.2 です。
+- 2.2: タイルの出力に、ペットのしぐさの `motion`・`reaction` を追加（7 節）。AI の道具から `--ai mod-check`・`--ai mod-install` で MOD を確かめて入れる口を追加（8 節）。旧版はこれらの項目を読み飛ばします。しぐさだけを返す MOD も、旧版で出力エラーを避けるには `text` または `sub` を添えてください。
 
 ---
 
@@ -830,6 +842,8 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the MOD's PNG i
 | `detailImage` | text | yes | A picture shown in the detail window (since 1.8). The name of a `.png`, `.jpg` or `.webp` file directly inside the MOD folder, up to 2 MB, not a link. Not shown if it cannot be read (not treated as a failure). Opens the window by itself even without `detail` |
 | `say` | text | yes | Words for the pet to say (a fortune, a one-liner, a "done" message, the meaning of a card, and so on; since 1.8). No length limit (the speech bubble grows to fit). Lines can be split with `\n`. On runs from a press or long press, the pet says it in a speech bubble (below) |
 | `sayImage` | text | yes | A picture shown to the left of the text in the speech bubble (since 1.8; a tarot card, for example). The name of a `.png`, `.jpg` or `.webp` file directly inside the MOD folder, up to 2 MB, not a link. Not shown if it cannot be read (not treated as a failure). Used only when there is `say` |
+| `motion` | text | yes | The ID of a pet motion (since 2.2), from the 26 built-in motions or a custom motion. Example `"motion":"praise"` |
+| `reaction` | text | yes | The ID of a reaction the user configured in `Pet.Reactions` (since 2.2). Example `"reaction":"yay"`. When both fields are present, `reaction` takes priority |
 
 - Write `text` and `sub` as strings (the number `57` is not read; write `"57"`).
 - Layout: the name small at the top, `text` in the middle, `sub` at the bottom. While running, the previous result is shown faded ("Running..." if there is no result yet). On low tiles only `text` is shown. When used as the long-press action, `text` and `sub` are shown side by side in the notice at the bottom of the screen.
@@ -843,6 +857,13 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the MOD's PNG i
 - `say` (since 1.8): when the output of a run from a press or long press has `say`, and the user has placed a pet with "MOD notifications" turned on, the pet says the `say` text as is in a speech bubble and keeps it in its notification history (the tile name is not added; the bubble grows to fit the text and the `sayImage` picture, up to the whole touch screen, and only if it still does not fit is the text made smaller and cut with "…"; it stays for the user's "Speech bubble duration", and touching the bubble closes it without pressing the button under it; it is hidden when "Hide notification text" is on or while streaming if the user chose to hide notifications then). When the pet cannot say it (no pet placed, or "MOD notifications" or "Show speech bubbles" off), the `say` text is shown in the `detail` window instead (added as the line before `detail` if there is one; `sayImage` becomes the window's picture if there is no `detailImage`). If you also return `detail`, the `detail` window opens as well as the pet speaking. For short results the pet should say instead of a small window (such as today's fortune), return only `say`. For a one-liner, around 40 characters is easy to read. You can also write an explanation such as the meaning of a card, but the bigger the bubble, the more buttons on the touch screen it covers, so consider putting long explanations in the `detail` window instead. Nothing is said for runs on their own, "Try it now", or with `error`.
 - When notifications overlap: the pet's notifications wait in line and are shown one at a time in the order they came, each for the user's "Speech bubble duration" (if 10 come at once, all 10 are shown in turn; touching the bubble moves to the next one; every notification stays in the history). When the bubble time is set to "no limit", the last one stays until touched, and if others are waiting, the current one is shown for a set time (chosen by the user; 10 seconds by default) before moving on. Because `say` is the result of a press, it does not wait in line: it interrupts the notification being shown and is said at once (the same goes for DisplayDeck's own notifications about the result of a press). The interrupted notification is not lost; it goes back to the front of the line and is shown again after the `say`. A new `say` replaces an earlier `say` at once (for example when dice are rolled in a row). A result from a press is never said later after a delay. The user can change this so that `say` goes to the `detail` window instead of interrupting (only within the set time after another notification started showing, or always).
 - Sample: from Dice MOD 1.2.0, rolling 1D6 returns the image of the face that came up (`dice-1.png` to `dice-6.png`) as `icon`.
+
+**Pet gestures (since 2.2)**
+
+- IDs are 1–32 characters long and use lowercase ASCII letters, digits, `_` and `-`. See [extra pet motions](pet-extra.md) for the list of built-in motions and [gesture rules and reactions](pet-rules.md) for the reaction format. A gesture-only result can omit `text` and `sub`.
+- The pet that reads MOD notices (**Notification readers** in the **Pet** tab; the first pet unless changed, or when the assigned pet is not shown) performs the gesture once after each tap or hold, or when the JSON result changes from the previous scheduled refresh. Changes to formatting or object key order alone count as the same result.
+- In the **Pet** tab, **Play pet gestures from MOD results** controls this behavior (`Pet.ModMotion`, on by default). DisplayDeck skips the gesture while the screen is locked to the current page, when the pet is hidden, when the ID is unusable, or when the requested motion has no artwork. The tile displays the result as usual. An unusable `reaction` ID also prevents a fallback to `motion`.
+- **Run test** and `--ai mod-check --run` leave the pet as is. `mod-check --run` includes `motion` and `reaction` in `run.result` and reports IDs that fail the format check in `warnings`.
 
 **Tile images (since 2.0)**
 
@@ -902,6 +923,7 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the MOD's PNG i
 - A MOD runs on this PC as an ordinary program with the same rights as the user. DisplayDeck does not sandbox MODs (whatever the user can do with files, the network and other programs, a MOD can do too). That is why only MODs the user approved with "Verify and use this MOD" are run.
 - **The approval screen shows**: name and version, the folder (full path), the file that will run (full path), the hosts (`hosts`, or "-" if none), and "A MOD runs as a program on this PC. Only use MODs from sources you trust." The default button is "No".
 - **Integration actions (since 2.0)**: The approval screen also lists actions declared in mod.json under `actions`. DisplayDeck only performs declared actions returned by an approved tile MOD after a press or long press. Changes to mod.json, including new action declarations, require approval again.
+- **MODs made by your AI (since 2.2)**: When your AI agent runs `DisplayDeck.exe --ai mod-install <folder>`, the touch screen shows an approval card (name, kind, the file it runs, hosts, the actions it may request, where it goes and the start of the file it runs). Only when the user presses "Install and use" is the MOD copied into the user's mods folder and its approval mark recorded. The card and the installed files come from a single copy taken when the request was made. `--ai mod-check <folder> [--run]` checks the format without installing, and runs the MOD once only when asked.
 - **The approval mark**: a SHA-256 hash over every file in the MOD folder (README, images and subfolders included), in name order, covering each relative path, size and content. One line, `<id> <hash>`, is added to `<settings folder>\data\mod-approved.txt`.
 - The hash is taken before the approval screen is shown, and that hash is what gets approved (if the contents change while the screen is open, only what was shown is approved).
 - **When approval is needed again**: changing, adding, removing or renaming any file in the folder, or changing the id. The MOD will not run until it is approved again (going back to contents that were approved before makes it run again). Changing values in the setting fields does not need re-approval.
@@ -1041,3 +1063,5 @@ Out-Json @{
 - There is no 1.7; what was being built as 1.7 comes together in 1.8 (December 1, 2026). Items that earlier said "since 1.7" are all since 1.8.
 - 1.8.0 (released December 2, 2026): `iconTint` (section 4), `intervalSeconds` (sections 3 and 5) and the categories `tags` (section 3) are added to mod.json, `choices` to setting fields (section 3), `hold`, `cursor` and `input` (sections 3 and 5), the environment variables `DISPLAYDECK_TRIGGER`, `DISPLAYDECK_INPUT_<KEY>` and `DISPLAYDECK_CURSOR_*` (section 6), and `icon`, `state`, `progress`, `color`, `colors`, `detail`, `say` and `sayImage` to the tile output (section 7). `input` can also describe two windows (press and long press). A window for importing MODs from a MOD collection is added too (section 2). Older versions of DisplayDeck skip these (the icon keeps its own colors, the tile runs only when pressed, settings are free text fields, `DISPLAYDECK_TRIGGER` is empty, and the result is text only; there is no long press, input window or cursor information).
 - 2.0 (Rust edition): Adds `tileImage` and `actions` to tile output and the `actions` declaration to mod.json (sections 3, 7 and 8). Earlier versions skip these fields. Include `text` or `sub` to avoid an output error in earlier versions.
+- There is no 2.1; 2.2 follows 2.0.1.
+- 2.2: Adds the pet gesture fields `motion` and `reaction` to tile output (section 7), and the `--ai mod-check` and `--ai mod-install` commands for checking and installing a MOD from an AI agent (section 8). Earlier versions skip these fields. Even for a MOD that returns only a gesture, include `text` or `sub` to avoid an output error in earlier versions.

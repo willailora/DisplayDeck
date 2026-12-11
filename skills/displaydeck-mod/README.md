@@ -11,8 +11,8 @@ DisplayDeck のボタンに何を出したいか・何をさせたいかを AI�
 
 ## Requirements / 必要なもの
 
-- DisplayDeck with the `--ai mod-check` and `--ai mod-install` commands (2.1 or later), running.
-  `--ai mod-check` と `--ai mod-install` のある DisplayDeck（2.1 以降。起動しておく）。
+- DisplayDeck with the `--ai mod-check` and `--ai mod-install` commands (2.2 or later), running.
+  `--ai mod-check` と `--ai mod-install` のある DisplayDeck（2.2 以降。起動しておく）。
 - Codex or Claude Code on the same PC. / 同じ PC の Codex か Claude Code。
 - Codex: approve the DisplayDeck commands when Codex asks to run them outside its sandbox.
   Codex: DisplayDeck の命令を囲い（サンドボックス）の外で動かしてよいか聞かれたら、許可してください。

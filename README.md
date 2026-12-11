@@ -30,6 +30,18 @@ The app itself is distributed on the download pages below (it is not open source
 - `skills/displaydeck-pet-extra/` — a Codex skill (MIT) that draws extended motions (sleep, talk, petted, umbrella, AI work and more)
   for your own pet, matched to its current spritesheet (DisplayDeck 2.0.1 or later). See [skills/displaydeck-pet-extra/README.md](skills/displaydeck-pet-extra/README.md).
   自分のペットに「拡張の動き」（眠る・喋る・撫でられる・傘・AI の作業など）を描き足す Codex のスキル（MIT ライセンス。DisplayDeck 2.0.1 以降）。
+- `skills/displaydeck-layout/` — a skill for Codex and Claude Code (MIT): tell your AI agent which apps you use and it designs button sets,
+  tidies up existing ones, or changes the look. Nothing changes until you press **Add** on the touch screen (DisplayDeck 2.2 or later).
+  See [skills/displaydeck-layout/README.md](skills/displaydeck-layout/README.md).
+  使うアプリを AI（Codex・Claude Code）に伝えると、ボタンセットを作る・今のセットを整理する・見た目を変えるスキル（MIT ライセンス。DisplayDeck 2.2 以降）。タッチ画面で「入れる」を押すまで何も変わりません。
+- `skills/displaydeck-mod/` — a skill for Codex and Claude Code (MIT) that writes a MOD (the small program behind a button), tests it and
+  sends it to the touch screen, where you check it and press **Install and use** (DisplayDeck 2.2 or later).
+  See [skills/displaydeck-mod/README.md](skills/displaydeck-mod/README.md).
+  ボタンの裏で動く MOD を AI に作ってもらうスキル（MIT ライセンス。DisplayDeck 2.2 以降）。タッチ画面で確かめて「入れて使う」を押したときだけ入ります。
+- `skills/displaydeck-pet-motion/` — a skill for Codex and Claude Code (MIT) that makes a motion pack for your pet. You compare the current
+  motion and the new one on the touch screen before installing (DisplayDeck 2.2 or later).
+  See [skills/displaydeck-pet-motion/README.md](skills/displaydeck-pet-motion/README.md).
+  ペットの新しい動き（動きパック）を AI に作ってもらうスキル（MIT ライセンス。DisplayDeck 2.2 以降）。タッチ画面で今の動きと見比べてから入れます。
 - `skills/ideogram46-pet-motion/` — a skill for Claude Code and Codex (MIT, use at your own risk) that makes pet motions (transparent GIF and a
   DisplayDeck motion pack) with Ideogram 4.6 in your own ComfyUI. A strong model (Sonnet 5.5 at xhigh or better) is recommended; the author takes
   no responsibility and every cost is yours. See [skills/ideogram46-pet-motion/README.md](skills/ideogram46-pet-motion/README.md).

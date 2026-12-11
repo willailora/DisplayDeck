@@ -1,0 +1,4 @@
+interface:
+  display_name: "DisplayDeck Pet Motion"
+  short_description: "Make new motions for a DisplayDeck pet and try them on the touch screen"
+  default_prompt: "Use $displaydeck-pet-motion to add a clapping motion to my DisplayDeck pet."
