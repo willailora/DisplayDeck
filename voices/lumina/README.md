@@ -8,7 +8,9 @@ You do not need this file to use read-aloud: DisplayDeck reads notices with the 
 読み上げそのものにはこのファイルは要りません。DisplayDeck は、何も入れなくても Windows に入っている声で知らせを読めます。
 
 - `lumina.wav` — 7.8 seconds, 48 kHz, 16-bit, mono (731 KB)
-  SHA-256: `88496e780d300aae97e180ec41df2c456c6ebbcf693d018e647de6637277cc38`
+  SHA-256: `d8b7950c4ef3fcc51269619c1066b5d5319e5b9208e2e4fb421ae9fab44760d4`
+  Since DisplayDeck 2.2 this file carries an inaudible watermark that marks it as AI-generated audio (SilentCipher, the same mark Irodori-TTS v5 adds). The voice itself is unchanged.
+  DisplayDeck 2.2 から、AI で作った音声であることを示す聞こえない印（透かし。Irodori-TTS v5 が入れるのと同じ SilentCipher の印）を入れたファイルに替えました。声は同じです。
 
 ## Setting it up / 入れ方
 

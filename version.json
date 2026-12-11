@@ -1,8 +1,8 @@
 {
-  "version": "2.0.1",
+  "version": "2.2.0",
   "url": "https://willlive.itch.io/displaydeck",
   "url_ja": "https://ailorawill.booth.pm/items/9117668",
   "url_en": "https://willlive.itch.io/displaydeck",
-  "notes_ja": "不具合の修正と小さな追加です。ペットが拡張の動き（撫でられる・喋る・傘・AI の作業中に考える・読む・書くなど）を使えるようになり、ルミナに入れました。自分のペットの動きは Codex のスキルで作れます。Claude のデスクトップアプリで頼んだとき作業を始めた知らせが出なかった不具合などを直しました。",
-  "notes_en": "Fixes and small additions. Pets can use extended motions (being patted, talking, an umbrella, and thinking, reading or writing while an AI works), and Lumina has them. Make them for your own pet with a Codex skill. Also fixes the missing \"started\" notice when asking from the Claude desktop app."
+  "notes_ja": "「にぎやか」アップデートです。ペットを最大 5 体まで出せるようになり、知らせを受け持ったペットが自分の声で読み、ほかのペットと掛け合います。ボタンでペットを動かす・動きを足す・AI に動きを作ってもらうこともできます。確認待ちにタッチ画面で答える、AI にボタンセットや MOD を作ってもらう、使用枠を使い切る時刻の予測なども足しました。",
+  "notes_en": "The Lively update: show up to five pets. The pet in charge of a notice reads it in its own voice, and the others react. Make pets move from a button, add motions, or have your AI agent make them. Also: answer AI permission requests on the touch screen, have your agent build button sets and MODs, and a usage forecast."
 }
