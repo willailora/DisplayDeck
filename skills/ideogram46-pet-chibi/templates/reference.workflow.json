@@ -1,0 +1,1996 @@
+{
+  "id": "128353e5-8853-5c24-9dcd-041d0a4d6126",
+  "revision": 0,
+  "last_node_id": 35,
+  "last_link_id": 42,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "UNETLoader",
+      "title": "Ideogram 4.6 · INT8",
+      "pos": [
+        40,
+        550
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": [
+            1,
+            17
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "UNETLoader"
+      },
+      "widgets_values": [
+        "Ideogram-4.6\\ideogram_4.6_int8_convrot_gptq.safetensors",
+        "default"
+      ],
+      "widgets_values_named": {
+        "unet_name": "Ideogram-4.6\\ideogram_4.6_int8_convrot_gptq.safetensors",
+        "weight_dtype": "default"
+      }
+    },
+    {
+      "id": 2,
+      "type": "CLIPLoader",
+      "title": "Qwen3-VL · 指示と参照画像",
+      "pos": [
+        40,
+        710
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 0,
+          "links": [
+            2,
+            12
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPLoader"
+      },
+      "widgets_values": [
+        "qwen3vl_8b_int8_convrot.safetensors",
+        "ideogram4",
+        "default"
+      ],
+      "widgets_values_named": {
+        "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+        "type": "ideogram4",
+        "device": "default"
+      }
+    },
+    {
+      "id": 3,
+      "type": "VAELoader",
+      "title": "VAE",
+      "pos": [
+        40,
+        900
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "slot_index": 0,
+          "links": [
+            15,
+            25
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAELoader"
+      },
+      "widgets_values": [
+        "flux2-vae.safetensors"
+      ],
+      "widgets_values_named": {
+        "vae_name": "flux2-vae.safetensors"
+      }
+    },
+    {
+      "id": 4,
+      "type": "LoraLoader",
+      "title": "Magic Prompt 用LoRA",
+      "pos": [
+        440,
+        550
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 1
+        },
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 2
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "slot_index": 0,
+          "links": []
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "slot_index": 1,
+          "links": [
+            9
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoraLoader"
+      },
+      "widgets_values": [
+        "Ideogram-4.6\\ideogram46_magic_prompt_bf16.safetensors",
+        0,
+        1
+      ],
+      "widgets_values_named": {
+        "lora_name": "Ideogram-4.6\\ideogram46_magic_prompt_bf16.safetensors",
+        "strength_model": 0,
+        "strength_clip": 1
+      }
+    },
+    {
+      "id": 5,
+      "type": "PrimitiveStringMultiline",
+      "title": "描画指示 · 特徴／外す物",
+      "pos": [
+        40,
+        30
+      ],
+      "size": [
+        440,
+        200
+      ],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            6
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveStringMultiline"
+      },
+      "widgets_values": [
+        "元絵の人物の雰囲気と年齢感を残して、全身をアニメRPGのペット用キャラクタースプライト風に描き直す。\n明快なシルエット、整理した線とセル塗り。目の形と顔立ちを自然に保つ。体は指定されたプロポーションに合わせる。\nひとりだけを中央に、頭頂と靴底までを余白込みで収める。正面に近い自然な立ち姿。床・影・文字のない均一な鮮やかな純緑 (#00ff00)の背景。"
+      ],
+      "widgets_values_named": {
+        "value": "元絵の人物の雰囲気と年齢感を残して、全身をアニメRPGのペット用キャラクタースプライト風に描き直す。\n明快なシルエット、整理した線とセル塗り。目の形と顔立ちを自然に保つ。体は指定されたプロポーションに合わせる。\nひとりだけを中央に、頭頂と靴底までを余白込みで収める。正面に近い自然な立ち姿。床・影・文字のない均一な鮮やかな純緑 (#00ff00)の背景。"
+      }
+    },
+    {
+      "id": 6,
+      "type": "PrimitiveInt",
+      "title": "頭の高さ ÷ 全身の高さ（％）",
+      "pos": [
+        40,
+        285
+      ],
+      "size": [
+        210,
+        100
+      ],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            3,
+            4
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        24,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "value": 24,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 7,
+      "type": "PrimitiveInt",
+      "title": "顔の横幅 ÷ 肩幅（％）",
+      "pos": [
+        270,
+        285
+      ],
+      "size": [
+        220,
+        100
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "slot_index": 0,
+          "links": [
+            5
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "PrimitiveInt"
+      },
+      "widgets_values": [
+        75,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "value": 75,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 8,
+      "type": "ComfyMathExpression",
+      "title": "全高を頭いくつ分にするか",
+      "pos": [
+        545,
+        -205
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "values.a",
+          "type": "INT",
+          "link": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "slot_index": 0,
+          "links": [
+            7
+          ]
+        },
+        {
+          "name": "INT",
+          "type": "INT",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "BOOLEAN",
+          "type": "BOOLEAN",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ComfyMathExpression"
+      },
+      "widgets_values": [
+        "100 / max(a, 1)"
+      ],
+      "widgets_values_named": {
+        "expression": "100 / max(a, 1)"
+      }
+    },
+    {
+      "id": 9,
+      "type": "StringFormat",
+      "title": "選んだ比率を指示に反映",
+      "pos": [
+        960,
+        -240
+      ],
+      "size": [
+        355,
+        205
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "values.a",
+          "type": "INT",
+          "link": 4
+        },
+        {
+          "name": "values.b",
+          "type": "INT",
+          "link": 5
+        },
+        {
+          "name": "values.c",
+          "type": "STRING",
+          "link": 6
+        },
+        {
+          "name": "values.d",
+          "type": "FLOAT",
+          "link": 7
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            10
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "StringFormat"
+      },
+      "widgets_values": [
+        "Redesign the anatomy as a stylized Japanese game MINI character, exactly {d:.1f} heads tall from crown to shoe sole. This is a new cel-drawn SD character design. Redraw the entire silhouette and shorten the arms and legs to match this model sheet. The crown-to-chin height is {a}% of the total. The cheek-to-cheek facial width, excluding hair and ears, is {b}% of the shoulder span. The body is sturdy enough to support the head, the eyes are expressive almond shapes. Single full-length figure.\n{c}\n最優先の指定は全身で{d:.1f}頭身のミドルデフォルメ。元絵は顔立ち・衣装・配色の資料として用い、頭から下の体型は描き直す。"
+      ],
+      "widgets_values_named": {
+        "f_string": "Redesign the anatomy as a stylized Japanese game MINI character, exactly {d:.1f} heads tall from crown to shoe sole. This is a new cel-drawn SD character design. Redraw the entire silhouette and shorten the arms and legs to match this model sheet. The crown-to-chin height is {a}% of the total. The cheek-to-cheek facial width, excluding hair and ears, is {b}% of the shoulder span. The body is sturdy enough to support the head, the eyes are expressive almond shapes. Single full-length figure.\n{c}\n最優先の指定は全身で{d:.1f}頭身のミドルデフォルメ。元絵は顔立ち・衣装・配色の資料として用い、頭から下の体型は描き直す。"
+      }
+    },
+    {
+      "id": 10,
+      "type": "MarkdownNote",
+      "title": "比率の選び方",
+      "pos": [
+        40,
+        -180
+      ],
+      "size": [
+        440,
+        145
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {
+        "Node name for S&R": "MarkdownNote"
+      },
+      "widgets_values": [
+        "頭の高さは 20% で5頭身、25% で4頭身、33% で約3頭身、43% で約2.3頭身。顔幅は 65% で細め、75% で中間、90% で丸めが目安です。2つの数値は個別に変更できます。"
+      ],
+      "widgets_values_named": {
+        "text": "頭の高さは 20% で5頭身、25% で4頭身、33% で約3頭身、43% で約2.3頭身。顔幅は 65% で細め、75% で中間、90% で丸めが目安です。2つの数値は個別に変更できます。"
+      }
+    },
+    {
+      "id": 11,
+      "type": "LoadImage",
+      "title": "元キャラクター画像",
+      "pos": [
+        540,
+        80
+      ],
+      "size": [
+        320,
+        300
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            8
+          ]
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "example.png",
+        "image"
+      ],
+      "widgets_values_named": {
+        "image": "example.png",
+        "upload": "image"
+      }
+    },
+    {
+      "id": 12,
+      "type": "ImageScaleToMaxDimension",
+      "title": "元の縦横比で参照を縮小",
+      "pos": [
+        540,
+        440
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 8
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            11,
+            16
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScaleToMaxDimension"
+      },
+      "widgets_values": [
+        "lanczos",
+        960
+      ],
+      "widgets_values_named": {
+        "upscale_method": "lanczos",
+        "largest_size": 960
+      }
+    },
+    {
+      "id": 13,
+      "type": "Ideogram46MagicPrompt",
+      "title": "デフォルメの指示を構造化",
+      "pos": [
+        960,
+        80
+      ],
+      "size": [
+        360,
+        250
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 9
+        },
+        {
+          "name": "prompt",
+          "type": "STRING",
+          "link": 10
+        },
+        {
+          "name": "images.image1",
+          "type": "IMAGE",
+          "link": 11
+        }
+      ],
+      "outputs": [
+        {
+          "name": "STRING",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": [
+            13
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Ideogram46MagicPrompt"
+      },
+      "widgets_values": [
+        "",
+        42,
+        "fixed",
+        2048,
+        0.7,
+        20,
+        0.8
+      ],
+      "widgets_values_named": {
+        "prompt": "",
+        "seed": 42,
+        "control_after_generate": "fixed",
+        "max_length": 2048,
+        "temperature": 0.7,
+        "top_k": 20,
+        "top_p": 0.8
+      }
+    },
+    {
+      "id": 14,
+      "type": "CLIPTextEncode",
+      "title": "生成に使う指示",
+      "pos": [
+        960,
+        420
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 12
+        },
+        {
+          "name": "text",
+          "type": "STRING",
+          "link": 13
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            14
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        ""
+      ],
+      "widgets_values_named": {
+        "text": ""
+      }
+    },
+    {
+      "id": 15,
+      "type": "ReferenceMultiLatent",
+      "title": "元絵の人物を参照",
+      "pos": [
+        960,
+        610
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 14
+        },
+        {
+          "name": "negative",
+          "shape": 7,
+          "type": "CONDITIONING",
+          "link": null
+        },
+        {
+          "name": "vae",
+          "shape": 7,
+          "type": "VAE",
+          "link": 15
+        },
+        {
+          "name": "images.image0",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": 16
+        },
+        {
+          "name": "images.image1",
+          "shape": 7,
+          "type": "IMAGE",
+          "link": null
+        },
+        {
+          "name": "images",
+          "type": "COMFY_AUTOGROW_V3",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 0,
+          "links": [
+            18
+          ]
+        },
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "slot_index": 1,
+          "links": []
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 2,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ReferenceMultiLatent"
+      },
+      "widgets_values": [
+        "keep resolution"
+      ],
+      "widgets_values_named": {
+        "resolution": "keep resolution"
+      }
+    },
+    {
+      "id": 16,
+      "type": "BasicGuider",
+      "title": "生成条件",
+      "pos": [
+        1380,
+        80
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 17
+        },
+        {
+          "name": "conditioning",
+          "type": "CONDITIONING",
+          "link": 18
+        }
+      ],
+      "outputs": [
+        {
+          "name": "GUIDER",
+          "type": "GUIDER",
+          "slot_index": 0,
+          "links": [
+            20
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "BasicGuider"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 17,
+      "type": "EmptyFlux2LatentImage",
+      "title": "ペット原画のサイズ",
+      "pos": [
+        1380,
+        250
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            23
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyFlux2LatentImage"
+      },
+      "widgets_values": [
+        768,
+        832,
+        1
+      ],
+      "widgets_values_named": {
+        "width": 768,
+        "height": 832,
+        "batch_size": 1
+      }
+    },
+    {
+      "id": 18,
+      "type": "RandomNoise",
+      "title": "原画のシード",
+      "pos": [
+        1380,
+        435
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "NOISE",
+          "type": "NOISE",
+          "slot_index": 0,
+          "links": [
+            19
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RandomNoise"
+      },
+      "widgets_values": [
+        246810,
+        "fixed"
+      ],
+      "widgets_values_named": {
+        "noise_seed": 246810,
+        "control_after_generate": "fixed"
+      }
+    },
+    {
+      "id": 19,
+      "type": "KSamplerSelect",
+      "title": "Euler",
+      "pos": [
+        1380,
+        610
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SAMPLER",
+          "type": "SAMPLER",
+          "slot_index": 0,
+          "links": [
+            21
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSamplerSelect"
+      },
+      "widgets_values": [
+        "euler"
+      ],
+      "widgets_values_named": {
+        "sampler_name": "euler"
+      }
+    },
+    {
+      "id": 20,
+      "type": "Ideogram4Scheduler",
+      "title": "標準12ステップ",
+      "pos": [
+        1380,
+        770
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SIGMAS",
+          "type": "SIGMAS",
+          "slot_index": 0,
+          "links": [
+            22
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "Ideogram4Scheduler"
+      },
+      "widgets_values": [
+        12,
+        768,
+        832,
+        1.25,
+        2.25,
+        0.25
+      ],
+      "widgets_values_named": {
+        "steps": 12,
+        "width": 768,
+        "height": 832,
+        "mu": 1.25,
+        "std": 2.25,
+        "alpha": 0.25
+      }
+    },
+    {
+      "id": 21,
+      "type": "SamplerCustomAdvanced",
+      "title": "全身の輪郭を描き直す",
+      "pos": [
+        1810,
+        80
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "noise",
+          "type": "NOISE",
+          "link": 19
+        },
+        {
+          "name": "guider",
+          "type": "GUIDER",
+          "link": 20
+        },
+        {
+          "name": "sampler",
+          "type": "SAMPLER",
+          "link": 21
+        },
+        {
+          "name": "sigmas",
+          "type": "SIGMAS",
+          "link": 22
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 23
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 0,
+          "links": [
+            24
+          ]
+        },
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "slot_index": 1,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SamplerCustomAdvanced"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 22,
+      "type": "VAEDecode",
+      "title": "デフォルメ原画",
+      "pos": [
+        1810,
+        285
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 24
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 25
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            26,
+            27,
+            28,
+            29,
+            38
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 23,
+      "type": "SaveImage",
+      "title": "単色背景 · モーション用原画",
+      "pos": [
+        2250,
+        80
+      ],
+      "size": [
+        330,
+        250
+      ],
+      "flags": {},
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 26
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "Ideogram-4.6/Chibi/pet-reference/reference"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "Ideogram-4.6/Chibi/pet-reference/reference"
+      }
+    },
+    {
+      "id": 24,
+      "type": "ImageToMask",
+      "title": "背景キーの色成分 1",
+      "pos": [
+        1810,
+        525
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 27
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 0,
+          "links": [
+            30,
+            33
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageToMask"
+      },
+      "widgets_values": [
+        "green"
+      ],
+      "widgets_values_named": {
+        "channel": "green"
+      }
+    },
+    {
+      "id": 25,
+      "type": "ImageToMask",
+      "title": "背景キーの色成分 2",
+      "pos": [
+        1810,
+        670
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 28
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 0,
+          "links": [
+            31
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageToMask"
+      },
+      "widgets_values": [
+        "red"
+      ],
+      "widgets_values_named": {
+        "channel": "red"
+      }
+    },
+    {
+      "id": 26,
+      "type": "ImageToMask",
+      "title": "背景キーの色成分 3",
+      "pos": [
+        1810,
+        815
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 29
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 0,
+          "links": [
+            34
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageToMask"
+      },
+      "widgets_values": [
+        "blue"
+      ],
+      "widgets_values_named": {
+        "channel": "blue"
+      }
+    },
+    {
+      "id": 27,
+      "type": "MaskComposite",
+      "title": "背景色の強さ",
+      "pos": [
+        2250,
+        525
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 30
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 31
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 0,
+          "links": [
+            32
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 28,
+      "type": "ThresholdMask",
+      "title": "背景のしきい値",
+      "pos": [
+        2250,
+        710
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 32
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 0,
+          "links": [
+            36
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ThresholdMask"
+      },
+      "widgets_values": [
+        0.15
+      ],
+      "widgets_values_named": {
+        "value": 0.15
+      }
+    },
+    {
+      "id": 29,
+      "type": "MaskComposite",
+      "title": "背景色の強さ",
+      "pos": [
+        2250,
+        865
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 33
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 34
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 0,
+          "links": [
+            35
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "widgets_values": [
+        0,
+        0,
+        "subtract"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "subtract"
+      }
+    },
+    {
+      "id": 30,
+      "type": "ThresholdMask",
+      "title": "背景のしきい値",
+      "pos": [
+        2250,
+        1050
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "mask",
+          "type": "MASK",
+          "link": 35
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 0,
+          "links": [
+            37
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ThresholdMask"
+      },
+      "widgets_values": [
+        0.15
+      ],
+      "widgets_values_named": {
+        "value": 0.15
+      }
+    },
+    {
+      "id": 31,
+      "type": "MaskComposite",
+      "title": "背景を抽出",
+      "pos": [
+        2660,
+        525
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "destination",
+          "type": "MASK",
+          "link": 36
+        },
+        {
+          "name": "source",
+          "type": "MASK",
+          "link": 37
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "slot_index": 0,
+          "links": [
+            39
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "MaskComposite"
+      },
+      "widgets_values": [
+        0,
+        0,
+        "multiply"
+      ],
+      "widgets_values_named": {
+        "x": 0,
+        "y": 0,
+        "operation": "multiply"
+      }
+    },
+    {
+      "id": 32,
+      "type": "JoinImageWithAlpha",
+      "title": "透過立ち絵",
+      "pos": [
+        2660,
+        745
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 38
+        },
+        {
+          "name": "alpha",
+          "type": "MASK",
+          "link": 39
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            40,
+            41
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "JoinImageWithAlpha"
+      },
+      "widgets_values": [],
+      "widgets_values_named": {}
+    },
+    {
+      "id": 33,
+      "type": "SaveImage",
+      "title": "透過PNG · 768 × 832",
+      "pos": [
+        3090,
+        80
+      ],
+      "size": [
+        330,
+        250
+      ],
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 40
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "Ideogram-4.6/Chibi/pet-reference/character"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "Ideogram-4.6/Chibi/pet-reference/character"
+      }
+    },
+    {
+      "id": 34,
+      "type": "ImageScale",
+      "title": "実表示サイズ",
+      "pos": [
+        2660,
+        935
+      ],
+      "size": [
+        350,
+        100
+      ],
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 41
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": [
+            42
+          ]
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageScale"
+      },
+      "widgets_values": [
+        "lanczos",
+        192,
+        208,
+        "disabled"
+      ],
+      "widgets_values_named": {
+        "upscale_method": "lanczos",
+        "width": 192,
+        "height": 208,
+        "crop": "disabled"
+      }
+    },
+    {
+      "id": 35,
+      "type": "SaveImage",
+      "title": "ペット用 · 192 × 208",
+      "pos": [
+        3090,
+        485
+      ],
+      "size": [
+        330,
+        250
+      ],
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 42
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SaveImage"
+      },
+      "widgets_values": [
+        "Ideogram-4.6/Chibi/pet-reference/sprite"
+      ],
+      "widgets_values_named": {
+        "filename_prefix": "Ideogram-4.6/Chibi/pet-reference/sprite"
+      }
+    }
+  ],
+  "links": [
+    [
+      1,
+      1,
+      0,
+      4,
+      0,
+      "MODEL"
+    ],
+    [
+      2,
+      2,
+      0,
+      4,
+      1,
+      "CLIP"
+    ],
+    [
+      3,
+      6,
+      0,
+      8,
+      0,
+      "INT"
+    ],
+    [
+      4,
+      6,
+      0,
+      9,
+      0,
+      "INT"
+    ],
+    [
+      5,
+      7,
+      0,
+      9,
+      1,
+      "INT"
+    ],
+    [
+      6,
+      5,
+      0,
+      9,
+      2,
+      "STRING"
+    ],
+    [
+      7,
+      8,
+      0,
+      9,
+      3,
+      "FLOAT"
+    ],
+    [
+      8,
+      11,
+      0,
+      12,
+      0,
+      "IMAGE"
+    ],
+    [
+      9,
+      4,
+      1,
+      13,
+      0,
+      "CLIP"
+    ],
+    [
+      10,
+      9,
+      0,
+      13,
+      1,
+      "STRING"
+    ],
+    [
+      11,
+      12,
+      0,
+      13,
+      2,
+      "IMAGE"
+    ],
+    [
+      12,
+      2,
+      0,
+      14,
+      0,
+      "CLIP"
+    ],
+    [
+      13,
+      13,
+      0,
+      14,
+      1,
+      "STRING"
+    ],
+    [
+      14,
+      14,
+      0,
+      15,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      15,
+      3,
+      0,
+      15,
+      2,
+      "VAE"
+    ],
+    [
+      16,
+      12,
+      0,
+      15,
+      3,
+      "IMAGE"
+    ],
+    [
+      17,
+      1,
+      0,
+      16,
+      0,
+      "MODEL"
+    ],
+    [
+      18,
+      15,
+      0,
+      16,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      19,
+      18,
+      0,
+      21,
+      0,
+      "NOISE"
+    ],
+    [
+      20,
+      16,
+      0,
+      21,
+      1,
+      "GUIDER"
+    ],
+    [
+      21,
+      19,
+      0,
+      21,
+      2,
+      "SAMPLER"
+    ],
+    [
+      22,
+      20,
+      0,
+      21,
+      3,
+      "SIGMAS"
+    ],
+    [
+      23,
+      17,
+      0,
+      21,
+      4,
+      "LATENT"
+    ],
+    [
+      24,
+      21,
+      0,
+      22,
+      0,
+      "LATENT"
+    ],
+    [
+      25,
+      3,
+      0,
+      22,
+      1,
+      "VAE"
+    ],
+    [
+      26,
+      22,
+      0,
+      23,
+      0,
+      "IMAGE"
+    ],
+    [
+      27,
+      22,
+      0,
+      24,
+      0,
+      "IMAGE"
+    ],
+    [
+      28,
+      22,
+      0,
+      25,
+      0,
+      "IMAGE"
+    ],
+    [
+      29,
+      22,
+      0,
+      26,
+      0,
+      "IMAGE"
+    ],
+    [
+      30,
+      24,
+      0,
+      27,
+      0,
+      "MASK"
+    ],
+    [
+      31,
+      25,
+      0,
+      27,
+      1,
+      "MASK"
+    ],
+    [
+      32,
+      27,
+      0,
+      28,
+      0,
+      "MASK"
+    ],
+    [
+      33,
+      24,
+      0,
+      29,
+      0,
+      "MASK"
+    ],
+    [
+      34,
+      26,
+      0,
+      29,
+      1,
+      "MASK"
+    ],
+    [
+      35,
+      29,
+      0,
+      30,
+      0,
+      "MASK"
+    ],
+    [
+      36,
+      28,
+      0,
+      31,
+      0,
+      "MASK"
+    ],
+    [
+      37,
+      30,
+      0,
+      31,
+      1,
+      "MASK"
+    ],
+    [
+      38,
+      22,
+      0,
+      32,
+      0,
+      "IMAGE"
+    ],
+    [
+      39,
+      31,
+      0,
+      32,
+      1,
+      "MASK"
+    ],
+    [
+      40,
+      32,
+      0,
+      33,
+      0,
+      "IMAGE"
+    ],
+    [
+      41,
+      32,
+      0,
+      34,
+      0,
+      "IMAGE"
+    ],
+    [
+      42,
+      34,
+      0,
+      35,
+      0,
+      "IMAGE"
+    ]
+  ],
+  "groups": [
+    {
+      "id": 1,
+      "title": "入力とモデル",
+      "bounding": [
+        10,
+        -245,
+        885,
+        1305
+      ],
+      "color": "#487581",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 2,
+      "title": "描画条件とサンプリング",
+      "bounding": [
+        925,
+        -305,
+        850,
+        1375
+      ],
+      "color": "#487581",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "id": 3,
+      "title": "原画・透過・保存",
+      "bounding": [
+        1780,
+        10,
+        1680,
+        1220
+      ],
+      "color": "#487581",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.78,
+      "offset": [
+        30,
+        65
+      ]
+    }
+  },
+  "version": 0.4
+}

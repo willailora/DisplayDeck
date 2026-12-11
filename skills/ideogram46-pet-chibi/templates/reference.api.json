@@ -1,0 +1,395 @@
+{
+  "1": {
+    "class_type": "UNETLoader",
+    "inputs": {
+      "unet_name": "Ideogram-4.6\\ideogram_4.6_int8_convrot_gptq.safetensors",
+      "weight_dtype": "default"
+    }
+  },
+  "2": {
+    "class_type": "CLIPLoader",
+    "inputs": {
+      "clip_name": "qwen3vl_8b_int8_convrot.safetensors",
+      "type": "ideogram4",
+      "device": "default"
+    }
+  },
+  "3": {
+    "class_type": "VAELoader",
+    "inputs": {
+      "vae_name": "flux2-vae.safetensors"
+    }
+  },
+  "4": {
+    "class_type": "LoraLoader",
+    "inputs": {
+      "lora_name": "Ideogram-4.6\\ideogram46_magic_prompt_bf16.safetensors",
+      "strength_model": 0,
+      "strength_clip": 1,
+      "model": [
+        "1",
+        0
+      ],
+      "clip": [
+        "2",
+        0
+      ]
+    }
+  },
+  "5": {
+    "class_type": "PrimitiveStringMultiline",
+    "inputs": {
+      "value": "元絵の人物の雰囲気と年齢感を残して、全身をアニメRPGのペット用キャラクタースプライト風に描き直す。\n明快なシルエット、整理した線とセル塗り。目の形と顔立ちを自然に保つ。体は指定されたプロポーションに合わせる。\nひとりだけを中央に、頭頂と靴底までを余白込みで収める。正面に近い自然な立ち姿。床・影・文字のない均一な鮮やかな純緑 (#00ff00)の背景。"
+    }
+  },
+  "6": {
+    "class_type": "PrimitiveInt",
+    "inputs": {
+      "value": 24
+    }
+  },
+  "7": {
+    "class_type": "PrimitiveInt",
+    "inputs": {
+      "value": 75
+    }
+  },
+  "8": {
+    "class_type": "ComfyMathExpression",
+    "inputs": {
+      "expression": "100 / max(a, 1)",
+      "values.a": [
+        "6",
+        0
+      ]
+    }
+  },
+  "9": {
+    "class_type": "StringFormat",
+    "inputs": {
+      "f_string": "Redesign the anatomy as a stylized Japanese game MINI character, exactly {d:.1f} heads tall from crown to shoe sole. This is a new cel-drawn SD character design. Redraw the entire silhouette and shorten the arms and legs to match this model sheet. The crown-to-chin height is {a}% of the total. The cheek-to-cheek facial width, excluding hair and ears, is {b}% of the shoulder span. The body is sturdy enough to support the head, the eyes are expressive almond shapes. Single full-length figure.\n{c}\n最優先の指定は全身で{d:.1f}頭身のミドルデフォルメ。元絵は顔立ち・衣装・配色の資料として用い、頭から下の体型は描き直す。",
+      "values.a": [
+        "6",
+        0
+      ],
+      "values.b": [
+        "7",
+        0
+      ],
+      "values.c": [
+        "5",
+        0
+      ],
+      "values.d": [
+        "8",
+        0
+      ]
+    }
+  },
+  "11": {
+    "class_type": "LoadImage",
+    "inputs": {
+      "image": "example.png"
+    }
+  },
+  "12": {
+    "class_type": "ImageScaleToMaxDimension",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "largest_size": 960,
+      "image": [
+        "11",
+        0
+      ]
+    }
+  },
+  "13": {
+    "class_type": "Ideogram46MagicPrompt",
+    "inputs": {
+      "prompt": [
+        "9",
+        0
+      ],
+      "seed": 42,
+      "max_length": 2048,
+      "temperature": 0.7,
+      "top_k": 20,
+      "top_p": 0.8,
+      "clip": [
+        "4",
+        1
+      ],
+      "images.image1": [
+        "12",
+        0
+      ]
+    }
+  },
+  "14": {
+    "class_type": "CLIPTextEncode",
+    "inputs": {
+      "text": [
+        "13",
+        0
+      ],
+      "clip": [
+        "2",
+        0
+      ]
+    }
+  },
+  "15": {
+    "class_type": "ReferenceMultiLatent",
+    "inputs": {
+      "resolution": "keep resolution",
+      "positive": [
+        "14",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ],
+      "images.image0": [
+        "12",
+        0
+      ]
+    }
+  },
+  "16": {
+    "class_type": "BasicGuider",
+    "inputs": {
+      "model": [
+        "1",
+        0
+      ],
+      "conditioning": [
+        "15",
+        0
+      ]
+    }
+  },
+  "17": {
+    "class_type": "EmptyFlux2LatentImage",
+    "inputs": {
+      "width": 768,
+      "height": 832,
+      "batch_size": 1
+    }
+  },
+  "18": {
+    "class_type": "RandomNoise",
+    "inputs": {
+      "noise_seed": 246810
+    }
+  },
+  "19": {
+    "class_type": "KSamplerSelect",
+    "inputs": {
+      "sampler_name": "euler"
+    }
+  },
+  "20": {
+    "class_type": "Ideogram4Scheduler",
+    "inputs": {
+      "steps": 12,
+      "width": 768,
+      "height": 832,
+      "mu": 1.25,
+      "std": 2.25,
+      "alpha": 0.25
+    }
+  },
+  "21": {
+    "class_type": "SamplerCustomAdvanced",
+    "inputs": {
+      "noise": [
+        "18",
+        0
+      ],
+      "guider": [
+        "16",
+        0
+      ],
+      "sampler": [
+        "19",
+        0
+      ],
+      "sigmas": [
+        "20",
+        0
+      ],
+      "latent_image": [
+        "17",
+        0
+      ]
+    }
+  },
+  "22": {
+    "class_type": "VAEDecode",
+    "inputs": {
+      "samples": [
+        "21",
+        0
+      ],
+      "vae": [
+        "3",
+        0
+      ]
+    }
+  },
+  "23": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "Ideogram-4.6/Chibi/pet-reference/reference",
+      "images": [
+        "22",
+        0
+      ]
+    }
+  },
+  "24": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "channel": "green",
+      "image": [
+        "22",
+        0
+      ]
+    }
+  },
+  "25": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "channel": "red",
+      "image": [
+        "22",
+        0
+      ]
+    }
+  },
+  "26": {
+    "class_type": "ImageToMask",
+    "inputs": {
+      "channel": "blue",
+      "image": [
+        "22",
+        0
+      ]
+    }
+  },
+  "27": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "x": 0,
+      "y": 0,
+      "operation": "subtract",
+      "destination": [
+        "24",
+        0
+      ],
+      "source": [
+        "25",
+        0
+      ]
+    }
+  },
+  "28": {
+    "class_type": "ThresholdMask",
+    "inputs": {
+      "value": 0.15,
+      "mask": [
+        "27",
+        0
+      ]
+    }
+  },
+  "29": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "x": 0,
+      "y": 0,
+      "operation": "subtract",
+      "destination": [
+        "24",
+        0
+      ],
+      "source": [
+        "26",
+        0
+      ]
+    }
+  },
+  "30": {
+    "class_type": "ThresholdMask",
+    "inputs": {
+      "value": 0.15,
+      "mask": [
+        "29",
+        0
+      ]
+    }
+  },
+  "31": {
+    "class_type": "MaskComposite",
+    "inputs": {
+      "x": 0,
+      "y": 0,
+      "operation": "multiply",
+      "destination": [
+        "28",
+        0
+      ],
+      "source": [
+        "30",
+        0
+      ]
+    }
+  },
+  "32": {
+    "class_type": "JoinImageWithAlpha",
+    "inputs": {
+      "image": [
+        "22",
+        0
+      ],
+      "alpha": [
+        "31",
+        0
+      ]
+    }
+  },
+  "33": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "Ideogram-4.6/Chibi/pet-reference/character",
+      "images": [
+        "32",
+        0
+      ]
+    }
+  },
+  "34": {
+    "class_type": "ImageScale",
+    "inputs": {
+      "upscale_method": "lanczos",
+      "width": 192,
+      "height": 208,
+      "crop": "disabled",
+      "image": [
+        "32",
+        0
+      ]
+    }
+  },
+  "35": {
+    "class_type": "SaveImage",
+    "inputs": {
+      "filename_prefix": "Ideogram-4.6/Chibi/pet-reference/sprite",
+      "images": [
+        "34",
+        0
+      ]
+    }
+  }
+}
