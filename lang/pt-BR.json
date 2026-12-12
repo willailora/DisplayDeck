@@ -4185,5 +4185,7 @@
  "ペットが向き合う": "Mascotes frente a frente",
  "3 体以上のときは、喋っているペット（いなければ一番近いペット）の方を向きます。": "Com três ou mais mascotes, cada um se volta para o mascote que está falando ou, se nenhum estiver falando, para o mais próximo.",
  "声と知らせの音をオンにしました": "Voz e sons de notificação ativados",
- "声と知らせの音をオフにしました": "Voz e sons de notificação desativados"
+ "声と知らせの音をオフにしました": "Voz e sons de notificação desativados",
+ "動きの割り当てが競合したため、片付けを保留しました。記録: {0}": "As atribuições de movimentos entraram em conflito, então a limpeza foi adiada. Registro de recuperação: {0}",
+ "回し続ける": "Em loop"
 }

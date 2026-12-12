@@ -330,7 +330,9 @@ mod.json に `"iconTint": true` を書くと、その MOD の PNG を DisplayDec
 
 **ペットのしぐさ（2.2 から）**
 
-- id は英小文字・数字・`_`・`-` の 1〜32 字です。動きの一覧は [ペットの拡張の動き](pet-extra.md)、リアクションの書き方は [しぐさの決まり表とリアクション](pet-rules.md) を参照してください。しぐさだけを返すときは `text` と `sub` を省けます。
+- id は英小文字・数字・`_`・`-` の 1〜32 字です。しぐさだけを返すときは `text` と `sub` を省けます。
+- 決まった動きの id は `sleep`・`sleepy`・`greet`・`petted`・`praise`・`cheer`・`comfort`・`stretch`・`talk`・`hush`・`drag`・`look`・`listen`・`medicine`・`dance`・`umbrella`・`snow`・`onair`・`ring`・`alarm`・`worried`・`think`・`read`・`write`・`search`・`command` です。そのペットに入っている利用者の動きの id も使えます。
+- リアクションは設定の `Pet.Reactions` に、たとえば `{"Id":"yay","Name":"お祝い","Motion":"praise","Say":"やったね！","Effect":"confetti","Seconds":3}` と書きます。`Id` を MOD の `reaction` で指定します。`Name`・`Motion`・`Say`・`Sound`・`Effect`・`Seconds` は省けます。`Speak: false` で読み上げを止められます。`Effect` は `confetti`・`hearts`・`stars`・`ring`、繰り返す動きの `Seconds` は 1〜60 秒（既定は 3 秒）です。
 - 押した回・長押しした回、または定期更新で結果が変わった回に、「MOD の知らせ」を受け持つペット（設定「ペット」の「知らせを受け持つペット」。初めは 1 体目。受け持つペットが出ていなければ 1 体目）が 1 回しぐさを出します。定期更新では前回の定期更新と JSON の中身を比べます。空白や項目の並び順だけが変わったときは同じ結果として扱います。
 - 設定「ペット」の「MOD の結果でしぐさを出す」でオン・オフを選べます（`Pet.ModMotion`。既定はオン）。「この画面に固定」中、ペットが出ていないとき、id が使えないとき、指定の動きに絵が無いときはしぐさを出しません。タイルは結果を通常どおり表示します。`reaction` の id が使えない場合も `motion` には切り替わりません。
 - 「今すぐ試す」と `--ai mod-check --run` ではペットはしぐさを出しません。`mod-check --run` の `run.result` に `motion`・`reaction` が出ます。書式に合わない id は `warnings` に出ます。
@@ -390,10 +392,11 @@ mod.json に `"iconTint": true` を書くと、その MOD の PNG を DisplayDec
 
 ### 8. 安全と確かめ
 
-- MOD は、この PC で、利用者と同じ権限のふつうのプログラムとして動きます。DisplayDeck は MOD を囲いません（ファイル・通信・ほかのプログラムについて、利用者ができることは MOD もできます）。だから、利用者が「この MOD を確かめて使う」を押したものだけを動かします。
+- MOD は、この PC で、利用者と同じ権限のふつうのプログラムとして動きます。DisplayDeck は MOD を囲いません（ファイル・通信・ほかのプログラムについて、利用者ができることは MOD もできます）。ふだんの実行では、「この MOD を確かめて使う」や「入れて使う」で確かめた MOD だけが動きます。
 - **確かめる画面に出すもの**: 名前と版、フォルダー（フルパス）、実行するファイル（フルパス）、通信先（`hosts`。無ければ「-」）と、「MOD はこの PC でプログラムとして動きます。信頼できる配布元のものだけを使ってください。」。既定のボタンは「いいえ」です。
 - **連携動作（2.0 から）**: 確かめる画面には mod.json の `actions` に宣言した動作も表示します。DisplayDeck が動かすのは、承認済みのタイル MOD が押した回・長押しした回に返した、宣言済みの動作だけです。宣言の追加などで mod.json を変えると確かめ直しが必要です。
-- **AI に作ってもらった MOD（2.2 から）**: 利用者の AI の道具が `DisplayDeck.exe --ai mod-install <フォルダー>` を動かすと、タッチ画面に確かめのカード（名前・種類・動かすファイル・通信先・頼める動作・入れる場所・動かすファイルの頭）が出ます。利用者が「入れて使う」を押したときだけ、利用者の mods に写し、確かめた印を記録します。カードの中身と入れる中身は、頼まれたときに 1 回だけ写したものです。`--ai mod-check <フォルダー> [--run]` は入れずに形を確かめ、頼まれたときだけ 1 回動かします。
+- **AI に作ってもらった MOD（2.2 から）**: 利用者の AI の道具が `DisplayDeck.exe --ai mod-install <フォルダー>` を動かすと、タッチ画面に確かめのカード（名前・種類・動かすファイル・通信先・頼める動作・入れる場所・動かすファイルの頭）が出ます。カードを出す前に `mods\.ai-mod-stage-…` に写し、「入れて使う」で同じ写しを入れて確かめた印を記録します。
+- **AI の試しの実行**では、`--ai mod-check <フォルダー>` で形を確かめます。`--run` を付けると、タッチ画面で確かめる前でも 1 回動かします。この試しでスクリプトは通信やファイルの書き込みができます。`DISPLAYDECK_MOD_DATA` には `%TEMP%\displaydeck-mod-test\<id>` を渡します。
 - **確かめた印**: MOD のフォルダーの中のすべてのファイル（README・画像・サブフォルダーの中も）を、名前の順に、相対パス・大きさ・中身ごと SHA-256 でハッシュしたものです。`<id> <ハッシュ>` の 1 行を `<設定のフォルダー>\data\mod-approved.txt` に足します。
 - 確かめる画面を出す前にハッシュを取り、それを許可します（画面を出している間に中身が変わっても、見た中身だけを許可します）。
 - **確かめ直しになるとき**: 中のファイルを 1 つでも書き換える・足す・消す・名前を変える、id を変える。もう一度押すまで動きません（前に確かめた中身に戻せば、また動きます）。設定の欄の値を変えても、確かめ直しは要りません。
@@ -860,10 +863,12 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the MOD's PNG i
 
 **Pet gestures (since 2.2)**
 
-- IDs are 1–32 characters long and use lowercase ASCII letters, digits, `_` and `-`. See [extra pet motions](pet-extra.md) for the list of built-in motions and [gesture rules and reactions](pet-rules.md) for the reaction format. A gesture-only result can omit `text` and `sub`.
+- IDs are 1–32 characters long and use lowercase ASCII letters, digits, `_` and `-`. A gesture-only result can omit `text` and `sub`.
+- The built-in motion IDs are `sleep`, `sleepy`, `greet`, `petted`, `praise`, `cheer`, `comfort`, `stretch`, `talk`, `hush`, `drag`, `look`, `listen`, `medicine`, `dance`, `umbrella`, `snow`, `onair`, `ring`, `alarm`, `worried`, `think`, `read`, `write`, `search`, `command`. You can also use custom motion IDs installed for the pet.
+- Set up a reaction in `Pet.Reactions`, for example `{"Id":"yay","Name":"Celebrate","Motion":"praise","Say":"Well done!","Effect":"confetti","Seconds":3}`. Use its `Id` in the MOD's `reaction` output. `Name`, `Motion`, `Say`, `Sound`, `Effect` and `Seconds` are optional. Set `Speak` to `false` to disable speech for that reaction. Effects are `confetti`, `hearts`, `stars` and `ring`. Looping motions can run for 1–60 seconds (3 by default).
 - The pet that reads MOD notices (**Notification readers** in the **Pet** tab; the first pet unless changed, or when the assigned pet is not shown) performs the gesture once after each tap or hold, or when the JSON result changes from the previous scheduled refresh. Changes to formatting or object key order alone count as the same result.
 - In the **Pet** tab, **Play pet gestures from MOD results** controls this behavior (`Pet.ModMotion`, on by default). DisplayDeck skips the gesture while the screen is locked to the current page, when the pet is hidden, when the ID is unusable, or when the requested motion has no artwork. The tile displays the result as usual. An unusable `reaction` ID also prevents a fallback to `motion`.
-- **Run test** and `--ai mod-check --run` leave the pet as is. `mod-check --run` includes `motion` and `reaction` in `run.result` and reports IDs that fail the format check in `warnings`.
+- **Try it now** and `--ai mod-check --run` leave the pet as is. `mod-check --run` includes `motion` and `reaction` in `run.result` and reports IDs that fail the format check in `warnings`.
 
 **Tile images (since 2.0)**
 
@@ -920,10 +925,11 @@ Writing `"iconTint": true` in mod.json makes DisplayDeck recolor the MOD's PNG i
 
 ### 8. Safety and approval
 
-- A MOD runs on this PC as an ordinary program with the same rights as the user. DisplayDeck does not sandbox MODs (whatever the user can do with files, the network and other programs, a MOD can do too). That is why only MODs the user approved with "Verify and use this MOD" are run.
+- A MOD runs on this PC as an ordinary program with the same rights as the user. DisplayDeck does not sandbox MODs (whatever the user can do with files, the network and other programs, a MOD can do too). In normal use, DisplayDeck runs MODs approved with **Verify and use this MOD** or **Install and use**.
 - **The approval screen shows**: name and version, the folder (full path), the file that will run (full path), the hosts (`hosts`, or "-" if none), and "A MOD runs as a program on this PC. Only use MODs from sources you trust." The default button is "No".
 - **Integration actions (since 2.0)**: The approval screen also lists actions declared in mod.json under `actions`. DisplayDeck only performs declared actions returned by an approved tile MOD after a press or long press. Changes to mod.json, including new action declarations, require approval again.
-- **MODs made by your AI (since 2.2)**: When your AI agent runs `DisplayDeck.exe --ai mod-install <folder>`, the touch screen shows an approval card (name, kind, the file it runs, hosts, the actions it may request, where it goes and the start of the file it runs). Only when the user presses "Install and use" is the MOD copied into the user's mods folder and its approval mark recorded. The card and the installed files come from a single copy taken when the request was made. `--ai mod-check <folder> [--run]` checks the format without installing, and runs the MOD once only when asked.
+- **MODs made by your AI (since 2.2)**: When your AI agent runs `DisplayDeck.exe --ai mod-install <folder>`, the touch screen shows an approval card (name, kind, the file it runs, hosts, the actions it may request, where it goes and the start of the file it runs). DisplayDeck stages a copy in `mods\.ai-mod-stage-…` before showing the card. **Install and use** puts that copy in place and records its approval mark.
+- To **test a MOD made by your AI**, use `--ai mod-check <folder>` to check the format. With `--run`, it runs the MOD once, even before touch-screen approval. The script can make network requests and write files during the test. `DISPLAYDECK_MOD_DATA` points to `%TEMP%\displaydeck-mod-test\<id>`.
 - **The approval mark**: a SHA-256 hash over every file in the MOD folder (README, images and subfolders included), in name order, covering each relative path, size and content. One line, `<id> <hash>`, is added to `<settings folder>\data\mod-approved.txt`.
 - The hash is taken before the approval screen is shown, and that hash is what gets approved (if the contents change while the screen is open, only what was shown is approved).
 - **When approval is needed again**: changing, adding, removing or renaming any file in the folder, or changing the id. The MOD will not run until it is approved again (going back to contents that were approved before makes it run again). Changing values in the setting fields does not need re-approval.

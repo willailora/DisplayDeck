@@ -8,7 +8,7 @@ description: Make DisplayDeck MODs - small programs behind a DisplayDeck touch-s
 DisplayDeck (Windows) turns a touch monitor into a panel of buttons. A **MOD** is a small program behind a button
 (tile): DisplayDeck runs it when the button is pressed (or every N seconds) and shows the JSON it prints on the
 button - a number, a short text, a color, a progress bar, an icon, or words for the pet to say. This skill writes
-MODs with the user. DisplayDeck itself has no AI: you write the MOD, `--ai mod-check` runs it once the way DisplayDeck
+MODs with the user. DisplayDeck itself has no AI: you write the MOD, `--ai mod-check --run` runs it once the way DisplayDeck
 does, and `--ai mod-install` shows it on the DisplayDeck touch screen, where the user installs it.
 
 The full specification is in `references/mod-spec.md` (read the sections you need; the summary below covers most MODs).
@@ -41,13 +41,16 @@ cannot reach it (exit code 5): run it outside the sandbox - request escalated pe
    for it **in the current working folder**, for example `.\displaydeck-mods\<id>\`. Do not write it into
    DisplayDeck's own mods folder or into `%APPDATA%` (DisplayDeck copies it there itself when the user installs it).
 3. Write `mod.json` and the script (format below).
-4. Run `--ai mod-check <folder> --run` and read `run.result` (what the button will show). Try the other triggers you
+4. Run `--ai mod-check <folder>` to check the format. Before using `--run`, show the script to the user and tell them
+   what the MOD does, which hosts it connects to, and what files it writes and where. This test runs before touch-screen
+   approval, and the script can make network requests and write files. Its test data folder is
+   `%TEMP%\displaydeck-mod-test\<id>`.
+5. Run `--ai mod-check <folder> --run` and read `run.result` (what the button will show). Try the other triggers you
    use (`--trigger interval`, `--trigger hold`) and setting values (`--setting key=value`). Fix every `issues` and
-   `warnings` entry and any `run.error`. The script's data folder for this run is `dataFolder`.
-5. Tell the user what the MOD does, which hosts it connects to and what it writes, and show them the script.
+   `warnings` entry and any `run.error`. The response gives the test data path as `dataFolder`.
 6. Run `--ai mod-install <folder>`. Tell the user to check the MOD on the touch screen and press **入れて使う /
-   Install and use** (or **やめる / Cancel**). Installing copies the folder into DisplayDeck's mods and approves exactly
-   what was shown; it replaces an installed MOD with the same `id`.
+   Install and use** (or **やめる / Cancel**). DisplayDeck stages a copy before showing the card. Approval installs
+   exactly what was shown and replaces an installed MOD with the same `id`.
 7. Offer to put a button for it on a page: with the displaydeck-layout skill, a tile
    `{"Label": "<short label>", "Mod": {"Id": "<id>"}}` (settings: `"Mod": {"Id": "<id>", "Settings": {"<key>": "<value>"}}`).
    The user can also add it in DisplayDeck's settings (a tile of type "MOD").

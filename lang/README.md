@@ -47,8 +47,8 @@ The first keys describe the file / 先頭の情報用のキー:
    (Before 2.0: Settings → Other settings → "Usage, language and more".)
    設定画面の「その他」→「言語・その他」で言語を選び、DisplayDeck を起動し直します（2.0 より前は「その他の設定」→「使用枠・言語・その他」）。
 
-`en.json` here includes the text of DisplayDeck 2.0, including the new settings window. The other language files are the translations bundled with 2.0.
-ここの `en.json` には、新しい設定画面を含む DisplayDeck 2.0 の言葉が入っています。ほかの言語のファイルは 2.0 に同梱の訳です。
+`en.json` here includes the text of DisplayDeck 2.2, including the settings window. The other language files are the translations bundled with 2.2.
+ここの `en.json` には、設定画面を含む DisplayDeck 2.2 の言葉が入っています。ほかの言語のファイルは 2.2 に同梱の訳です。
 
 The touch screen shrinks text that does not fit, but please keep labels short (button and tile labels are small).
 タッチ画面は入りきらない文字を縮めて出しますが、ボタンやタイルの文字はなるべく短くしてください。

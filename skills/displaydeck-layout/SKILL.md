@@ -38,7 +38,7 @@ in the working folder needs no escalation.
 | `DisplayDeck.exe --ai check <proposal.json>` | Check a proposal. Exit code 0 and `"ok": true` when it can be applied. Also lists what changes |
 | `DisplayDeck.exe --ai preview <proposal.json> <folder>` | Draw the pages of the proposal as PNG files in the folder (as they will look on the user's screen) |
 | `DisplayDeck.exe --ai apply <proposal.json>` | Show the proposal on the touch screen and wait (up to 15 minutes) until the user presses Add or Cancel |
-| `DisplayDeck.exe --ai status <id>` | The result of an earlier request |
+| `DisplayDeck.exe --ai status <id>` | Look up an earlier result using the `requestId` printed by `--ai apply` |
 | `DisplayDeck.exe --ai undo` | Undo the last applied proposal (only if the user has not changed those sets, the look, the parts or the grid since) |
 
 ## Steps
@@ -58,9 +58,13 @@ in the working folder needs no escalation.
 6. Show the user the preview images and what changes: removed buttons, `contents` (what the buttons run: apps, URLs,
    commands, keys) and pages of other sets that change.
 7. Run `--ai apply`. DisplayDeck shows the proposal full screen on the touch monitor. Tell the user to press
-   **入れる / Add** there to apply it, or **やめる / Cancel**. The command prints `"state": "applied"`, `"cancelled"` or
-   `"rejected"` (with the issues).
-8. If the user does not want it after all, run `--ai undo`.
+   **入れる / Add** there to apply it, or **やめる / Cancel**. The reply from DisplayDeck includes `requestId` and a `state` of
+   `applied`, `cancelled`, `rejected` (with the issues) or `conflict`. While waiting for an answer on the touch
+   screen, `apply` also prints the request ID to standard error.
+8. If the state is `conflict`, another settings save overlapped this one and only part of the proposal remains.
+   Run `--ai export` again to see what is in the layout now. Use that export for any follow-up proposal. Do not run
+   `--ai undo` after a conflict, since it could undo an earlier proposal. After `applied`, use `--ai undo` if the user
+   wants to revert it and the settings just applied are unchanged.
 
 ## Good sets
 
@@ -109,7 +113,7 @@ Several sets: `{"Format": 2, "Sets": [ {set}, {set} ]}`.
 ### Tile
 A tile does one thing when tapped. Use one of:
 - `Preset`: an id from `presets` in `--ai info` (it brings its own image; leave `Icon` out).
-- `Steps`: a list of `{"Type": ..., "Value": ...}` run in order (at most 20). Common types:
+- `Steps`: a list of `{"Type": ..., "Value": ...}` run in order. A macro can contain up to 100 ordinary actions and up to 1,000 steps in total, including recorded key transitions. Recorded transitions have their own limit of 500, plus up to 256 synthesized key releases at the end. Delays across the sequence can total up to 60 seconds. Common types:
   - `hotkey`: modifiers `Ctrl`, `Shift`, `Alt`, `Win` plus one key, joined with `+` (`"Ctrl+Shift+P"`).
   - `key`: one key without modifiers (`"F5"`, `"Enter"`, `"G"`).
   - `text`: text to type (1 to 1024 characters).
@@ -146,7 +150,10 @@ you change: delete `Look`, `Grid`, `Parts` or whole sets you leave as they are (
   - `Col` and `Row` set to `-1` place the tile in the next free cell.
   - `"<hidden N>"` are values the user chose not to share (text to type, URLs, arguments, MOD settings). Keep them as
     they are; they may move with their tile. DisplayDeck puts the real values back. `--ai check` then shows such URLs
-    and commands as `<hidden>` too.
+    and commands as `<hidden>` too. Checklist items and cue lines of parts, and the window title text of auto page
+    rules (`Apps[].Title`), can be hidden the same way; keep a part's hidden values in that part and field.
+  - A long press or a flick cannot get a new folder. A proposal can touch at most 40 pages (the confirmation screen
+    shows up to 40); split bigger changes. `--ai preview` reports pages it left out as `omittedPages`.
   - Changing the order of pages changes where `page:<number>` buttons and time switches go; `--ai check` warns.
   - `Presses` is read only (how often the tile was pressed).
 - **Look**: only the keys in `lookValues` of `--ai info` (accent and base colors, background, icon and label size,

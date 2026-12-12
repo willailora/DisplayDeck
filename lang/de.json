@@ -4190,5 +4190,7 @@
  "ペットが向き合う": "Haustiere einander zuwenden",
  "3 体以上のときは、喋っているペット（いなければ一番近いペット）の方を向きます。": "Bei drei oder mehr Haustieren wenden sie sich dem sprechenden Haustier zu. Spricht keines, wenden sie sich dem jeweils nächsten Haustier zu.",
  "声と知らせの音をオンにしました": "Stimme und Meldungstöne sind an",
- "声と知らせの音をオフにしました": "Stimme und Meldungstöne sind aus"
+ "声と知らせの音をオフにしました": "Stimme und Meldungstöne sind aus",
+ "動きの割り当てが競合したため、片付けを保留しました。記録: {0}": "Die Bewegungszuordnungen standen im Konflikt, daher wurde das Aufräumen zurückgestellt. Wiederherstellungsdatei: {0}",
+ "回し続ける": "Endlos"
 }

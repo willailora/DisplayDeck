@@ -38,7 +38,7 @@ DisplayDeck.exe is a window app). They print JSON in UTF-8.
 
 | Command | What it does |
 |---|---|
-| `DisplayDeck.exe --ai info` | (While DisplayDeck runs.) `petMotions` lists the motion ids the current pet already has |
+| `DisplayDeck.exe --ai info` | (While DisplayDeck runs.) `petMotions` lists the combined motion IDs of all visible pets. The list is empty while a confirmation card is open |
 | `DisplayDeck.exe --ai motion-check <folder> [--pet <pet id>]` | Check pack.json, the ids, frame counts, the picture file and size; compare the frames with the pet's idle pose; write `contactSheet` (a PNG). Needs no running DisplayDeck |
 | `DisplayDeck.exe --ai motion-install <folder> [--pet <pet id>]` | Show the try-on card on the touch screen and wait (up to 15 minutes) until the user presses **入れて使う / Install and use**, **入れて、今の動きと差し替える / Install and replace the current motions** or **やめる / Cancel**. Prints `"state": "installed"`, `"cancelled"`, `"timeout"` or `"rejected"` |
 
@@ -51,7 +51,7 @@ cannot reach it (exit code 5): run it outside the sandbox - request escalated pe
 ## Steps
 
 1. Ask which pet, which motion and what it should look like ("clap twice", "a red umbrella"), and whether it is a new
-   motion or a new picture for an existing one. Run `--ai info` to see the current motion ids if DisplayDeck is running.
+   motion or a new picture for an existing one. With DisplayDeck running, use `--ai info` to see IDs across all visible pets. Check the chosen pet’s motions in settings if you need to know which IDs it has.
 2. Choose ids (lowercase letters, digits, `_`, `-`; 1-32 characters):
    - the **pack id** (`"id"` in pack.json; it becomes the folder name inside DisplayDeck). Installing a pack with the
      same id replaces that pack;
@@ -138,7 +138,7 @@ To change an installed pack, edit your copy, check it and install it again (same
 
 - `states` are the rows of the picture from the top (1-64). `frames` is 1-8 (from the left); unused cells stay fully
   transparent. `frameMs` is one number or one per frame (40-5000; default 150). `loop` and `name` are optional.
-- `name`, `author`, `license`, `url`: optional text, up to 200 characters, shown on the try-on card and in settings.
+- `name`, `author`, `license`, `url`: optional text, up to 200 characters. The try-on card shows `name`, `author` and `license`. View `url` under **Motion packs** in settings.
 - `spritesheetPath`: a PNG or WebP in the same folder. The picture is 1536 x (rows x 208), under 16 MB; no links.
 - Other files in the folder are not installed.
 

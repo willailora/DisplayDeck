@@ -213,7 +213,7 @@
  "アイコン": "Icona",
  "画像を選ぶ…": "Scegli immagine…",
  "アプリから取り出す": "Estrai dall'app",
- "既定に戻す": "Ripristina pred.",
+ "既定に戻す": "Ripristina i valori predefiniti",
  "大きさ（マス）　幅": "Dim. (celle)  L",
  "高さ": "A",
  "このタイルを削除": "Elimina riquadro",
@@ -4185,5 +4185,7 @@
  "ペットが向き合う": "Mascotte una di fronte all’altra",
  "3 体以上のときは、喋っているペット（いなければ一番近いペット）の方を向きます。": "Con tre o più mascotte, ciascuna si rivolge a quella che parla o, se nessuna parla, a quella più vicina.",
  "声と知らせの音をオンにしました": "Voce e suoni delle notifiche attivati",
- "声と知らせの音をオフにしました": "Voce e suoni delle notifiche disattivati"
+ "声と知らせの音をオフにしました": "Voce e suoni delle notifiche disattivati",
+ "動きの割り当てが競合したため、片付けを保留しました。記録: {0}": "Le assegnazioni dei movimenti erano in conflitto, quindi la pulizia è stata rinviata. Registro di ripristino: {0}",
+ "回し続ける": "In loop"
 }

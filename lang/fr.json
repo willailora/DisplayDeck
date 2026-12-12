@@ -4185,5 +4185,7 @@
  "ペットが向き合う": "Les mascottes se tournent les unes vers les autres",
  "3 体以上のときは、喋っているペット（いなければ一番近いペット）の方を向きます。": "Avec trois mascottes ou plus, elles se tournent vers celle qui parle ou, si aucune ne parle, vers la plus proche.",
  "声と知らせの音をオンにしました": "Voix et sons de notification activés",
- "声と知らせの音をオフにしました": "Voix et sons de notification désactivés"
+ "声と知らせの音をオフにしました": "Voix et sons de notification désactivés",
+ "動きの割り当てが競合したため、片付けを保留しました。記録: {0}": "Les attributions de mouvements étaient en conflit ; le nettoyage a donc été reporté. Journal de récupération : {0}",
+ "回し続ける": "En boucle"
 }
