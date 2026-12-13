@@ -50,6 +50,13 @@ The app itself is distributed on the download pages below (it is not open source
 - `skills/ideogram46-pet-chibi/` — the sibling skill (MIT, use at your own risk) that turns an ordinary character picture or a description into
   the pet's full-body standing picture, the starting point for the motions. See [skills/ideogram46-pet-chibi/README.md](skills/ideogram46-pet-chibi/README.md).
   普通のキャラクター絵や文章から、ペットの全身の立ち絵（動きを作る出発点）を作る、隣のスキル（MIT ライセンス・自己責任）。
+- `skills/qwen21-pet-motion/` — a skill for Claude Code and Codex (MIT, use at your own risk) that makes pet motions (DisplayDeck motion packs
+  and, optionally, the pet's base sprite sheet) with Qwen-Image 2.1 reference editing in your own ComfyUI.
+  See [skills/qwen21-pet-motion/README.md](skills/qwen21-pet-motion/README.md).
+  手元の ComfyUI の Qwen-Image 2.1 で、ペットの動き（DisplayDeck の動きパック。必要ならペット本体の絵も）を作るスキル（MIT ライセンス・自己責任）。
+- `skills/qwen21-pet-chibi/` — the sibling skill that redraws a character picture as the pet's full-body standing picture at the head ratio
+  you choose, with Qwen-Image 2.1. See [skills/qwen21-pet-chibi/README.md](skills/qwen21-pet-chibi/README.md).
+  キャラクターの絵を、好きな頭身のペットの立ち絵に描き替える隣のスキル（Qwen-Image 2.1）。
 - `lang/` — the screen-text template (`en.json`) and how to add your own language. See [lang/README.md](lang/README.md).
   画面の文字のひな形と、言語の増やし方（MIT ライセンス）。
 - `MOD-SPEC.md` — how to make a DisplayDeck MOD (an add-on tile or weather source): mod.json, environment variables, output, icons. A working sample is the [Dice MOD](https://github.com/willailora/DiceDisplayDeckMOD).

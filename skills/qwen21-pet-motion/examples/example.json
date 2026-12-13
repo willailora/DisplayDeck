@@ -1,0 +1,19 @@
+{
+  "id": "my-motions",
+  "name": "うちの子の動き",
+  "pet_id": "my-pet",
+  "pet_name": "うちの子",
+  "reference": "reference.png",
+  "background": "green",
+  "subject": "女性",
+  "motions": [
+    {"id": "thumbs-up", "name": "いいね", "loop": false, "poses": ["画面右侧的手竖起大拇指", "大拇指向前伸出点赞，开心"]},
+    {"id": "parasol", "name": "日傘", "prop": true, "poses": ["撑着一把打开的白色蕾丝阳伞", "阳伞扛在肩上转动，微笑"]},
+    {"id": "trash", "name": "ゴミ箱へ", "prop": true, "loop": false,
+     "setup": "身旁地上放着一个银色的金属垃圾桶，画面左侧的手里拿着一团揉皱的白纸",
+     "poses": ["画面左侧的手把纸团扔向垃圾桶，纸团正飞在空中，两只手里都没有纸团", "双手在身前拍一拍，轻松地笑，手里没有纸团"],
+     "timeline": [0, 0, 1, 1, 2, 2, 2, 2]},
+    {"id": "walk", "name": "歩く", "guide": "walk", "row": "running-right"},
+    {"id": "jump", "name": "跳ぶ", "guide": "jump", "row": "jumping"}
+  ]
+}
