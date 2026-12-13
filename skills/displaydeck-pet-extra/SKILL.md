@@ -79,8 +79,8 @@ to the idle pose.
   idle height. Sitting, crouching or lifted poses keep that scale and are simply shorter.
 - If arms, an umbrella or a prop would leave the cell, change the pose (lower the arms, hold the umbrella low).
   Never shrink a row to make it fit - `build_extra.py` stops when a pose does not fit.
-- No background, floor, shadow, frame, numbers, letters, speech bubbles or symbols (Z, notes, !, hearts, rain, snow):
-  the app draws those.
+- No background, floor, shadow, frame, frame numbers, speech bubbles, hearts, Zzz, rain or snow: the app draws
+  those.
 - Props (umbrella, scarf, glass, headset, clock, book, notepad, pen, magnifier, handheld device) are held or worn,
   never floating, and still recognizable when the pet is drawn 140 px tall.
 - Outlines stay visible on both dark and light backgrounds.
@@ -91,7 +91,7 @@ to the idle pose.
 - `qa/geometry.md`: standing rows match the idle top, feet and center (within about 3 px); no row is a different scale.
 - `qa/dark/*.gif` and `qa/light/*.gif`: the `-from-idle` previews show no jump in size or position when the row starts
   and ends; looping rows loop smoothly; the 140 px previews are still readable.
-- The pet still looks like itself; no text, symbols or floating objects; props are attached; no key-colored fringe.
+- The pet still looks like itself; no floating objects; props are attached; no key-colored fringe.
 - If the same failure happens twice, simplify the pose rather than rewording the prompt again.
 
 ## Do not

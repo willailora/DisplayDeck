@@ -4,7 +4,7 @@
   "columns": 8,
   "motions": [
     { "id": "sleep",    "frames": 6, "frameMs": [400, 400, 400, 400, 400, 600], "loop": true,  "group": "life",    "displaydeck": "while the screen is dimmed and the pet is asleep",
-      "pose": "Dozing while standing: eyes closed, head bowed, slow breathing rise and fall. No Z letters or bubbles (the app draws Zzz)." },
+      "pose": "Dozing while standing: eyes closed, head bowed, slow breathing rise and fall. No bubbles (the app draws Zzz and bubbles)." },
     { "id": "sleepy",   "frames": 6, "frameMs": [300, 220, 220, 300, 300, 500], "loop": true,  "group": "life",    "displaydeck": "idle late at night (23:00-5:00) or after a long time without input",
       "pose": "Drowsy idle: heavy half-closed eyes, a slow yawn with a hand over the mouth in the middle frames, slight sway." },
     { "id": "greet",    "frames": 6, "frameMs": [140, 140, 140, 140, 140, 280], "loop": false, "group": "life",    "displaydeck": "good morning, welcome back, switching pets, waking up",

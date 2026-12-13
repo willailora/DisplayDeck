@@ -68,8 +68,8 @@ cannot reach it (exit code 5): run it outside the sandbox - request escalated pe
 5. Run `--ai motion-check <pack folder> --pet <pet id>`. Fix every `errors` entry. Read the `warnings` (empty frames,
    background not transparent, pixels in unused cells, frames touching the edge, feet or height far from the idle pose).
 6. **Open `contactSheet` and look at every frame yourself.** The first row is the pet's idle pose for reference; the red
-   line is its feet. Check: it still looks like the same pet, the feet sit on the line, nothing is cut off, no text or
-   floating marks, the motion reads in order. Fix and check again until it looks right.
+   line is its feet. Check: it still looks like the same pet, the feet sit on the line, nothing is cut off,
+   the motion reads in order. Fix and check again until it looks right.
 7. Tell the user what the pack contains, then run `--ai motion-install <pack folder> --pet <pet id>`. Tell them to look
    at the try-on card on the touch screen (Previous / Next motion switches between motions) and press **入れて使う /
    Install and use**, or **入れて、今の動きと差し替える / Install and replace the current motions** for built-in ids,
@@ -114,7 +114,7 @@ To change an installed pack, edit your copy, check it and install it again (same
   are the same.
 - Rules for every strip: keep the pet's identity exactly (face, hair, eye color, outfit, shoes, signature props,
   palette, line weight, shading). Full body in every frame, nothing cropped, the same scale as the idle pose. No
-  background, floor, shadow, frame, numbers, letters, speech bubbles or symbols (Z, notes, !, hearts, rain, snow) - the
+  background, floor, shadow, frame, frame numbers, speech bubbles, hearts, Zzz, rain or snow - the
   app draws those. Props are held or worn, never floating, and readable when the pet is 140 px tall. Outlines visible on
   dark and light backgrounds. Keep motions small and calm; nothing above the head that would leave the cell.
 - A looping motion's last frame flows into its first; a one-shot motion ends close to the idle pose.
@@ -146,4 +146,4 @@ To change an installed pack, edit your copy, check it and install it again (same
 
 - Change the pet's pet.json, spritesheet or extra files.
 - Write into DisplayDeck's folders yourself, or install without the user's press on the touch screen.
-- Draw text, symbols or effects into the frames.
+- Draw speech bubbles or effects into the frames (the app draws bubbles, hearts and Zzz).
